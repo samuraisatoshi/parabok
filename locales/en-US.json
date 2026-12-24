@@ -221,5 +221,8 @@
   "effect_beat": "Beat: {ids}.",
   "next_record": "Next: record from {id}.",
   "research_loop_intro": "Work on the Parabok campaign {campaign}. Run this loop until the work is done: read it with `context`, record one hypothesis, score it, then decide: reject it or build on it. Follow the contract below.",
-  "research_loop_intro_any": "Work on the Parabok campaign of this repository. Run this loop until the work is done: read it with `context`, record one hypothesis, score it, then decide: reject it or build on it. Follow the contract below."
+  "research_loop_intro_any": "Work on the Parabok campaign of this repository. Run this loop until the work is done: read it with `context`, record one hypothesis, score it, then decide: reject it or build on it. Follow the contract below.",
+  "spend_total": "campaign {campaign} totals {total} tokens",
+  "guide_live_heading": "In this repository now:",
+  "obsidian_installed": "Viewer installed in {vault}. In Obsidian, the command is Open Parabok."
 }

@@ -19,7 +19,7 @@ pub fn install(format: Format, repo: Option<&Path>, vault: Option<PathBuf>) -> R
     if !vault.is_dir() {
         return Err(coded(&NOT_FOUND, "vault folder is missing")
             .ctx("vault", vault.display().to_string())
-            .ctx("fix", "obsidian --vault <pasta>"));
+            .ctx("fix", "obsidian --vault <folder>"));
     }
     let binary = std::env::current_exe()
         .map_err(|err| coded(&IO_FAILURE, err.to_string()).ctx("op", "current exe"))?;
@@ -44,9 +44,9 @@ pub fn install(format: Format, repo: Option<&Path>, vault: Option<PathBuf>) -> R
             "binary": binary,
             "repo": repo,
         }),
-        format!(
-            "Visor instalado em {}. No Obsidian, o comando é Open Parabok.",
-            vault.display()
+        parabok_text::fill(
+            "obsidian_installed",
+            &[("vault", &vault.display().to_string())],
         ),
     );
     Ok(())

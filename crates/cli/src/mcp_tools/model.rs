@@ -13,6 +13,8 @@ pub enum Kind {
     Text,
     /// A hypothesis id prefix: 8 to 64 hex characters.
     Prefix,
+    /// A full hypothesis id: exactly 64 hex characters.
+    Hash,
     Texts,
     Prefixes,
     Choice(&'static [&'static str], Option<&'static str>),
@@ -93,6 +95,10 @@ pub const fn text(name: &'static str, flag: &'static str, about: &'static str) -
 
 pub const fn prefix(name: &'static str, flag: &'static str, about: &'static str) -> Field {
     field(name, flag, Kind::Prefix, about)
+}
+
+pub const fn hash(name: &'static str, flag: &'static str, about: &'static str) -> Field {
+    field(name, flag, Kind::Hash, about)
 }
 
 pub const fn texts(name: &'static str, flag: &'static str, about: &'static str) -> Field {

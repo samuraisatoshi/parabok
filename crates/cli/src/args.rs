@@ -209,7 +209,7 @@ pub enum Command {
         /// Address `host:port` of the sending `serve`.
         #[arg(long)]
         from: String,
-        /// Hypothesis id prefix to bring.
+        /// Full 64-hex hypothesis id to bring.
         #[arg(long)]
         variant: String,
         /// Campaign name. Optional when the repository has one campaign.

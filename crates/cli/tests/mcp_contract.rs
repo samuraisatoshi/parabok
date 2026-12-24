@@ -306,6 +306,7 @@ fn read_tools_publish_an_output_schema_that_the_result_satisfies() {
     let mut client = Client::spawn();
     let (repo, first, second) = measured(&mut client, "mcp-contract-output");
     let tools = client.tools();
+    let work = repo.parent().unwrap().join("work");
     let calls = [
         ("campaign_list", json!({"repo": repo})),
         ("frontier", json!({"repo": repo})),
@@ -319,11 +320,27 @@ fn read_tools_publish_an_output_schema_that_the_result_satisfies() {
             "compare",
             json!({"repo": repo, "left": first, "right": second}),
         ),
+        ("status", json!({"repo": repo, "workspace": work})),
+        (
+            "file_diff",
+            json!({"repo": repo, "left": first, "right": second, "path": "a.txt"}),
+        ),
+        ("guide", json!({"repo": repo})),
+        ("assistant", json!({"part": "objetivo"})),
         (
             "spend",
             json!({"repo": repo, "tokens": 5, "campaign": "engine"}),
         ),
     ];
+    for tool in &tools {
+        if tool["annotations"]["readOnlyHint"] == true {
+            assert_eq!(
+                tool["outputSchema"]["type"], "object",
+                "{} lacks outputSchema",
+                tool["name"]
+            );
+        }
+    }
     for (name, arguments) in calls {
         let schema = &tools.iter().find(|tool| tool["name"] == name).unwrap()["outputSchema"];
         assert_eq!(
@@ -411,6 +428,13 @@ fn a_wrong_type_or_value_is_refused_naming_the_field() {
         "variants",
     );
     refused(&client.call("score", json!({"variant": "abcdef12"})), "key");
+    refused(
+        &client.call(
+            "fetch",
+            json!({"from": "127.0.0.1:9419", "variant": "abcdef12"}),
+        ),
+        "variant",
+    );
     refused(
         &client.call("campaign_create", json!({"name": "x"})),
         "metrics",
