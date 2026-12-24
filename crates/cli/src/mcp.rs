@@ -23,7 +23,7 @@ enum Frame {
 }
 
 #[derive(Default)]
-struct SessionState {
+pub(crate) struct SessionState {
     client_supports_roots: bool,
     roots_seq: u64,
     pending_roots: BTreeSet<String>,
@@ -50,7 +50,9 @@ pub fn serve() -> Result<()> {
     );
     while let Some(frame) = read_message(&mut reader)? {
         let response = match frame {
-            Frame::Message(message) => handle(message, &subscriptions, &roots, &mut state, &notify),
+            Frame::Message(message) => {
+                handle_rpc(message, &subscriptions, &roots, &mut state, &notify)
+            }
             Frame::Bad(code, err) => Some(failure(Value::Null, code, &err)),
         };
         if let Some(response) = response {
@@ -76,7 +78,7 @@ fn request_roots(state: &mut SessionState, notify: &Notify) {
     }));
 }
 
-fn handle(
+pub(crate) fn handle_rpc(
     message: Value,
     watch: &Watch,
     roots: &Roots,
