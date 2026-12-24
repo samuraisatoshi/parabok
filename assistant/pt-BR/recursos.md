@@ -29,7 +29,7 @@ O texto que a pessoa vê segue o idioma do computador (`LC_ALL`, depois `LC_MESS
 
 O store é `.parabok/` no diretório de `--repo`: log append-only, pack e SQLite. Na pasta semeada ficam `.parabok-workspace` e `.parabok-index`.
 
-Mantenha `.parabok/` em disco local. Um store em pasta de rede, ou em Dropbox, OneDrive, iCloud Drive ou pasta sincronizada parecida, faz todo comando acrescentar um item em `warnings` com `code` `shared_folder`; resultado em lista mantém o formato e o aviso vai para stderr. Processos na mesma máquina tomam uma trava de arquivo no log de objetos e esperam um tempo limitado, depois falham com `store_busy`. O log de objetos da 0.1.2 é atualizado na primeira escrita e a 0.1.2 passa a recusar o store; não misture a 0.1.2 com binários novos no mesmo store.
+Mantenha `.parabok/` em disco local. Um store em pasta de rede, ou em Dropbox, OneDrive, iCloud Drive ou pasta sincronizada parecida, faz todo comando acrescentar um item em `warnings` com `code` `shared_folder`; resultado em lista mantém o formato e o aviso vai para stderr. Processos na mesma máquina tomam uma trava de arquivo no log de objetos e esperam um tempo limitado, depois falham com `store_busy`.
 
 A varredura não lê `.gitignore`. Pula `.git`, `.parabok`, `target`, `node_modules`, `.build` e `DerivedData`. Um `.parabokignore` na raiz da pasta semeada lista prefixos relativos; esse arquivo não entra no hash. Symlink na varredura é erro. Hardlink é proibido.
 

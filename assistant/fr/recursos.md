@@ -29,7 +29,7 @@ Le texte qu'une personne voit suit la langue de l'ordinateur (`LC_ALL`, puis `LC
 
 Le store est `.parabok/` dans le répertoire de `--repo` : journal en ajout seulement, pack et SQLite. Le dossier semé garde `.parabok-workspace` et `.parabok-index`.
 
-Gardez `.parabok/` sur un disque local. Un store sur un dossier réseau, ou dans Dropbox, OneDrive, iCloud Drive ou un dossier synchronisé semblable, fait ajouter à chaque commande un élément dans `warnings` avec `code` `shared_folder` ; un résultat en liste garde sa forme et l'avertissement va sur stderr. Les processus d'une machine prennent un verrou de fichier sur le journal d'objets et attendent un temps borné, puis échouent avec `store_busy`. Le journal d'objets de la 0.1.2 est mis à niveau à la première écriture et la 0.1.2 refuse ensuite le store ; ne mélangez pas la 0.1.2 et des binaires plus récents sur un même store.
+Gardez `.parabok/` sur un disque local. Un store sur un dossier réseau, ou dans Dropbox, OneDrive, iCloud Drive ou un dossier synchronisé semblable, fait ajouter à chaque commande un élément dans `warnings` avec `code` `shared_folder` ; un résultat en liste garde sa forme et l'avertissement va sur stderr. Les processus d'une machine prennent un verrou de fichier sur le journal d'objets et attendent un temps borné, puis échouent avec `store_busy`.
 
 Le parcours ne lit pas `.gitignore`. Il saute `.git`, `.parabok`, `target`, `node_modules`, `.build` et `DerivedData`. Un `.parabokignore` à la racine du dossier semé liste des préfixes relatifs ; ce fichier n'entre pas dans le hash. Un symlink pendant le parcours est une erreur. Un hardlink est interdit.
 
