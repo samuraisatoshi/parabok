@@ -23,7 +23,7 @@ Regras:
 
 1. Rulesets bloqueiam push direto, force-push e exclusão em `main`, `next`, `rc/*` e `stable/*`.
 2. Não abra pull requests rotineiros contra `main`.
-3. Todo pull request precisa da aprovação do code owner (`.github/CODEOWNERS`) e do check `clippy + test` verde.
+3. Todo pull request precisa da aprovação do code owner (`.github/CODEOWNERS`, com bypass de pull request para admins em repositórios de mantenedor único) e do check `clippy + test` verde (sem bypass).
 4. Pull requests de tópico e de backport entram por squash e a branch é apagada depois do merge. O pull request de promoção para `main` entra com merge commit, e por isso `main` guarda todos os commits lançados. Merge commit também é permitido em `rc/*` e `stable/*`, só para trazer `main` para elas.
 5. Tags existem só quando o mantenedor nomeia a versão: `vX.Y.Z` em um commit alcançável a partir de `main` ou de `stable/vX.Y`, e `vX.Y.Z-rcN` em `rc/vX.Y.Z`. O workflow de release recusa qualquer outra tag.
 6. Uma tag `vX.Y.Z-rcN` publica um pré-release no GitHub para teste. Ela nunca chega a um canal de pacotes (Homebrew, Scoop).
@@ -56,9 +56,8 @@ cargo test --workspace --locked
 cargo clippy --workspace --all-targets --locked -- -D warnings
 ```
 
-3. Rode o Snyk nos arquivos alterados. Corrija todo problema alto ou crítico.
-4. Abra o pull request contra `next` e preencha `.github/PULL_REQUEST_TEMPLATE.md`. Uma correção nomeia o commit que ela conserta com `Fixes: <sha>` na descrição.
-5. Para portar uma correção que já está em `next`, crie `backport/vX.Y.Z-<área>-<defeito>` a partir de `rc/vX.Y.Z` (ou `backport/vX.Y-<área>-<defeito>` a partir de `stable/vX.Y`) e rode `git cherry-pick -x <sha-da-correção>`. Abra o pull request contra essa branch. A descrição traz `Fixes: <sha>` (o commit que introduziu o defeito) e a linha `(cherry picked from commit <sha-da-correção>)` que o `-x` escreve. Uma correção que não pode existir em `next` traz `Upstream: n/a - <motivo>` no lugar da linha de cherry-pick.
+3. Abra o pull request contra `next` e preencha `.github/PULL_REQUEST_TEMPLATE.md`. Uma correção nomeia o commit que ela conserta com `Fixes: <sha>` na descrição.
+4. Para portar uma correção que já está em `next`, crie `backport/vX.Y.Z-<área>-<defeito>` a partir de `rc/vX.Y.Z` (ou `backport/vX.Y-<área>-<defeito>` a partir de `stable/vX.Y`) e rode `git cherry-pick -x <sha-da-correção>`. Abra o pull request contra essa branch. A descrição traz `Fixes: <sha>` (o commit que introduziu o defeito) e a linha `(cherry picked from commit <sha-da-correção>)` que o `-x` escreve. Uma correção que não pode existir em `next` traz `Upstream: n/a - <motivo>` no lugar da linha de cherry-pick.
 
 ## 5. Checklist de promoção
 
@@ -67,8 +66,7 @@ cargo clippy --workspace --all-targets --locked -- -D warnings
 - A versão do pacote é `X.Y.Z` em `rc/vX.Y.Z`.
 - O CI está verde em `rc/vX.Y.Z`.
 - A sessão documentada roda nos binários Linux e macOS do último pré-release `vX.Y.Z-rcN`.
-- O Snyk está limpo no diff completo desde a release anterior.
-- Toda correção do candidato remete a um commit de `next`, ou declara `Upstream: n/a`.
+- Toda correção do candidato remete a um commit de `next`, ou declara `Upstream: n/a - <motivo>`.
 
 ## 6. Rulesets do repositório
 
