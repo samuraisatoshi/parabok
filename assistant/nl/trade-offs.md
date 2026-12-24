@@ -27,4 +27,4 @@ Een `.parabok`-store naast Git. De tucht om die store niet met de hand te openen
 
 ## Agents in Cursor, Claude Code en OpenCode
 
-De bron die die agents moeten aanroepen is `parabok` op het `PATH`, of de server `parabok mcp` als de sessie die al registreerde. Beide spreken JSON. Geen van beide opent SQLite. Deze map zegt het contract. De code van het uitvoerbare bestand blijft de implementatie.
+De bron die die agents moeten aanroepen is `parabok` op het `PATH`, of de server `parabok mcp` als de sessie die al registreerde. Beide spreken JSON. De agent opent SQLite nooit rechtstreeks (`parabok` beheert `.parabok/graph.sqlite`, en `parabok mcp` delegeert elke aanroep aan een `parabok`-subproces). Deze map beschrijft het contract. De code van het uitvoerbare bestand blijft de implementatie.

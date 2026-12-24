@@ -27,4 +27,4 @@ Magazyn `.parabok` obok Gita. Dyscyplinę, żeby nie otwierać go ręcznie. Miar
 
 ## Agenci w Cursor, Claude Code i OpenCode
 
-Zasób, który mają wołać, to `parabok` w `PATH` albo serwer `parabok mcp`, jeśli sesja już go zarejestrowała. Oba mówią JSON. Żaden nie otwiera SQLite. Ten folder mówi umowę. Kod programu pozostaje implementacją.
+Zasób, który mają wołać, to `parabok` w `PATH` albo serwer `parabok mcp`, jeśli sesja już go zarejestrowała. Oba mówią JSON. Agent nigdy nie otwiera SQLite bezpośrednio (`parabok` zarządza `.parabok/graph.sqlite`, a `parabok mcp` deleguje każde wywołanie do podprocesu `parabok`). Ten folder określa umowę. Kod programu pozostaje implementacją.

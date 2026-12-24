@@ -8,7 +8,7 @@ Use isto quando há duas ou mais tentativas medidas e os números discordam. Um 
 - A premissa muda, e o motivo do abandono importa tanto quanto o número.
 - O último ensaio não é, por si, o melhor.
 - Várias métricas puxam para lados opostos e as duas hipóteses devem continuar visíveis.
-- Outro agente, horas depois, vai recall em vez de reler o chat.
+- Outro agente, horas depois, vai fazer recall em vez de reler o chat.
 
 ## Não use quando
 
@@ -27,4 +27,4 @@ Um store `.parabok` ao lado do Git. Disciplina de não abrir esse store à mão.
 
 ## Agentes em Cursor, Claude Code e OpenCode
 
-O recurso que esses agentes devem chamar é `parabok` no `PATH`, ou o servidor `parabok mcp` se a sessão já o registrou. Os dois falam JSON. Nenhum deles abre o SQLite. Esta pasta diz o contrato. O código do executável continua sendo a implementação.
+O recurso que esses agentes devem chamar é `parabok` no `PATH`, ou o servidor `parabok mcp` se a sessão já o registrou. Os dois falam JSON. O agente nunca abre o SQLite diretamente (`parabok` controla `.parabok/graph.sqlite` e `parabok mcp` delega cada chamada a um subprocesso `parabok`). Esta pasta diz o contrato. O código do executável continua sendo a implementação.
