@@ -1,5 +1,5 @@
 // Tools that only read the repository. Every description says when to call and when not to.
-use super::model::{READ, Tool, choice, prefix, prefixes, text, whole};
+use super::model::{READ, Tool, choice, prefix, prefixes, text, texts, whole};
 
 pub const TOOLS: &[Tool] = &[
     Tool {
@@ -145,6 +145,24 @@ pub const TOOLS: &[Tool] = &[
         about: "Run read-only health and integrity checks on a Parabok repository (SQLite integrity, WAL mode, object log header and tail, lock availability, and shared folder risk).",
         command: &["doctor"],
         fields: &[],
+        notes: READ,
+    },
+    Tool {
+        name: "export",
+        about: "Export frontier hypotheses, rejections, promotions, and token spends with their external correlation tags (`refs`) for governance, audit, or ledger sync.",
+        command: &["export"],
+        fields: &[
+            text("campaign", "--campaign", "Campaign name. Omit it to export every campaign in the repository."),
+            choice(
+                "include",
+                "--include",
+                &["all", "frontier", "rejections", "promotions", "spends"],
+                Some("all"),
+                "Which sections to include in the exported payload.",
+            ),
+            text("since", "--since", "Only include items created at or after this Unix ms or UTC ISO-8601 timestamp."),
+            texts("refs", "--ref", "Only include items carrying every given `key=value` correlation tag."),
+        ],
         notes: READ,
     },
     Tool {

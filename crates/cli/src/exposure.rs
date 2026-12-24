@@ -38,6 +38,7 @@ pub fn of(command: &Command) -> Exposure {
         | Command::Guide
         | Command::Capabilities
         | Command::Doctor
+        | Command::Export { .. }
         | Command::Assistant { .. }
         | Command::Spend { .. } => Exposure::Agent,
         Command::Serve { .. }

@@ -136,6 +136,12 @@ impl App {
         for child in &children {
             child_claims.push(self.claim_of(child)?);
         }
+        let mut refs = self.ports.refs.refs_of("variant", &variant.to_hex())?;
+        for tag in self.ports.refs.refs_of("rejection", &variant.to_hex())? {
+            if !refs.contains(&tag) {
+                refs.push(tag);
+            }
+        }
         Ok(WhyReport {
             variant: *variant,
             campaign: stored.campaign,
@@ -159,6 +165,7 @@ impl App {
             beaten_by,
             parent_claims,
             promotions: self.ports.promotions.promotions_of(variant)?,
+            refs,
         })
     }
 

@@ -12,7 +12,7 @@ impl SpendStore for Graph {
         tokens: u64,
         note: &str,
         now: i64,
-    ) -> Result<()> {
+    ) -> Result<i64> {
         let tokens = i64::try_from(tokens).map_err(|_| {
             parabok_domain::coded(&parabok_domain::INVALID_INPUT, "token count is too large")
         })?;
@@ -22,7 +22,7 @@ impl SpendStore for Graph {
                 params![campaign, agent, tokens, note, now],
             )
             .map_err(|err| sql_err(err, "insert spend").ctx("campaign", campaign))?;
-            Ok(())
+            Ok(tx.last_insert_rowid())
         })
     }
 
@@ -30,26 +30,28 @@ impl SpendStore for Graph {
         let conn = self.lock()?;
         let mut stmt = conn
             .prepare(
-                "SELECT agent, tokens, note, created_at FROM spends WHERE campaign = ?1 ORDER BY created_at, id",
+                "SELECT id, agent, tokens, note, created_at FROM spends WHERE campaign = ?1 ORDER BY created_at, id",
             )
             .map_err(|err| sql_err(err, "list spends"))?;
         let rows = stmt
             .query_map([campaign], |row| {
                 Ok((
-                    row.get::<_, String>(0)?,
-                    row.get::<_, i64>(1)?,
-                    row.get::<_, String>(2)?,
-                    row.get::<_, i64>(3)?,
+                    row.get::<_, i64>(0)?,
+                    row.get::<_, String>(1)?,
+                    row.get::<_, i64>(2)?,
+                    row.get::<_, String>(3)?,
+                    row.get::<_, i64>(4)?,
                 ))
             })
             .map_err(|err| sql_err(err, "list spends"))?;
-        let pairs: Vec<(String, i64, String, i64)> = rows
+        let pairs: Vec<(i64, String, i64, String, i64)> = rows
             .collect::<rusqlite::Result<_>>()
             .map_err(|err| sql_err(err, "list spends"))?;
         pairs
             .into_iter()
-            .map(|(agent, tokens, note, created_at)| {
+            .map(|(id, agent, tokens, note, created_at)| {
                 Ok(Spend {
+                    id,
                     agent,
                     tokens: u64::try_from(tokens).map_err(|_| {
                         parabok_domain::coded(

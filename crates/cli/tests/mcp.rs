@@ -28,6 +28,7 @@ const TOOLS: &[&str] = &[
     "guide",
     "capabilities",
     "doctor",
+    "export",
     "assistant",
     "spend",
 ];

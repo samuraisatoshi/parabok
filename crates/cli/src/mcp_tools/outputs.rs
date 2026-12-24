@@ -17,6 +17,7 @@ pub fn of(tool: &str) -> Option<Value> {
         "guide" => guide(),
         "capabilities" => capabilities(),
         "doctor" => doctor(),
+        "export" => export(),
         "assistant" => assistant(),
         "spend" => spend(),
         _ => return None,
@@ -283,6 +284,29 @@ fn doctor() -> Value {
             "ok": {"type": "boolean"},
             "repo": text(),
             "checks": list(check),
+        }),
+    )
+}
+
+fn export() -> Value {
+    object(
+        &[
+            "schema_version",
+            "repo",
+            "campaigns",
+            "frontier",
+            "rejections",
+            "promotions",
+            "spends",
+        ],
+        json!({
+            "schema_version": {"type": "integer"},
+            "repo": text(),
+            "campaigns": list(text()),
+            "frontier": {"type": "array"},
+            "rejections": {"type": "array"},
+            "promotions": {"type": "array"},
+            "spends": {"type": "array"},
         }),
     )
 }

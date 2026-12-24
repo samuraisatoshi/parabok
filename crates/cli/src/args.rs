@@ -39,6 +39,21 @@ pub enum Ids {
     Full,
 }
 
+#[derive(Clone, Copy, Debug, PartialEq, Eq, ValueEnum)]
+pub enum ExportInclude {
+    All,
+    Frontier,
+    Rejections,
+    Promotions,
+    Spends,
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq, ValueEnum)]
+pub enum ExportLayout {
+    Json,
+    Tsv,
+}
+
 /// Parabok records hypotheses, their measurements and their frontier. Run `parabok assistant` first.
 #[derive(Parser, Debug)]
 #[command(name = "parabok", bin_name = "parabok", version)]
@@ -82,6 +97,9 @@ pub enum Command {
         /// Who is writing: the agent or model name.
         #[arg(long, default_value = "agent")]
         agent: String,
+        /// External correlation tag written `key=value`; repeat for multiple tags.
+        #[arg(long = "ref")]
+        refs: Vec<String>,
     },
     /// Write the files of one hypothesis into an empty folder and make it its workspace.
     Materialize {
@@ -124,6 +142,9 @@ pub enum Command {
         /// Id prefix of a parent; repeat for several. Default: the workspace hypothesis.
         #[arg(long = "parent")]
         parents: Vec<String>,
+        /// External correlation tag written `key=value`; repeat for multiple tags.
+        #[arg(long = "ref")]
+        refs: Vec<String>,
     },
     /// Attach measurements to a hypothesis, by metric or from a tlc-rs trace. The same key replays without a second trial.
     Score {
@@ -148,6 +169,9 @@ pub enum Command {
         /// Why this is a dead end, in a sentence another agent can read.
         #[arg(long)]
         reason: String,
+        /// External correlation tag written `key=value`; repeat for multiple tags.
+        #[arg(long = "ref")]
+        refs: Vec<String>,
     },
     /// Compare two hypotheses of one campaign: files added, removed and changed, and the numbers side by side.
     Compare {
@@ -243,6 +267,9 @@ pub enum Command {
         /// Why the override is justified; kept with the status it overrode.
         #[arg(long)]
         reason: Option<String>,
+        /// External correlation tag written `key=value`; repeat for multiple tags.
+        #[arg(long = "ref")]
+        refs: Vec<String>,
     },
     /// Read the campaign before you act: frontier, dead ends with reasons, what lacks a measurement, and the next call.
     Context {
@@ -268,6 +295,24 @@ pub enum Command {
     Capabilities,
     /// Run read-only integrity checks on the Parabok repository without modifying any file.
     Doctor,
+    /// Export frontier, rejections, promotions and spends as JSON or TSV for governance bridges.
+    Export {
+        /// Campaign name. Omit to export every campaign in the repository.
+        #[arg(long)]
+        campaign: Option<String>,
+        /// Sections to include: `all`, `frontier`, `rejections`, `promotions`, or `spends`.
+        #[arg(long, value_enum, default_value_t = ExportInclude::All)]
+        include: ExportInclude,
+        /// Only include records created at or after this Unix ms or UTC ISO-8601 timestamp.
+        #[arg(long)]
+        since: Option<String>,
+        /// Only include records matching every given `key=value` correlation tag.
+        #[arg(long = "ref")]
+        refs: Vec<String>,
+        /// Output layout: `json` (default) or `tsv`.
+        #[arg(long, value_enum, default_value_t = ExportLayout::Json)]
+        layout: ExportLayout,
+    },
     /// Print the operational contract for an agent, in the language of this computer.
     Assistant {
         /// Return one document of the contract instead of all of them.
@@ -288,6 +333,9 @@ pub enum Command {
         /// Who spent them: the agent or model name.
         #[arg(long, default_value = "agent")]
         agent: String,
+        /// External correlation tag written `key=value`; repeat for multiple tags.
+        #[arg(long = "ref")]
+        refs: Vec<String>,
     },
     /// Write the MCP entry of one or all runners into a project, then check that it answers. A person runs it.
     Setup {

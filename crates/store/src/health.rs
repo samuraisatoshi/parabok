@@ -8,7 +8,7 @@ use rusqlite::{Connection, OpenFlags};
 use crate::logfile::{HEADER, MAX_OBJECT};
 use crate::shared::shared_folder;
 
-pub const SCHEMA_VERSION: u32 = 1;
+pub const SCHEMA_VERSION: u32 = 2;
 const HEADER_V1: &[u8; 8] = b"PRBKLOG1";
 const REQUIRED_TABLES: &[&str] = &["campaigns", "variants", "trials", "objects"];
 

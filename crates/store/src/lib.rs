@@ -19,6 +19,7 @@ mod pack;
 mod promotions;
 mod recall;
 mod recall_store;
+mod refs;
 mod scan;
 mod schema;
 mod shared;
