@@ -1,0 +1,41 @@
+// Machine-readable self-description of this Parabok binary.
+use serde_json::{json, Value};
+
+use crate::{exposure, mcp_prompts, mcp_tools};
+
+pub const MCP_PROTOCOL_VERSION: &str = "2024-11-05";
+
+pub fn document() -> (Value, String) {
+    let version = env!("CARGO_PKG_VERSION");
+    let tools = mcp_tools::names();
+    let resources = [
+        "parabok://contract",
+        "parabok://contract/{part}",
+        "parabok://campaign/{campaign}/frontier",
+    ];
+    let prompts = [mcp_prompts::NAME];
+    let harnesses = ["claude-code", "opencode", "antigravity"];
+    let transports = ["stdio"];
+    let features = ["capabilities", "doctor"];
+    let value = json!({
+        "name": "parabok",
+        "version": version,
+        "store_schema_version": parabok_store::SCHEMA_VERSION,
+        "mcp_protocol_version": MCP_PROTOCOL_VERSION,
+        "transports": transports,
+        "cli_only": exposure::CLI_ONLY,
+        "tools": tools,
+        "resources": resources,
+        "prompts": prompts,
+        "harnesses": harnesses,
+        "features": features,
+    });
+    let text = format!(
+        "parabok {version} (schema v{}, mcp {}, {} tools, transports: {})",
+        parabok_store::SCHEMA_VERSION,
+        MCP_PROTOCOL_VERSION,
+        tools.len(),
+        transports.join(", "),
+    );
+    (value, text)
+}

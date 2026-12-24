@@ -270,6 +270,14 @@ pub fn dispatch(cli: Cli) -> Result<()> {
             }
             emit(format, value, text);
         }
+        Command::Capabilities => {
+            let (value, text) = crate::capabilities::document();
+            emit(format, value, text);
+        }
+        Command::Doctor => {
+            let (value, text) = crate::doctor::run(repo)?;
+            emit(format, value, text);
+        }
         Command::Assistant { part } => {
             let (value, text) = crate::assistant::document(part.as_deref())?;
             emit(format, value, text);

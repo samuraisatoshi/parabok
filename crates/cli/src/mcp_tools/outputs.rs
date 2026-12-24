@@ -15,6 +15,8 @@ pub fn of(tool: &str) -> Option<Value> {
         "status" => status(),
         "file_diff" => file_diff(),
         "guide" => guide(),
+        "capabilities" => capabilities(),
+        "doctor" => doctor(),
         "assistant" => assistant(),
         "spend" => spend(),
         _ => return None,
@@ -231,6 +233,56 @@ fn guide() -> Value {
             "commands": list(object(&["name", "when"], json!({"name": text(), "when": text()}))),
             "status": {"type": "object", "additionalProperties": text()},
             "this_repo": {"type": "array"},
+        }),
+    )
+}
+
+fn capabilities() -> Value {
+    object(
+        &[
+            "name",
+            "version",
+            "store_schema_version",
+            "mcp_protocol_version",
+            "transports",
+            "cli_only",
+            "tools",
+            "resources",
+            "prompts",
+            "harnesses",
+            "features",
+        ],
+        json!({
+            "name": text(),
+            "version": text(),
+            "store_schema_version": {"type": "integer"},
+            "mcp_protocol_version": text(),
+            "transports": list(text()),
+            "cli_only": list(text()),
+            "tools": list(text()),
+            "resources": list(text()),
+            "prompts": list(text()),
+            "harnesses": list(text()),
+            "features": list(text()),
+        }),
+    )
+}
+
+fn doctor() -> Value {
+    let check = object(
+        &["name", "status", "detail"],
+        json!({
+            "name": text(),
+            "status": {"type": "string", "enum": ["ok", "warn", "fail"]},
+            "detail": text(),
+        }),
+    );
+    object(
+        &["ok", "repo", "checks"],
+        json!({
+            "ok": {"type": "boolean"},
+            "repo": text(),
+            "checks": list(check),
         }),
     )
 }
