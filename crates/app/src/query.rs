@@ -111,14 +111,14 @@ impl App {
         let stored = self.ports.variants.get_variant(variant)?;
         let trials = self.ports.trials.trials_of(variant)?;
         let schema = self.ports.campaigns.schema_of(&stored.campaign)?;
-        let metrics = metrics_of(&trials, &schema);
+        let undominated = undominated_complete(&trials, &schema);
         let frontier_rows = self.frontier(&stored.campaign)?;
         let on_frontier = frontier_rows.iter().any(|row| row.variant == *variant);
         let rejection = self.ports.trials.rejection_of(variant)?;
         let beaten_by = if rejection.is_none() && !on_frontier {
-            who_beats(
+            who_beats_all(
                 &schema,
-                metrics.as_ref(),
+                &undominated,
                 &frontier_rows
                     .iter()
                     .map(|row| (row.variant, row.claim.as_str(), &row.metrics))
@@ -194,14 +194,13 @@ impl App {
             right_stored.variant.tree,
             &mut |hash| self.ports.objects.get_tree(hash),
         )?;
-        let left_metrics = metrics_of(&self.ports.trials.trials_of(left)?, &schema);
-        let right_metrics = metrics_of(&self.ports.trials.trials_of(right)?, &schema);
-        let dominance = match (&left_metrics, &right_metrics) {
-            (Some(left_values), Some(right_values)) => {
-                compare_scores(&schema, left_values, right_values)?
-            }
-            _ => ScoreRelation::Incomplete,
-        };
+        let left_trials = self.ports.trials.trials_of(left)?;
+        let right_trials = self.ports.trials.trials_of(right)?;
+        let left_undom = undominated_complete(&left_trials, &schema);
+        let right_undom = undominated_complete(&right_trials, &schema);
+        let left_metrics = left_undom.first().map(|t| t.trial.metrics.clone());
+        let right_metrics = right_undom.first().map(|t| t.trial.metrics.clone());
+        let dominance = compare_trial_sets(&schema, &left_undom, &right_undom)?;
         let mut names: Vec<String> = schema.iter().map(|spec| spec.name.clone()).collect();
         names.sort();
         let metrics = names
@@ -312,6 +311,90 @@ pub(crate) fn who_beats(
     }
     beaten.sort_by(|left, right| left.claim.cmp(&right.claim));
     Ok(beaten)
+}
+
+fn who_beats_all(
+    schema: &[MetricSpec],
+    losers: &[&StoredTrial],
+    frontier_rows: &[(Hash, &str, &BTreeMap<String, f64>)],
+) -> Result<Vec<BeatenBy>> {
+    let mut beaten: Vec<BeatenBy> = Vec::new();
+    for trial in losers {
+        for winner in who_beats(schema, Some(&trial.trial.metrics), frontier_rows)? {
+            if !beaten
+                .iter()
+                .any(|existing| existing.variant == winner.variant)
+            {
+                beaten.push(winner);
+            }
+        }
+    }
+    beaten.sort_by(|left, right| left.claim.cmp(&right.claim));
+    Ok(beaten)
+}
+
+fn compare_trial_sets(
+    schema: &[MetricSpec],
+    left: &[&StoredTrial],
+    right: &[&StoredTrial],
+) -> Result<ScoreRelation> {
+    if left.is_empty() || right.is_empty() {
+        return Ok(ScoreRelation::Incomplete);
+    }
+    if left.len() == 1 && right.len() == 1 {
+        return compare_scores(schema, &left[0].trial.metrics, &right[0].trial.metrics);
+    }
+    let mut left_beats_all_right = true;
+    for r in right {
+        let mut beaten = false;
+        for l in left {
+            if compare_scores(schema, &l.trial.metrics, &r.trial.metrics)?
+                == ScoreRelation::LeftDominates
+            {
+                beaten = true;
+                break;
+            }
+        }
+        if !beaten {
+            left_beats_all_right = false;
+            break;
+        }
+    }
+    let mut right_beats_all_left = true;
+    for l in left {
+        let mut beaten = false;
+        for r in right {
+            if compare_scores(schema, &l.trial.metrics, &r.trial.metrics)?
+                == ScoreRelation::RightDominates
+            {
+                beaten = true;
+                break;
+            }
+        }
+        if !beaten {
+            right_beats_all_left = false;
+            break;
+        }
+    }
+    Ok(match (left_beats_all_right, right_beats_all_left) {
+        (true, false) => ScoreRelation::LeftDominates,
+        (false, true) => ScoreRelation::RightDominates,
+        (false, false) => {
+            let same = left.len() == right.len()
+                && left.iter().all(|l| {
+                    right.iter().any(|r| {
+                        compare_scores(schema, &l.trial.metrics, &r.trial.metrics)
+                            .is_ok_and(|rel| rel == ScoreRelation::Tie)
+                    })
+                });
+            if same {
+                ScoreRelation::Tie
+            } else {
+                ScoreRelation::Incomparable
+            }
+        }
+        (true, true) => ScoreRelation::Incomparable,
+    })
 }
 
 fn gaps(
