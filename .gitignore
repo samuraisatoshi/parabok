@@ -1,0 +1,11 @@
+/target
+editors/**/node_modules
+.parabok/
+.parabok-workspace
+.parabok-index
+.claude/
+.cursor/
+AGENTS.md
+CLAUDE.md
+.domain-and-rag-ignore
+obsidian-vault/

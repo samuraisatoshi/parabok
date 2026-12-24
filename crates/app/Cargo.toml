@@ -1,0 +1,13 @@
+[package]
+name = "parabok-app"
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+publish.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+parabok-domain.workspace = true
+
+[lints.rust]
+unsafe_code = "forbid"

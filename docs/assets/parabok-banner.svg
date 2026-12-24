@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 180" width="760" height="180" fill="none" role="img" aria-label="Parabok — Hypothesis Graph and Pareto Frontier Outside Git">
+  <defs>
+    <linearGradient id="parabok-banner-bg" x1="0" y1="0" x2="760" y2="180" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0A1424"/>
+      <stop offset="65%" stop-color="#0D182B"/>
+      <stop offset="100%" stop-color="#0A1424"/>
+    </linearGradient>
+    <linearGradient id="parabok-banner-edge" x1="16" y1="12" x2="112" y2="116" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0EA5E9"/>
+      <stop offset="50%" stop-color="#10B981"/>
+      <stop offset="100%" stop-color="#F5B041"/>
+    </linearGradient>
+    <linearGradient id="parabok-banner-arc" x1="650" y1="42" x2="730" y2="116" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#10B981"/>
+      <stop offset="55%" stop-color="#0EA5E9"/>
+      <stop offset="100%" stop-color="#F5B041"/>
+    </linearGradient>
+  </defs>
+  <rect x="1" y="1" width="758" height="178" rx="16" fill="url(#parabok-banner-bg)" stroke="#1E2E4A" stroke-width="2"/>
+  <!-- Top Amazonian ribbon -->
+  <clipPath id="parabok-banner-top-clip">
+    <rect x="1" y="1" width="758" height="178" rx="16"/>
+  </clipPath>
+  <g clip-path="url(#parabok-banner-top-clip)">
+    <rect x="0" y="0" width="228" height="5" fill="#1B3B6F"/>
+    <rect x="228" y="0" width="152" height="5" fill="#0EA5E9"/>
+    <rect x="380" y="0" width="137" height="5" fill="#10B981"/>
+    <rect x="517" y="0" width="114" height="5" fill="#F5B041"/>
+    <rect x="631" y="0" width="68" height="5" fill="#F472B6"/>
+    <rect x="699" y="0" width="61" height="5" fill="#E11D48"/>
+  </g>
+  <!-- Ambient Pareto scatter & frontier curve -->
+  <g opacity="0.6">
+    <circle cx="662" cy="84" r="1.8" fill="#1E2E4A"/>
+    <circle cx="678" cy="108" r="1.8" fill="#1E2E4A"/>
+    <circle cx="696" cy="96" r="1.8" fill="#1E2E4A"/>
+    <circle cx="654" cy="122" r="1.8" fill="#1E2E4A"/>
+    <circle cx="688" cy="128" r="1.8" fill="#1E2E4A"/>
+    <circle cx="716" cy="124" r="1.8" fill="#E11D48" opacity="0.65"/>
+    <path d="M654 44 C676 48 688 60 698 76 C708 92 718 104 732 110" stroke="url(#parabok-banner-arc)" stroke-width="1.8" stroke-linecap="round"/>
+    <circle cx="654" cy="44" r="3.2" fill="#10B981"/>
+    <circle cx="698" cy="76" r="3.2" fill="#0EA5E9"/>
+    <circle cx="732" cy="110" r="3.2" fill="#F5B041"/>
+  </g>
+  <!-- Parabok Hex Logo -->
+  <g transform="translate(54, 28) scale(0.96875)">
+    <polygon points="64,6 114,35 114,93 64,122 14,93 14,35" fill="#0A1424" stroke="url(#parabok-banner-edge)" stroke-width="4" stroke-linejoin="round"/>
+    <polygon points="64,22 98,42 98,86 64,106 30,86 30,42" fill="#0E1B31" stroke="#1E3354" stroke-width="1.5"/>
+    <path d="M30 86 L46 76 M46 76 L62 84 M46 76 L64 22 M30 86 L82 90" stroke="#1E3354" stroke-width="1.8" stroke-linecap="round"/>
+    <circle cx="46" cy="76" r="3" fill="#334155"/>
+    <circle cx="62" cy="84" r="3" fill="#334155"/>
+    <circle cx="82" cy="90" r="3.6" fill="#E11D48" stroke="#0A1424" stroke-width="1.5"/>
+    <path d="M64 22 C84 26 94 34 98 42 C99 60 98 72 98 86" stroke="url(#parabok-banner-edge)" stroke-width="3" stroke-linecap="round" opacity="0.9"/>
+    <path d="M46 90 V42 H67 C77 42 84 48.5 84 57.5 C84 66.5 77 73 67 73 H46" stroke="#F8FAFC" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="30" cy="86" r="5" fill="#1B3B6F" stroke="#0EA5E9" stroke-width="2"/>
+    <circle cx="64" cy="22" r="5.5" fill="#10B981" stroke="#0A1424" stroke-width="2"/>
+    <circle cx="98" cy="42" r="5.5" fill="#0EA5E9" stroke="#0A1424" stroke-width="2"/>
+    <circle cx="98" cy="86" r="5.5" fill="#F5B041" stroke="#0A1424" stroke-width="2"/>
+  </g>
+  <!-- Wordmark -->
+  <text x="208" y="84" fill="#F8FAFC" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="48" font-weight="800" letter-spacing="8">PARABOK</text>
+  <!-- Tagline -->
+  <text x="208" y="112" fill="#CBD5E1" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-style="italic">Old Tupi parabok — "to select, sift the good from the flawed"</text>
+  <!-- Capabilities -->
+  <text x="208" y="138" fill="#94A3B8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" letter-spacing="0.3">Pareto Frontier · Hypothesis Graph · MCP · Rust · Git Promote</text>
+</svg>

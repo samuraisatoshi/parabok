@@ -1,0 +1,35 @@
+name: release-train
+"on":
+    workflow_dispatch:
+        inputs:
+            version:
+                description: Release X.Y.0 to freeze; cuts rc/vX.Y.0 from next
+                required: true
+                type: string
+jobs:
+    cut:
+        name: cut rc/v${{ inputs.version }}
+        if: github.ref == 'refs/heads/next'
+        permissions:
+            actions: write
+            contents: write
+            pull-requests: write
+        runs-on: ubuntu-latest
+        env:
+            GH_TOKEN: ${{ github.token }}
+            VERSION: ${{ inputs.version }}
+        steps:
+            - uses: actions/checkout@v4
+              with:
+                ref: next
+            - name: Check version, notes and branch name
+              run: ./.github/scripts/release-cut-check.sh
+            - name: Create the rc branch from the head of next
+              run: git push origin "HEAD:refs/heads/rc/v${VERSION}"
+            - name: Run CI on the rc branch
+              run: gh workflow run ci.yml --ref "rc/v${VERSION}"
+            - name: Open the promotion pull request
+              run: |
+                gh pr create --base main --head "rc/v${VERSION}" \
+                  --title "release: v${VERSION}" \
+                  --body-file "docs/releases/v${VERSION}.md"

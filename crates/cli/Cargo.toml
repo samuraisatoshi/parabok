@@ -1,0 +1,26 @@
+[package]
+name = "parabok-cli"
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+publish.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+parabok-domain.workspace = true
+parabok-app.workspace = true
+parabok-store.workspace = true
+parabok-tui.workspace = true
+parabok-text.workspace = true
+clap.workspace = true
+serde_json.workspace = true
+
+[dev-dependencies]
+rusqlite.workspace = true
+
+[[bin]]
+name = "parabok"
+path = "src/main.rs"
+
+[lints.rust]
+unsafe_code = "forbid"

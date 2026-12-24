@@ -1,0 +1,66 @@
+jobs:
+    test:
+        name: clippy + test
+        runs-on: ubuntu-latest
+        steps:
+            - uses: actions/checkout@v4
+            - uses: dtolnay/rust-toolchain@stable
+              with:
+                components: clippy
+            - run: cargo test --workspace --locked --no-fail-fast
+            - run: cargo clippy --workspace --all-targets --locked -- -D warnings
+            - name: Test the release preflight
+              run: ./.github/scripts/tests/release-preflight.test.sh
+            - name: Test the rc cut gate
+              run: ./.github/scripts/tests/release-cut-check.test.sh
+            - name: Test the release checksums
+              run: ./.github/scripts/tests/release-checksums.test.sh
+            - name: Test the Homebrew formula renderer
+              run: python3 addons/homebrew/test_render_formula.py
+            - name: Test the Scoop manifest renderer
+              run: python3 addons/scoop/test_render_manifest.py
+    train-trailers:
+        if: startsWith(github.base_ref, 'rc/') || startsWith(github.base_ref, 'stable/')
+        name: train trailers
+        permissions:
+            contents: read
+        runs-on: ubuntu-latest
+        steps:
+            - uses: actions/checkout@v4
+              with:
+                fetch-depth: "0"
+            - name: Check the fix trailers of the pull request
+              env:
+                BASE_REF: ${{ github.base_ref }}
+                PR_BODY: ${{ github.event.pull_request.body }}
+              run: ./.github/scripts/check-train-trailers.sh
+            - name: Test the trailer check
+              run: ./.github/scripts/tests/check-train-trailers.test.sh
+    windows:
+        name: windows build + test
+        permissions:
+            contents: read
+        runs-on: windows-latest
+        steps:
+            - name: Keep LF line endings
+              run: git config --global core.autocrlf false
+            - uses: actions/checkout@v4
+            - uses: dtolnay/rust-toolchain@stable
+            - run: cargo test --workspace --locked --no-fail-fast
+name: ci
+"on":
+    pull_request:
+        branches:
+            - '**'
+        types:
+            - opened
+            - synchronize
+            - reopened
+            - edited
+    push:
+        branches:
+            - main
+            - next
+            - rc/**
+            - stable/**
+    workflow_dispatch: {}

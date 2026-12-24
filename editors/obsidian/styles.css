@@ -1,0 +1,6 @@
+.parabok-view { padding: 8px; }
+.parabok-bar { display: flex; gap: 8px; margin-bottom: 8px; flex-wrap: wrap; }
+.parabok-row { display: flex; gap: 8px; align-items: center; margin: 4px 0; }
+.parabok-row span { flex: 1; }
+.parabok-error { color: var(--text-error); }
+.parabok-view pre { white-space: pre-wrap; }

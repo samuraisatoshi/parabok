@@ -1,0 +1,46 @@
+{
+  "name": "parabok-vscode",
+  "displayName": "Parabok",
+  "description": "Frontier, lineage, file diff, and recall for an Parabok repository. Shells out to the parabok executable.",
+  "version": "0.1.0",
+  "publisher": "parabok",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": ["Other"],
+  "main": "./out/extension.js",
+  "activationEvents": [],
+  "contributes": {
+    "commands": [
+      {
+        "command": "parabok.open",
+        "title": "Parabok: Abrir o visor"
+      }
+    ],
+    "configuration": {
+      "title": "Parabok",
+      "properties": {
+        "parabok.binary": {
+          "type": "string",
+          "default": "parabok",
+          "description": "Path to the parabok executable. The editor does not need Cargo or Rust."
+        },
+        "parabok.repo": {
+          "type": "string",
+          "default": "",
+          "description": "Repository folder containing .parabok. Empty uses the workspace folder."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "build": "esbuild src/extension.ts --bundle --outfile=out/extension.js --external:vscode --format=cjs --platform=node --target=node18",
+    "check": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "@types/vscode": "^1.95.0",
+    "esbuild": "^0.25.0",
+    "typescript": "^5.8.0"
+  }
+}

@@ -1,0 +1,112 @@
+name: release
+"on":
+    push:
+        tags:
+            - v[0-9]+.[0-9]+.[0-9]+
+            - v[0-9]+.[0-9]+.[0-9]+-rc[0-9]+
+jobs:
+    preflight:
+        name: preflight
+        permissions:
+            contents: read
+        runs-on: ubuntu-latest
+        outputs:
+            notes: ${{ steps.check.outputs.notes }}
+            prerelease: ${{ steps.check.outputs.prerelease }}
+        steps:
+            - uses: actions/checkout@v4
+              with:
+                fetch-depth: "0"
+            - name: 'Preflight: tag, version, notes and branch'
+              id: check
+              run: .github/scripts/release-preflight.sh
+    build:
+        name: ${{ matrix.target }}
+        needs: preflight
+        permissions:
+            contents: read
+        runs-on: ${{ matrix.os }}
+        steps:
+            - name: Keep LF line endings
+              if: runner.os == 'Windows'
+              run: git config --global core.autocrlf false
+            - uses: actions/checkout@v4
+            - uses: dtolnay/rust-toolchain@stable
+              with:
+                targets: ${{ matrix.target }}
+            - name: Test
+              if: matrix.native
+              run: cargo test --workspace --locked
+            - name: Build
+              run: cargo build --locked --release -p parabok-cli --target ${{ matrix.target }}
+            - name: Package
+              if: runner.os != 'Windows'
+              run: |
+                name="parabok-${GITHUB_REF_NAME}-${{ matrix.target }}"
+                mkdir "$name"
+                cp "target/${{ matrix.target }}/release/parabok" "$name/parabok"
+                cp LICENSE "$name/LICENSE"
+                chmod 755 "$name/parabok"
+                tar -czf "$name.tar.gz" "$name"
+            - name: Package
+              if: runner.os == 'Windows'
+              shell: pwsh
+              run: |
+                $name = "parabok-$env:GITHUB_REF_NAME-${{ matrix.target }}"
+                New-Item -ItemType Directory -Path $name | Out-Null
+                Copy-Item "target/${{ matrix.target }}/release/parabok.exe" "$name/parabok.exe"
+                Copy-Item LICENSE "$name/LICENSE"
+                Compress-Archive -Path $name -DestinationPath "$name.zip"
+            - name: Smoke test the archive
+              if: matrix.native
+              shell: bash
+              run: .github/scripts/smoke-archive.sh "$GITHUB_REF_NAME" "${{ matrix.target }}"
+            - uses: actions/upload-artifact@v4
+              with:
+                name: ${{ matrix.target }}
+                path: |
+                    parabok-*.tar.gz
+                    parabok-*.zip
+        strategy:
+            fail-fast: false
+            matrix:
+                include:
+                    - os: ubuntu-latest
+                      target: x86_64-unknown-linux-gnu
+                      native: true
+                    - os: ubuntu-24.04-arm
+                      target: aarch64-unknown-linux-gnu
+                      native: true
+                    - os: macos-latest
+                      target: aarch64-apple-darwin
+                      native: true
+                    - os: macos-latest
+                      target: x86_64-apple-darwin
+                      native: false
+                    - os: windows-latest
+                      target: x86_64-pc-windows-msvc
+                      native: true
+    publish:
+        name: publish
+        needs: [preflight, build]
+        permissions:
+            contents: write
+        runs-on: ubuntu-latest
+        steps:
+            - uses: actions/checkout@v4
+            - uses: actions/download-artifact@v4
+              with:
+                merge-multiple: true
+                path: dist
+                pattern: '*'
+            - name: Checksums
+              run: .github/scripts/release-checksums.sh dist "$GITHUB_REF_NAME"
+            - uses: softprops/action-gh-release@v2
+              with:
+                body_path: ${{ needs.preflight.outputs.notes }}
+                files: |
+                    dist/*.tar.gz
+                    dist/*.zip
+                    dist/SHA256SUMS
+                name: Parabok ${{ github.ref_name }}
+                prerelease: ${{ needs.preflight.outputs.prerelease == 'true' }}

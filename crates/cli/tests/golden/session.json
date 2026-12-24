@@ -1,0 +1,867 @@
+[
+  {
+    "args": [
+      "init",
+      "--repo",
+      "."
+    ],
+    "exit": 0,
+    "stderr": null,
+    "stdout": {
+      "repo": "."
+    }
+  },
+  {
+    "args": [
+      "campaign",
+      "create",
+      "search",
+      "--metric",
+      "tests_passed:higher",
+      "--metric",
+      "latency_ms:lower"
+    ],
+    "exit": 0,
+    "stderr": null,
+    "stdout": {
+      "campaign": "search",
+      "metrics": [
+        "tests_passed:higher",
+        "latency_ms:lower"
+      ]
+    }
+  },
+  {
+    "args": [
+      "seed",
+      "--repo",
+      ".",
+      "--campaign",
+      "search",
+      "--path",
+      "./hypothesis",
+      "--premise",
+      "the cache fits on disk",
+      "--assumption",
+      "local disk",
+      "--intent",
+      "faster",
+      "--agent",
+      "researcher"
+    ],
+    "exit": 0,
+    "stderr": null,
+    "stdout": {
+      "files": 2,
+      "hashed": 2,
+      "heaviest": [
+        {
+          "bytes": 5,
+          "path": "b.txt"
+        },
+        {
+          "bytes": 3,
+          "path": "a.txt"
+        }
+      ],
+      "tree": "0dc51aa110bfae569d3e60434309fc067a82120f44529a613bde675ad3cd1b04",
+      "variant": "d0bd3aea01be29ff2bca298ae12e0228d3da5740b267b7ce6315c59093a1955e"
+    }
+  },
+  {
+    "args": [
+      "record",
+      "--repo",
+      ".",
+      "--workspace",
+      "./hypothesis",
+      "--parent",
+      "d0bd3aea01be29ff2bca298ae12e0228d3da5740b267b7ce6315c59093a1955e",
+      "--edge",
+      "mutate",
+      "--premise",
+      "the index is a tree",
+      "--assumption",
+      "local disk",
+      "--intent",
+      "faster",
+      "--agent",
+      "researcher"
+    ],
+    "exit": 0,
+    "stderr": null,
+    "stdout": {
+      "edge": "mutate",
+      "hashed": 1,
+      "next": [
+        {
+          "do": "score",
+          "metrics": [
+            "tests_passed",
+            "latency_ms"
+          ],
+          "variant": "bd1b1224dd10"
+        }
+      ],
+      "reused": 1,
+      "status": "unmeasured",
+      "tree": "1d099dd70781f53f041049621725b94bf3190b96433636e07d8de1676d06c373",
+      "variant": "bd1b1224dd1011324431365e540241c86a703f9034e2ff68e2dc80fa49227aba"
+    }
+  },
+  {
+    "args": [
+      "materialize",
+      "--repo",
+      ".",
+      "--variant",
+      "d0bd3aea01be29ff2bca298ae12e0228d3da5740b267b7ce6315c59093a1955e",
+      "--into",
+      "./hypothesis"
+    ],
+    "exit": 1,
+    "stderr": {
+      "code": "conflict",
+      "context": {
+        "path": "./hypothesis"
+      },
+      "error": "destination is not empty",
+      "hint": "The current state refuses this request; read it with parabok status or parabok frontier, then change the request.",
+      "retryable": false
+    },
+    "stdout": null
+  },
+  {
+    "args": [
+      "materialize",
+      "--repo",
+      ".",
+      "--variant",
+      "d0bd3aea01be29ff2bca298ae12e0228d3da5740b267b7ce6315c59093a1955e",
+      "--into",
+      "./sibling"
+    ],
+    "exit": 0,
+    "stderr": null,
+    "stdout": {
+      "dest": "./sibling",
+      "files": 2,
+      "variant": "d0bd3aea01be29ff2bca298ae12e0228d3da5740b267b7ce6315c59093a1955e"
+    }
+  },
+  {
+    "args": [
+      "record",
+      "--repo",
+      ".",
+      "--workspace",
+      "./sibling",
+      "--parent",
+      "d0bd3aea01be29ff2bca298ae12e0228d3da5740b267b7ce6315c59093a1955e",
+      "--edge",
+      "mutate",
+      "--premise",
+      "the index is a hash",
+      "--assumption",
+      "local disk",
+      "--intent",
+      "faster",
+      "--agent",
+      "researcher"
+    ],
+    "exit": 0,
+    "stderr": null,
+    "stdout": {
+      "edge": "mutate",
+      "hashed": 1,
+      "next": [
+        {
+          "do": "score",
+          "metrics": [
+            "tests_passed",
+            "latency_ms"
+          ],
+          "variant": "989bb773220b"
+        }
+      ],
+      "reused": 1,
+      "status": "unmeasured",
+      "tree": "503d045e4f54c76d709984ec97f107abd5e4479501ba31f830fa2882f7506fb9",
+      "variant": "989bb773220bdd3d8cf9883e4ae6dd423f105d6e54e8e130f198d3132417d2a7"
+    }
+  },
+  {
+    "args": [
+      "score",
+      "--repo",
+      ".",
+      "--key",
+      "golden-1",
+      "--variant",
+      "d0bd3aea01be29ff2bca298ae12e0228d3da5740b267b7ce6315c59093a1955e",
+      "--metric",
+      "tests_passed=10",
+      "--metric",
+      "latency_ms=10"
+    ],
+    "exit": 0,
+    "stderr": null,
+    "stdout": {
+      "created_at": 0,
+      "duplicate": false,
+      "entered": true,
+      "metrics": {
+        "latency_ms": 10.0,
+        "tests_passed": 10.0
+      },
+      "next": [
+        {
+          "do": "record",
+          "parent": "d0bd3aea01be"
+        }
+      ],
+      "status": "on_frontier",
+      "trial": "trial#0",
+      "variant": "d0bd3aea01be29ff2bca298ae12e0228d3da5740b267b7ce6315c59093a1955e"
+    }
+  },
+  {
+    "args": [
+      "score",
+      "--repo",
+      ".",
+      "--key",
+      "golden-2",
+      "--variant",
+      "bd1b1224dd1011324431365e540241c86a703f9034e2ff68e2dc80fa49227aba",
+      "--metric",
+      "tests_passed=16",
+      "--metric",
+      "latency_ms=4"
+    ],
+    "exit": 0,
+    "stderr": null,
+    "stdout": {
+      "beat": [
+        "d0bd3aea01be"
+      ],
+      "created_at": 0,
+      "duplicate": false,
+      "entered": true,
+      "metrics": {
+        "latency_ms": 4.0,
+        "tests_passed": 16.0
+      },
+      "next": [
+        {
+          "do": "record",
+          "parent": "bd1b1224dd10"
+        }
+      ],
+      "status": "on_frontier",
+      "trial": "trial#1",
+      "variant": "bd1b1224dd1011324431365e540241c86a703f9034e2ff68e2dc80fa49227aba"
+    }
+  },
+  {
+    "args": [
+      "score",
+      "--repo",
+      ".",
+      "--key",
+      "golden-3",
+      "--variant",
+      "989bb773220bdd3d8cf9883e4ae6dd423f105d6e54e8e130f198d3132417d2a7",
+      "--metric",
+      "tests_passed=20",
+      "--metric",
+      "latency_ms=8"
+    ],
+    "exit": 0,
+    "stderr": null,
+    "stdout": {
+      "created_at": 0,
+      "duplicate": false,
+      "entered": true,
+      "metrics": {
+        "latency_ms": 8.0,
+        "tests_passed": 20.0
+      },
+      "next": [
+        {
+          "do": "record",
+          "parent": "989bb773220b"
+        }
+      ],
+      "status": "on_frontier",
+      "trial": "trial#2",
+      "variant": "989bb773220bdd3d8cf9883e4ae6dd423f105d6e54e8e130f198d3132417d2a7"
+    }
+  },
+  {
+    "args": [
+      "frontier",
+      "--repo",
+      ".",
+      "--campaign",
+      "search"
+    ],
+    "exit": 0,
+    "stderr": null,
+    "stdout": {
+      "campaign": "search",
+      "variants": [
+        {
+          "claim": "the index is a hash",
+          "metrics": {
+            "latency_ms": 8.0,
+            "tests_passed": 20.0
+          },
+          "variant": "989bb773220bdd3d8cf9883e4ae6dd423f105d6e54e8e130f198d3132417d2a7"
+        },
+        {
+          "claim": "the index is a tree",
+          "metrics": {
+            "latency_ms": 4.0,
+            "tests_passed": 16.0
+          },
+          "variant": "bd1b1224dd1011324431365e540241c86a703f9034e2ff68e2dc80fa49227aba"
+        }
+      ]
+    }
+  },
+  {
+    "args": [
+      "why",
+      "--repo",
+      ".",
+      "d0bd3aea01be29ff2bca298ae12e0228d3da5740b267b7ce6315c59093a1955e"
+    ],
+    "exit": 0,
+    "stderr": null,
+    "stdout": {
+      "agent": "researcher",
+      "assumptions": [
+        "local disk"
+      ],
+      "beaten_by": [
+        {
+          "claim": "the index is a hash",
+          "gaps": [
+            {
+              "direction": "higher",
+              "loser": 10.0,
+              "name": "tests_passed",
+              "winner": 20.0
+            },
+            {
+              "direction": "lower",
+              "loser": 10.0,
+              "name": "latency_ms",
+              "winner": 8.0
+            }
+          ],
+          "variant": "989bb773220bdd3d8cf9883e4ae6dd423f105d6e54e8e130f198d3132417d2a7"
+        },
+        {
+          "claim": "the index is a tree",
+          "gaps": [
+            {
+              "direction": "higher",
+              "loser": 10.0,
+              "name": "tests_passed",
+              "winner": 16.0
+            },
+            {
+              "direction": "lower",
+              "loser": 10.0,
+              "name": "latency_ms",
+              "winner": 4.0
+            }
+          ],
+          "variant": "bd1b1224dd1011324431365e540241c86a703f9034e2ff68e2dc80fa49227aba"
+        }
+      ],
+      "campaign": "search",
+      "child_claims": [
+        "the index is a hash",
+        "the index is a tree"
+      ],
+      "children": [
+        "989bb773220bdd3d8cf9883e4ae6dd423f105d6e54e8e130f198d3132417d2a7",
+        "bd1b1224dd1011324431365e540241c86a703f9034e2ff68e2dc80fa49227aba"
+      ],
+      "claim": "the cache fits on disk",
+      "edge": "seed",
+      "intent": "faster",
+      "on_frontier": false,
+      "parent_claims": [],
+      "parents": [],
+      "promotions": [],
+      "rejection": null,
+      "trials": [
+        {
+          "id": "trial#0",
+          "metrics": {
+            "latency_ms": 10.0,
+            "tests_passed": 10.0
+          }
+        }
+      ],
+      "variant": "d0bd3aea01be29ff2bca298ae12e0228d3da5740b267b7ce6315c59093a1955e"
+    }
+  },
+  {
+    "args": [
+      "compare",
+      "--repo",
+      ".",
+      "bd1b1224dd1011324431365e540241c86a703f9034e2ff68e2dc80fa49227aba",
+      "989bb773220bdd3d8cf9883e4ae6dd423f105d6e54e8e130f198d3132417d2a7"
+    ],
+    "exit": 0,
+    "stderr": null,
+    "stdout": {
+      "added": [],
+      "dominance": "incomparable",
+      "left": "bd1b1224dd1011324431365e540241c86a703f9034e2ff68e2dc80fa49227aba",
+      "left_claim": "the index is a tree",
+      "metrics": [
+        {
+          "direction": "lower",
+          "left": 4.0,
+          "name": "latency_ms",
+          "right": 8.0
+        },
+        {
+          "direction": "higher",
+          "left": 16.0,
+          "name": "tests_passed",
+          "right": 20.0
+        }
+      ],
+      "modified": [
+        "a.txt"
+      ],
+      "removed": [],
+      "right": "989bb773220bdd3d8cf9883e4ae6dd423f105d6e54e8e130f198d3132417d2a7",
+      "right_claim": "the index is a hash"
+    }
+  },
+  {
+    "args": [
+      "recall",
+      "--repo",
+      ".",
+      "--campaign",
+      "search",
+      "--query",
+      "tree"
+    ],
+    "exit": 0,
+    "stderr": null,
+    "stdout": {
+      "hits": [
+        {
+          "claim": "the index is a tree",
+          "parents": [
+            {
+              "claim": "the cache fits on disk",
+              "variant": "d0bd3aea01be29ff2bca298ae12e0228d3da5740b267b7ce6315c59093a1955e"
+            }
+          ],
+          "status": "on_frontier",
+          "variant": "bd1b1224dd1011324431365e540241c86a703f9034e2ff68e2dc80fa49227aba"
+        }
+      ]
+    }
+  },
+  {
+    "args": [
+      "reject",
+      "--repo",
+      ".",
+      "--variant",
+      "989bb773220bdd3d8cf9883e4ae6dd423f105d6e54e8e130f198d3132417d2a7",
+      "--reason",
+      "hash breaks ordering"
+    ],
+    "exit": 0,
+    "stderr": null,
+    "stdout": {
+      "next": [
+        {
+          "do": "record",
+          "parent": "bd1b1224dd10"
+        }
+      ],
+      "rejected": true,
+      "status": "rejected",
+      "variant": "989bb773220bdd3d8cf9883e4ae6dd423f105d6e54e8e130f198d3132417d2a7"
+    }
+  },
+  {
+    "args": [
+      "frontier",
+      "--repo",
+      ".",
+      "--campaign",
+      "search"
+    ],
+    "exit": 0,
+    "stderr": null,
+    "stdout": {
+      "campaign": "search",
+      "variants": [
+        {
+          "claim": "the index is a tree",
+          "metrics": {
+            "latency_ms": 4.0,
+            "tests_passed": 16.0
+          },
+          "variant": "bd1b1224dd1011324431365e540241c86a703f9034e2ff68e2dc80fa49227aba"
+        }
+      ]
+    }
+  },
+  {
+    "args": [
+      "spend",
+      "--repo",
+      ".",
+      "--campaign",
+      "search",
+      "--tokens",
+      "15000",
+      "--note",
+      "session",
+      "--agent",
+      "researcher"
+    ],
+    "exit": 0,
+    "stderr": null,
+    "stdout": {
+      "agent": "researcher",
+      "campaign": "search",
+      "tokens": 15000
+    }
+  },
+  {
+    "args": [
+      "context",
+      "--repo",
+      ".",
+      "--campaign",
+      "search"
+    ],
+    "exit": 0,
+    "stderr": null,
+    "stdout": {
+      "agents": [
+        "researcher"
+      ],
+      "campaign": "search",
+      "graph": [
+        {
+          "agent": "researcher",
+          "assumptions": [
+            "local disk"
+          ],
+          "beaten_by": [
+            {
+              "claim": "the index is a tree",
+              "gaps": [
+                {
+                  "direction": "higher",
+                  "loser": 10.0,
+                  "name": "tests_passed",
+                  "winner": 16.0
+                },
+                {
+                  "direction": "lower",
+                  "loser": 10.0,
+                  "name": "latency_ms",
+                  "winner": 4.0
+                }
+              ],
+              "variant": "bd1b1224dd1011324431365e540241c86a703f9034e2ff68e2dc80fa49227aba"
+            }
+          ],
+          "children": [
+            {
+              "agent": "researcher",
+              "assumptions": [
+                "local disk"
+              ],
+              "beaten_by": [],
+              "children": [],
+              "claim": "the index is a tree",
+              "created_at": 0,
+              "edge": "mutate",
+              "intent": "faster",
+              "metrics": {
+                "latency_ms": 4.0,
+                "tests_passed": 16.0
+              },
+              "rejection": null,
+              "status": "on_frontier",
+              "variant": "bd1b1224dd1011324431365e540241c86a703f9034e2ff68e2dc80fa49227aba"
+            },
+            {
+              "agent": "researcher",
+              "assumptions": [
+                "local disk"
+              ],
+              "beaten_by": [],
+              "children": [],
+              "claim": "the index is a hash",
+              "created_at": 0,
+              "edge": "mutate",
+              "intent": "faster",
+              "metrics": {
+                "latency_ms": 8.0,
+                "tests_passed": 20.0
+              },
+              "rejection": "hash breaks ordering",
+              "status": "rejected",
+              "variant": "989bb773220bdd3d8cf9883e4ae6dd423f105d6e54e8e130f198d3132417d2a7"
+            }
+          ],
+          "claim": "the cache fits on disk",
+          "created_at": 0,
+          "edge": "seed",
+          "intent": "faster",
+          "metrics": {
+            "latency_ms": 10.0,
+            "tests_passed": 10.0
+          },
+          "rejection": null,
+          "status": "superseded",
+          "variant": "d0bd3aea01be29ff2bca298ae12e0228d3da5740b267b7ce6315c59093a1955e"
+        }
+      ],
+      "interactions": {
+        "edges": {
+          "mutate": 2,
+          "seed": 1
+        },
+        "rejections": 1,
+        "trials": 3,
+        "variants": 3
+      },
+      "need": "local disk",
+      "open_for": "OPEN_FOR",
+      "opened_at": 0,
+      "problem": "the cache fits on disk",
+      "schema": [
+        {
+          "direction": "higher",
+          "name": "tests_passed"
+        },
+        {
+          "direction": "lower",
+          "name": "latency_ms"
+        }
+      ],
+      "spends": [
+        {
+          "agent": "researcher",
+          "created_at": 0,
+          "note": "session",
+          "tokens": 15000
+        }
+      ],
+      "tokens": 15000,
+      "tokens_label": "15000 tokens already recorded"
+    }
+  },
+  {
+    "args": [
+      "promote",
+      "--repo",
+      ".",
+      "--variant",
+      "bd1b1224dd1011324431365e540241c86a703f9034e2ff68e2dc80fa49227aba",
+      "--dest",
+      "./dest"
+    ],
+    "exit": 0,
+    "stderr": null,
+    "stdout": {
+      "already_promoted": false,
+      "commit": null,
+      "dest": "./dest",
+      "files": 2,
+      "forced": false,
+      "git": false,
+      "reason": null,
+      "status": "on_frontier",
+      "variant": "bd1b1224dd1011324431365e540241c86a703f9034e2ff68e2dc80fa49227aba"
+    }
+  },
+  {
+    "args": [
+      "promote",
+      "--repo",
+      ".",
+      "--variant",
+      "bd1b1224dd1011324431365e540241c86a703f9034e2ff68e2dc80fa49227aba",
+      "--git",
+      "."
+    ],
+    "exit": 0,
+    "stderr": null,
+    "stdout": {
+      "already_promoted": false,
+      "commit": "ae1823b08aea318899aef9f8bd26645246dcf8c4",
+      "dest": ".",
+      "files": 2,
+      "forced": false,
+      "git": true,
+      "reason": null,
+      "status": "on_frontier",
+      "variant": "bd1b1224dd1011324431365e540241c86a703f9034e2ff68e2dc80fa49227aba"
+    }
+  },
+  {
+    "args": [
+      "(promoted files)"
+    ],
+    "observed": {
+      "dest_a": "v2\n",
+      "git_commits": "2",
+      "git_head_a": "v2"
+    }
+  },
+  {
+    "args": [
+      "score",
+      "--repo",
+      ".",
+      "--key",
+      "golden-4",
+      "--variant",
+      "ffffffffffff",
+      "--metric",
+      "tests_passed=1",
+      "--metric",
+      "latency_ms=1"
+    ],
+    "exit": 1,
+    "stderr": {
+      "code": "variant_not_found",
+      "context": {
+        "prefix": "ffffffffffff"
+      },
+      "error": "variant not found",
+      "hint": "List variants with parabok frontier (MCP tool frontier); a prefix needs 8 to 64 hex chars.",
+      "retryable": false
+    },
+    "stdout": null
+  },
+  {
+    "args": [
+      "campaign",
+      "create",
+      "search",
+      "--metric",
+      "tests_passed:higher"
+    ],
+    "exit": 1,
+    "stderr": {
+      "code": "already_exists",
+      "context": {
+        "campaign": "search"
+      },
+      "error": "campaign already exists",
+      "hint": "The name in the context is taken; use the existing item or pass a new name.",
+      "retryable": false
+    },
+    "stdout": null
+  },
+  {
+    "args": [
+      "score",
+      "--repo",
+      ".",
+      "--key",
+      "golden-5",
+      "--variant",
+      "bd1b1224dd1011324431365e540241c86a703f9034e2ff68e2dc80fa49227aba",
+      "--metric",
+      "tests_passed=abc"
+    ],
+    "exit": 1,
+    "stderr": {
+      "code": "invalid_input",
+      "context": {
+        "metric": "tests_passed=abc"
+      },
+      "error": "metric value is not a number",
+      "hint": "Fix the argument named in the context and send it again.",
+      "retryable": false
+    },
+    "stdout": null
+  },
+  {
+    "args": [
+      "why",
+      "--repo",
+      ".",
+      "zz"
+    ],
+    "exit": 1,
+    "stderr": {
+      "code": "invalid_input",
+      "context": {
+        "prefix": "zz"
+      },
+      "error": "variant prefix must be 8 to 64 hex chars",
+      "hint": "Fix the argument named in the context and send it again.",
+      "retryable": false
+    },
+    "stdout": null
+  },
+  {
+    "args": [
+      "frontier",
+      "--repo",
+      ".",
+      "--campaign",
+      "nope"
+    ],
+    "exit": 1,
+    "stderr": {
+      "code": "campaign_not_found",
+      "context": {
+        "campaign": "nope"
+      },
+      "error": "campaign not found",
+      "hint": "List campaigns with parabok campaign list (MCP tool campaign_list), or create one.",
+      "retryable": false
+    },
+    "stdout": null
+  },
+  {
+    "args": [
+      "materialize",
+      "--repo",
+      ".",
+      "--variant",
+      "d0bd3aea01be29ff2bca298ae12e0228d3da5740b267b7ce6315c59093a1955e",
+      "--dest",
+      "./x"
+    ],
+    "exit": 1,
+    "stderr": {
+      "code": "invalid_usage",
+      "context": {
+        "op": "parse"
+      },
+      "error": "error: unexpected argument '--dest' found\n\nUsage: parabok materialize --variant <VARIANT> --into <INTO> --repo <REPO>\n\nFor more information, try '--help'.\n",
+      "hint": "The command line does not parse; run parabok --help or parabok <command> --help.",
+      "retryable": false
+    },
+    "stdout": null
+  }
+]

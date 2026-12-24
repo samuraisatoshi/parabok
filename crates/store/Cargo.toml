@@ -1,0 +1,17 @@
+[package]
+name = "parabok-store"
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+publish.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+parabok-domain.workspace = true
+rusqlite.workspace = true
+flate2.workspace = true
+reflink-copy.workspace = true
+memmap2.workspace = true
+
+[target.'cfg(any(target_os = "linux", target_os = "macos"))'.dependencies]
+libc.workspace = true

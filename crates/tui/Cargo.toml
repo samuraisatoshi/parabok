@@ -1,0 +1,16 @@
+[package]
+name = "parabok-tui"
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+publish.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+parabok-domain.workspace = true
+parabok-app.workspace = true
+parabok-text.workspace = true
+ratatui.workspace = true
+
+[lints.rust]
+unsafe_code = "forbid"
