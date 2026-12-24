@@ -50,6 +50,7 @@ fn why(claim: &str) -> WhyReport {
         beaten_by: Vec::new(),
         parent_claims: Vec::new(),
         promotions: Vec::new(),
+        refs: Vec::new(),
     }
 }
 

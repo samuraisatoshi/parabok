@@ -1,8 +1,8 @@
 use std::path::{Path, PathBuf};
 
 use crate::{
-    Hash, IdemKey, IndexEntry, KeyedInsert, ListedFile, Marker, MetricSpec, Result, Spend,
-    StoredTrial, StoredVariant, TreeEntry, Trial, Variant,
+    Hash, IdemKey, IndexEntry, KeyedInsert, ListedFile, Marker, MetricSpec, RefTag, Result, Spend,
+    StoredRef, StoredRejection, StoredTrial, StoredVariant, TreeEntry, Trial, Variant,
 };
 
 pub struct PackReport {
@@ -41,7 +41,7 @@ pub trait SpendStore: Send + Sync {
         tokens: u64,
         note: &str,
         now: i64,
-    ) -> Result<()>;
+    ) -> Result<i64>;
     fn spends_of(&self, campaign: &str) -> Result<Vec<Spend>>;
 }
 
@@ -59,6 +59,20 @@ pub trait TrialStore: Send + Sync {
     fn trials_of(&self, variant: &Hash) -> Result<Vec<StoredTrial>>;
     fn reject(&self, variant: &Hash, reason: &str, now: i64) -> Result<()>;
     fn rejection_of(&self, variant: &Hash) -> Result<Option<String>>;
+    fn rejections_in(&self, campaign: &str) -> Result<Vec<StoredRejection>>;
+}
+
+pub trait RefStore: Send + Sync {
+    fn insert_refs(
+        &self,
+        campaign: &str,
+        entity_kind: &str,
+        entity_id: &str,
+        refs: &[RefTag],
+        now: i64,
+    ) -> Result<()>;
+    fn refs_of(&self, entity_kind: &str, entity_id: &str) -> Result<Vec<RefTag>>;
+    fn refs_in(&self, campaign: &str) -> Result<Vec<StoredRef>>;
 }
 
 pub trait RecallStore: Send + Sync {

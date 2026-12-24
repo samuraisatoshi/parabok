@@ -29,6 +29,8 @@ pub fn document() -> (Value, String) {
         "doctor",
         "multi_workspace_roots",
         "six_harnesses",
+        "refs",
+        "export",
     ];
     let value = json!({
         "name": "parabok",

@@ -33,7 +33,7 @@ fn capabilities_reports_version_schema_tools_and_transports() {
     let body = run_json(&["capabilities"]);
     assert_eq!(body["name"], "parabok");
     assert_eq!(body["version"], env!("CARGO_PKG_VERSION"));
-    assert_eq!(body["store_schema_version"], 1);
+    assert_eq!(body["store_schema_version"], 2);
     assert_eq!(body["transports"][0], "stdio");
     let tools = body["tools"].as_array().unwrap();
     assert!(tools.iter().any(|t| t == "capabilities"));

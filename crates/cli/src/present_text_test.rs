@@ -50,6 +50,7 @@ fn beaten_text_says_the_motive_was_not_recorded() {
         }],
         parent_claims: Vec::new(),
         promotions: Vec::new(),
+        refs: Vec::new(),
     };
     let text = why(&report).1;
     assert!(text.contains("Superada por sessão gravada."), "{text}");
@@ -83,6 +84,7 @@ fn english_text_names_the_missing_motive() {
         beaten_by: Vec::new(),
         parent_claims: Vec::new(),
         promotions: Vec::new(),
+        refs: Vec::new(),
     };
     let text = why(&report).1;
     assert!(text.contains("Motive was not recorded."), "{text}");

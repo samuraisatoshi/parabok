@@ -20,6 +20,7 @@ mod plan;
 mod ports;
 mod premise;
 mod promotion;
+mod refs;
 mod spend;
 mod standing;
 mod status;
@@ -49,12 +50,14 @@ pub use pareto::{ScoreRelation, ScoredVariant, compare_scores, frontier};
 pub use plan::{ListedFile, Plan, plan_changes};
 pub use ports::{
     BlobCache, CampaignStore, CheckoutWrite, Clock, DirectoryScan, GitPort, IndexIo, MarkerIo,
-    ObjectStore, PackReport, RecallStore, SpendStore, TrialStore, VariantStore, WorkspaceRegistry,
+    ObjectStore, PackReport, RecallStore, RefStore, SpendStore, TrialStore, VariantStore,
+    WorkspaceRegistry,
 };
 pub use premise::Premise;
 pub use promotion::{
     Begun, DestKind, Phase, PromotionKey, PromotionRequest, PromotionStore, PromotionView,
 };
+pub use refs::{MAX_REF_KEY_LEN, MAX_REF_VALUE_LEN, RefTag, StoredRef, StoredRejection, parse_refs};
 pub use spend::Spend;
 pub use standing::{Contender, Standing, standing, undominated_complete};
 pub use status::{ON_FRONTIER, REJECTED, SUPERSEDED, UNMEASURED};

@@ -1,7 +1,7 @@
 use std::collections::BTreeMap;
 use std::path::PathBuf;
 
-use parabok_domain::{Direction, EdgeKind, Hash, PromotionView, ScoreRelation, TreeDiff};
+use parabok_domain::{Direction, EdgeKind, Hash, PromotionView, RefTag, ScoreRelation, TreeDiff};
 
 #[derive(Clone, Debug)]
 pub struct CampaignReport {
@@ -152,6 +152,7 @@ pub struct WhyReport {
     pub beaten_by: Vec<BeatenBy>,
     pub parent_claims: Vec<String>,
     pub promotions: Vec<PromotionView>,
+    pub refs: Vec<RefTag>,
 }
 
 #[derive(Clone, Debug)]

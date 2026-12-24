@@ -208,7 +208,7 @@ pub fn file_diff(left: &Hash, right: &Hash, path: &str, diff: &str) -> (Value, S
 }
 
 pub fn why(report: &WhyReport) -> (Value, String) {
-    let value = json!({
+    let mut value = json!({
         "variant": hex(&report.variant),
         "campaign": report.campaign,
         "edge": edge(report.edge),
@@ -226,6 +226,20 @@ pub fn why(report: &WhyReport) -> (Value, String) {
         "child_claims": report.child_claims,
         "promotions": report.promotions.iter().map(promotion_json).collect::<Vec<_>>(),
     });
+    if !report.refs.is_empty()
+        && let Some(obj) = value.as_object_mut()
+    {
+        obj.insert(
+            "refs".to_string(),
+            json!(
+                report
+                    .refs
+                    .iter()
+                    .map(|tag| json!({"key": tag.key, "value": tag.value}))
+                    .collect::<Vec<_>>()
+            ),
+        );
+    }
     let mut text = format!("{}\n", report.claim);
     if !report.assumptions.is_empty() {
         let _ = writeln!(
