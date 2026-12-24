@@ -112,6 +112,13 @@ A fronteira de cada campanha é o recurso MCP `parabok://campaign/<nome>/frontie
 
 `parabok setup <runner>` suporta todos os seis harnesses — `claude-code` (`.mcp.json`), `opencode` (`opencode.json`), `antigravity` (`.agents/plugins/parabok/mcp_config.json` + `plugin.json`), `cursor` (`.cursor/mcp.json`), `grok` (`.grok/mcp.json`), `codex` (bloco gerenciado em `.codex/config.toml`) ou `all` — com `--transport stdio|http` e `--url`. Em modo `stdio`, sobe o comando (`--command`, padrão `parabok` no `PATH`) e valida as ferramentas e o prompt `research_loop` antes de gravar. Outras entradas e chaves ficam intactas (inclusive blocos `# BEGIN UKAR-MCP MANAGED` em `.codex/config.toml`). Arquivos que não podem ser mesclados com segurança são recusados sem alteração. `--dry-run` mostra o resultado sem gravar nada. Uma pessoa executa o `setup`; ele não é uma ferramenta MCP.
 
+#### Contratos canônicos de integração
+
+Para consumidores e orquestradores externos, os contratos canônicos de provedor do Parabok ficam em `docs/contracts/`:
+- `docs/contracts/plugin-cli-contract.md` — descoberta do binário, `capabilities`, `doctor` somente leitura e contrato JSON de erros.
+- `docs/contracts/mcp-transport-and-workspace-contract.md` — transportes `stdio` / Streamable HTTP, multi-workspace `roots` / `?repo=`, invariantes de segurança e formatos dos 6 harnesses.
+- `docs/contracts/governance-export-and-refs-contract.md` — tags de correlação `--ref`, schemas JSON/TSV de `export` e taxonomia canônica de status de hipótese.
+
 ## Uma campanha
 
 Uma campanha é uma pergunta. Você nomeia os números antes da primeira tentativa. `lower` significa que o número menor é melhor. `higher` significa que o número maior é melhor.

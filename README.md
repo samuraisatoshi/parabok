@@ -112,6 +112,13 @@ The frontier of each campaign is the MCP resource `parabok://campaign/<name>/fro
 
 `parabok setup <runner>` supports all six harnesses — `claude-code` (`.mcp.json`), `opencode` (`opencode.json`), `antigravity` (`.agents/plugins/parabok/mcp_config.json` + `plugin.json`), `cursor` (`.cursor/mcp.json`), `grok` (`.grok/mcp.json`), `codex` (`.codex/config.toml` managed block), or `all` — with `--transport stdio|http` and `--url`. In `stdio` mode it starts the command (`--command`, default `parabok` on `PATH`) and verifies tools and `research_loop` before writing. Other entries and keys stay intact (including existing `# BEGIN UKAR-MCP MANAGED` blocks in `.codex/config.toml`). Files that cannot be merged safely (non-plain JSON, OpenCode `mcp.servers`, or unmanaged `[mcp_servers.parabok]` TOML sections) are refused and left untouched. `--dry-run` shows the result and writes nothing. A person runs `setup`; it is not an MCP tool.
 
+#### Canonical integration contracts
+
+For external consumers and orchestrators, Parabok's canonical provider contracts live under `docs/contracts/`:
+- `docs/contracts/plugin-cli-contract.md` — binary discovery, `capabilities`, read-only `doctor`, and JSON error contract.
+- `docs/contracts/mcp-transport-and-workspace-contract.md` — `stdio` / Streamable HTTP transports, multi-workspace `roots` / `?repo=`, security invariants, and 6-harness config shapes.
+- `docs/contracts/governance-export-and-refs-contract.md` — `--ref` correlation tags, `export` JSON/TSV schemas, and canonical hypothesis status taxonomy.
+
 ## One campaign
 
 A campaign is one question. You name the numbers before the first attempt. `lower` means a smaller number is better. `higher` means a larger number is better.
