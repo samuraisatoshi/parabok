@@ -1,8 +1,10 @@
+use std::cell::RefCell;
+
 use parabok_app::{
     BacktrackReport, MaterializeReport, PromoteReport, RecordReport, ScoreReport, SeedReport,
     StatusReport, TransferReport,
 };
-use parabok_domain::{Direction, EdgeKind, Hash, PackReport, Phase, PromotionView};
+use parabok_domain::{Direction, EdgeKind, Hash, PackReport, Phase, PromotionView, Result};
 use serde_json::{Value, json};
 
 use crate::args::Format;
@@ -10,8 +12,38 @@ use crate::args::Format;
 pub use crate::present_analysis::{compare, file_diff, frontier, recall, why};
 pub(crate) use crate::present_analysis::{beaten_json, beaten_line};
 
+thread_local! {
+    static CAPTURED: RefCell<Option<Option<Value>>> = const { RefCell::new(None) };
+}
+
+/// Captures the JSON value emitted on the current thread instead of writing to stdout.
+pub fn capture(body: impl FnOnce() -> Result<()>) -> Result<Option<Value>> {
+    let _ = crate::notes::take();
+    CAPTURED.with(|cell| *cell.borrow_mut() = Some(None));
+    let outcome = body();
+    let value = CAPTURED.with(|cell| cell.borrow_mut().take().flatten());
+    let _ = crate::notes::take();
+    outcome.map(|()| value)
+}
+
 pub fn emit(format: Format, value: Value, text: String) {
     let warnings = crate::notes::take();
+    let captured = CAPTURED.with(|cell| {
+        let mut guard = cell.borrow_mut();
+        if let Some(slot) = guard.as_mut() {
+            let (attached, aside) = crate::notes::attach(value.clone(), &warnings);
+            if let Some(aside) = aside {
+                eprintln!("{aside}");
+            }
+            *slot = Some(attached);
+            true
+        } else {
+            false
+        }
+    });
+    if captured {
+        return;
+    }
     match format {
         Format::Json => {
             let (value, aside) = crate::notes::attach(value, &warnings);

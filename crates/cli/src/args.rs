@@ -360,8 +360,18 @@ pub enum Command {
     },
     /// Open the terminal interface for a person.
     Tui,
-    /// Speak MCP on stdio so an agent can call the tools. It does not open the store.
-    Mcp,
+    /// Speak MCP on stdio or Streamable HTTP (`--http`) so an agent can call the tools.
+    Mcp {
+        /// Optional Streamable HTTP bind address, for example `127.0.0.1:6589`. Omit for stdio.
+        #[arg(long)]
+        http: Option<String>,
+        /// Name of an environment variable holding a bearer token required on HTTP `/mcp`.
+        #[arg(long = "bearer-env")]
+        bearer_env: Option<String>,
+        /// Allow binding `--http` to a non-loopback address (requires `--bearer-env`).
+        #[arg(long = "allow-remote")]
+        allow_remote: bool,
+    },
     /// Serve a read-only web page of the campaigns for a person.
     Web {
         /// Address and port to listen on.

@@ -1,11 +1,13 @@
 // Warnings raised while a store opens ride out with the next result.
+use std::cell::RefCell;
 use std::path::Path;
-use std::sync::Mutex;
 
 use parabok_store::{SharedKind, shared_folder};
 use serde_json::{Value, json};
 
-static PENDING: Mutex<Vec<Value>> = Mutex::new(Vec::new());
+thread_local! {
+    static PENDING: RefCell<Vec<Value>> = const { RefCell::new(Vec::new()) };
+}
 
 /// Called when a store opens; a store on a network or synced folder leaves a warning.
 pub fn store_opened(repo: &Path) {
@@ -18,19 +20,17 @@ pub fn store_opened(repo: &Path) {
         "detail": shared.detail,
         "path": shared.path.display().to_string(),
     });
-    if let Ok(mut pending) = PENDING.lock()
-        && !pending.contains(&warning)
-    {
-        pending.push(warning);
-    }
+    PENDING.with(|cell| {
+        let mut pending = cell.borrow_mut();
+        if !pending.contains(&warning) {
+            pending.push(warning);
+        }
+    });
 }
 
-/// Hands out what is pending, once.
+/// Hands out what is pending on this thread, once.
 pub fn take() -> Vec<Value> {
-    PENDING
-        .lock()
-        .map(|mut pending| std::mem::take(&mut *pending))
-        .unwrap_or_default()
+    PENDING.with(|cell| std::mem::take(&mut *cell.borrow_mut()))
 }
 
 /// An object result gains `warnings`; any other shape keeps itself and the warnings go aside.

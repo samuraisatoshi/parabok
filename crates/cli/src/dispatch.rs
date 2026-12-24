@@ -366,7 +366,19 @@ pub fn dispatch(cli: Cli) -> Result<()> {
             emit(format, value, text);
         }
         Command::Tui => parabok_tui::run(&from_repo(repo)?)?,
-        Command::Mcp => crate::mcp::serve()?,
+        Command::Mcp {
+            http: None, ..
+        } => crate::mcp::serve()?,
+        Command::Mcp {
+            http: Some(bind),
+            bearer_env,
+            allow_remote,
+        } => crate::mcp_http::listen(crate::mcp_http::HttpOptions {
+            bind,
+            bearer_env,
+            allow_remote,
+            format,
+        })?,
         Command::Web { bind } => crate::web::listen(repo, &bind, format)?,
         Command::Obsidian { vault } => crate::obsidian::install(format, repo, vault)?,
     }

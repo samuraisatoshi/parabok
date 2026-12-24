@@ -2,6 +2,7 @@
 use std::collections::BTreeMap;
 use std::fs;
 use std::path::{Path, PathBuf};
+use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::{Arc, Mutex, MutexGuard};
 use std::time::{Duration, SystemTime};
 
@@ -22,6 +23,7 @@ pub type Notify = Arc<dyn Fn(&Value) + Send + Sync>;
 #[derive(Default)]
 pub struct Watch {
     seen: Mutex<BTreeMap<String, Value>>,
+    closed: AtomicBool,
 }
 
 impl Watch {
@@ -29,6 +31,15 @@ impl Watch {
         self.seen
             .lock()
             .unwrap_or_else(|poisoned| poisoned.into_inner())
+    }
+
+    pub fn close(&self) {
+        self.closed.store(true, Ordering::Relaxed);
+        self.seen().clear();
+    }
+
+    pub fn is_closed(&self) -> bool {
+        self.closed.load(Ordering::Relaxed)
     }
 }
 
@@ -181,6 +192,9 @@ pub fn watch(watch: Arc<Watch>, roots: Arc<Roots>, notify: Notify) {
         let mut last: BTreeMap<PathBuf, Vec<(String, u64, SystemTime)>> = BTreeMap::new();
         loop {
             std::thread::sleep(TICK);
+            if watch.is_closed() {
+                break;
+            }
             let uris: Vec<String> = watch.seen().keys().cloned().collect();
             if uris.is_empty() {
                 continue;

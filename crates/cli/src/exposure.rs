@@ -44,7 +44,7 @@ pub fn of(command: &Command) -> Exposure {
         Command::Serve { .. }
         | Command::Tui
         | Command::Setup { .. }
-        | Command::Mcp
+        | Command::Mcp { .. }
         | Command::Web { .. }
         | Command::Obsidian { .. } => Exposure::CliOnly,
     }

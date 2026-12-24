@@ -23,7 +23,7 @@ pub fn document() -> (Value, String) {
         "grok",
         "codex",
     ];
-    let transports = ["stdio"];
+    let transports = ["stdio", "http"];
     let features = [
         "capabilities",
         "doctor",
@@ -31,6 +31,7 @@ pub fn document() -> (Value, String) {
         "six_harnesses",
         "refs",
         "export",
+        "streamable_http",
     ];
     let value = json!({
         "name": "parabok",
