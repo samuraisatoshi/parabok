@@ -86,6 +86,11 @@ fn given(tool: &Tool, field: &Field, input: &Map<String, Value>) -> Result<Vec<S
             check_prefix(tool, field, &text)?;
             Ok(vec![text])
         }
+        (Kind::Hash, value) => {
+            let text = text_of(tool, field.name, value)?.unwrap_or_default();
+            check_hash(tool, field, &text)?;
+            Ok(vec![text])
+        }
         (Kind::Texts, Some(value)) => list_of(tool, field, value),
         (Kind::Prefixes, Some(value)) => {
             let items = list_of(tool, field, value)?;
@@ -157,5 +162,15 @@ fn check_prefix(tool: &Tool, field: &Field, text: &str) -> Result<()> {
     Err(
         refuse(tool, field.name, "value is not a hypothesis id prefix")
             .ctx("pattern", "8 to 64 hex characters"),
+    )
+}
+
+fn check_hash(tool: &Tool, field: &Field, text: &str) -> Result<()> {
+    if text.len() == 64 && text.bytes().all(|b| b.is_ascii_hexdigit()) {
+        return Ok(());
+    }
+    Err(
+        refuse(tool, field.name, "value is not a full hypothesis id")
+            .ctx("pattern", "64 hex characters"),
     )
 }

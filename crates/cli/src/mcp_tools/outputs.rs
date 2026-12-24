@@ -12,6 +12,10 @@ pub fn of(tool: &str) -> Option<Value> {
         "why" => why(),
         "compare" => compare(),
         "context" => context(),
+        "status" => status(),
+        "file_diff" => file_diff(),
+        "guide" => guide(),
+        "assistant" => assistant(),
         "spend" => spend(),
         _ => return None,
     })
@@ -176,6 +180,74 @@ fn context() -> Value {
         json!({"campaign": text(), "graph": {"type": "array"}, "schema": {"type": "array"}, "problem": text()}),
     );
     json!({"type": "object", "anyOf": [summary, tree, full]})
+}
+
+fn status() -> Value {
+    object(
+        &[
+            "campaign",
+            "variant",
+            "claim",
+            "edge",
+            "metrics",
+            "on_frontier",
+            "clean",
+            "added",
+            "deleted",
+            "dirty",
+            "hashed",
+        ],
+        json!({
+            "campaign": text(),
+            "variant": text(),
+            "claim": text(),
+            "edge": text(),
+            "metrics": metrics(),
+            "on_frontier": {"type": "boolean"},
+            "clean": {"type": "integer"},
+            "added": list(text()),
+            "deleted": list(text()),
+            "dirty": list(text()),
+            "hashed": {"type": "integer"},
+        }),
+    )
+}
+
+fn file_diff() -> Value {
+    object(
+        &["left", "right", "path", "diff"],
+        json!({"left": text(), "right": text(), "path": text(), "diff": text()}),
+    )
+}
+
+fn guide() -> Value {
+    object(
+        &["tool", "read_first", "assistant", "example", "commands", "status"],
+        json!({
+            "tool": text(),
+            "read_first": text(),
+            "assistant": text(),
+            "example": text(),
+            "commands": list(object(&["name", "when"], json!({"name": text(), "when": text()}))),
+            "status": {"type": "object", "additionalProperties": text()},
+            "this_repo": {"type": "array"},
+        }),
+    )
+}
+
+fn assistant() -> Value {
+    let doc = object(
+        &["id", "source", "text", "metadata"],
+        json!({"id": text(), "source": text(), "text": text(), "metadata": {"type": "object"}}),
+    );
+    object(
+        &["lang", "index", "documents"],
+        json!({
+            "lang": text(),
+            "index": object(&["mcp", "tool", "search", "instruction"], json!({"mcp": text(), "tool": text(), "search": text(), "instruction": text()})),
+            "documents": list(doc),
+        }),
+    )
 }
 
 fn spend() -> Value {
