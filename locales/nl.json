@@ -215,5 +215,8 @@
   "effect_beat": "Versloeg: {ids}.",
   "next_record": "Volgende: vastleggen vanaf {id}.",
   "research_loop_intro": "Werk aan de Parabok-campagne {campaign}. Herhaal deze lus tot het werk klaar is: lees haar met `context`, leg één hypothese vast, meet haar en beslis dan: verwerp haar of bouw erop voort. Volg het contract hieronder.",
-  "research_loop_intro_any": "Werk aan de Parabok-campagne van deze repository. Herhaal deze lus tot het werk klaar is: lees haar met `context`, leg één hypothese vast, meet haar en beslis dan: verwerp haar of bouw erop voort. Volg het contract hieronder."
+  "research_loop_intro_any": "Werk aan de Parabok-campagne van deze repository. Herhaal deze lus tot het werk klaar is: lees haar met `context`, leg één hypothese vast, meet haar en beslis dan: verwerp haar of bouw erop voort. Volg het contract hieronder.",
+  "spend_total": "campagne {campaign} telt {total} tokens",
+  "guide_live_heading": "In deze repository nu:",
+  "obsidian_installed": "Viewer geïnstalleerd in {vault}. In Obsidian is het commando Open Parabok."
 }

@@ -286,7 +286,10 @@ pub fn dispatch(cli: Cli) -> Result<()> {
             emit(
                 format,
                 serde_json::json!({ "campaign": campaign, "tokens": total, "agent": agent }),
-                format!("campanha {campaign} soma {total} tokens"),
+                parabok_text::fill(
+                    "spend_total",
+                    &[("campaign", campaign.as_str()), ("total", &total.to_string())],
+                ),
             );
         }
         Command::Setup {
@@ -370,7 +373,7 @@ fn parse_scores(raw: &[String]) -> Result<BTreeMap<String, f64>> {
 fn live_repo(app: &parabok_app::App) -> Result<(serde_json::Value, String)> {
     let names = app.campaigns()?;
     let mut reports = Vec::new();
-    let mut text = String::from("\nNeste repositório agora:\n");
+    let mut text = format!("\n{}\n", parabok_text::tr("guide_live_heading"));
     for name in &names {
         let report = app.context(name)?;
         let (value, body) =

@@ -215,5 +215,8 @@
   "effect_beat": "Superó: {ids}.",
   "next_record": "Siguiente: registrar a partir de {id}.",
   "research_loop_intro": "Trabaja en la campaña Parabok {campaign}. Repite este ciclo hasta terminar: léela con `context`, registra una hipótesis, mídela y decide: recházala o construye sobre ella. Sigue el contrato de abajo.",
-  "research_loop_intro_any": "Trabaja en la campaña Parabok de este repositorio. Repite este ciclo hasta terminar: léela con `context`, registra una hipótesis, mídela y decide: recházala o construye sobre ella. Sigue el contrato de abajo."
+  "research_loop_intro_any": "Trabaja en la campaña Parabok de este repositorio. Repite este ciclo hasta terminar: léela con `context`, registra una hipótesis, mídela y decide: recházala o construye sobre ella. Sigue el contrato de abajo.",
+  "spend_total": "la campaña {campaign} suma {total} tokens",
+  "guide_live_heading": "En este repositorio ahora:",
+  "obsidian_installed": "Visor instalado en {vault}. En Obsidian, el comando es Open Parabok."
 }
