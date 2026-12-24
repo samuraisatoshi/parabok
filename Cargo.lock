@@ -995,14 +995,14 @@ dependencies = [
 
 [[package]]
 name = "parabok-app"
-version = "1.0.0"
+version = "1.1.0"
 dependencies = [
  "parabok-domain",
 ]
 
 [[package]]
 name = "parabok-cli"
-version = "1.0.0"
+version = "1.1.0"
 dependencies = [
  "clap",
  "parabok-app",
@@ -1016,14 +1016,14 @@ dependencies = [
 
 [[package]]
 name = "parabok-domain"
-version = "1.0.0"
+version = "1.1.0"
 dependencies = [
  "blake3",
 ]
 
 [[package]]
 name = "parabok-store"
-version = "1.0.0"
+version = "1.1.0"
 dependencies = [
  "flate2",
  "libc",
@@ -1035,14 +1035,14 @@ dependencies = [
 
 [[package]]
 name = "parabok-text"
-version = "1.0.0"
+version = "1.1.0"
 dependencies = [
  "serde_json",
 ]
 
 [[package]]
 name = "parabok-tui"
-version = "1.0.0"
+version = "1.1.0"
 dependencies = [
  "parabok-app",
  "parabok-domain",
