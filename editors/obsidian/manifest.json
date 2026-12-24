@@ -1,7 +1,7 @@
 {
   "id": "parabok",
   "name": "Parabok",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "minAppVersion": "1.5.0",
   "description": "Frontier, lineage, file diff, and recall for a Parabok repository. Talks to the parabok executable.",
   "author": "parabok",
