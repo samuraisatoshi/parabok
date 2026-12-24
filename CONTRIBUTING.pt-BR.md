@@ -44,7 +44,7 @@ Regras:
 2. Nenhum arquivo Rust passa de 540 linhas.
 3. Comentários têm no máximo duas linhas. A explicação longa fica num documento referenciado pelo comentário.
 4. Os valores de status no JSON continuam `on_frontier`, `superseded`, `rejected` e `unmeasured`.
-5. Sem regressões: o teste da sessão documentada (`crates/cli/tests/golden_session.rs`) repete a sessão da documentação contra o transcript da 0.1.2. Corpos de erro só podem ganhar campos. Uma mudança de comportamento intencional regenera o transcript no mesmo pull request e explica o motivo.
+5. Sem regressões: o teste da sessão documentada (`crates/cli/tests/golden_session.rs`) repete a sessão da documentação contra o transcript golden. Corpos de erro só podem ganhar campos. Uma mudança de comportamento intencional regenera o transcript no mesmo pull request e explica o motivo.
 
 ## 4. Como contribuir
 

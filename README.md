@@ -8,7 +8,7 @@
 
 [English](README.md) · [Português](README.pt-BR.md)
 
-Parabok (Agent Code Variant Control) is where a coding agent keeps the attempts that should not become commits.
+Parabok is where a coding agent keeps the attempts that should not become commits.
 
 An agent tries many versions of the same change. Putting every failed try in Git fills the repository, and the next agent gets lost in that history. Parabok records each attempt as a hypothesis: the idea, the files, and the measurement. You see which attempts still compete. Git receives one tree, the one you approve.
 
@@ -77,7 +77,7 @@ The default is JSON. `lang` is the locale (`en-US` when the language is missing 
 
 Work goes through the same binary. `seed`, `record`, `score`, `frontier`, `why`, `recall`, `compare`, `reject`, and `promote` are the verbs. Do not open `.parabok/graph.sqlite`, the log, or the pack. In JSON, read the field `status`. The four values stay `on_frontier`, `superseded`, `rejected`, and `unmeasured`. The translated sentence is for a person.
 
-Keep `.parabok/` on a local disk. A store on a network folder, or in a Dropbox, OneDrive, iCloud Drive, or similar synced folder, makes every command add a `warnings` item with `code` `shared_folder`; a list result keeps its shape and the warning goes to stderr. Processes on one machine take a file lock on the object log and wait a bounded time, then fail with `store_busy`. An object log from 0.1.2 is upgraded on first write and 0.1.2 then refuses the store, so do not mix 0.1.2 and newer binaries on one store.
+Keep `.parabok/` on a local disk. A store on a network folder, or in a Dropbox, OneDrive, iCloud Drive, or similar synced folder, makes every command add a `warnings` item with `code` `shared_folder`; a list result keeps its shape and the warning goes to stderr. Processes on one machine take a file lock on the object log and wait a bounded time, then fail with `store_busy`.
 
 An agent reads the campaign with `parabok context --view summary` (the MCP `context` tool answers that way by default): the frontier, the dead ends with their reasons, what still lacks a number, and `next`. It costs under 3 KB at 30 hypotheses where the full map costs 19 KB, and it stays bounded as the campaign grows. `--view tree` is one table of every hypothesis with its parent and who beat it; `--view full` is the whole map. Ids are short (12 hex or more, always resolvable); `--ids full` gives 64 hex. A table declares its `cols` once and sends one array per row; `n` is its true length and `omitted` the rows cut by `--limit`.
 
@@ -226,8 +226,6 @@ parabok --format text score --key series-1 --variant <series> --metric residual=
 ```
 
 Every `score` carries a `--key` of your choosing (1 to 128 characters from `A-Za-z0-9._:-`). One key stands for one attempt: if a call times out, send it again with the same key and the same numbers. The answer says `duplicate: true` and nothing new is written. The same key with other numbers fails with `idempotency_conflict`.
-
-A store written by 0.1.2 may hold a trial scored as `-0.0`, whose id no longer matched its numbers. The next read of that variant repairs it on its own, with no command to run. The trial keeps its numbers and its time. If another trial already holds the repaired id and is identical, the two become one. A trial that fails the check for any other reason is never touched and still fails with `integrity_failure`.
 
 Simpson beats the trapezoid rule on both numbers, so the trapezoid attempt drops off the list of what still competes. Simpson and the series both stay: Simpson uses fewer evaluations, the series has the smaller error. Neither one wins on both numbers.
 

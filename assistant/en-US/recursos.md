@@ -29,7 +29,7 @@ The text a person sees follows the computer language (`LC_ALL`, then `LC_MESSAGE
 
 The store is `.parabok/` in the `--repo` directory: an append-only log, a pack, and SQLite. The seeded folder keeps `.parabok-workspace` and `.parabok-index`.
 
-Keep `.parabok/` on a local disk. A store on a network folder, or in a Dropbox, OneDrive, iCloud Drive, or similar synced folder, makes every command add a `warnings` item with `code` `shared_folder`; a list result keeps its shape and the warning goes to stderr. Processes on one machine take a file lock on the object log and wait a bounded time, then fail with `store_busy`. An object log from 0.1.2 is upgraded on first write and 0.1.2 then refuses the store, so do not mix 0.1.2 and newer binaries on one store.
+Keep `.parabok/` on a local disk. A store on a network folder, or in a Dropbox, OneDrive, iCloud Drive, or similar synced folder, makes every command add a `warnings` item with `code` `shared_folder`; a list result keeps its shape and the warning goes to stderr. Processes on one machine take a file lock on the object log and wait a bounded time, then fail with `store_busy`.
 
 The scan does not read `.gitignore`. It skips `.git`, `.parabok`, `target`, `node_modules`, `.build`, and `DerivedData`. A `.parabokignore` at the root of the seeded folder lists relative prefixes; that file does not enter the hash. A symlink during the scan is an error. A hardlink is forbidden.
 
