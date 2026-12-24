@@ -147,37 +147,6 @@ parabok --format text promote --variant <id> --git <checkout>
 
 Ask `frontier` (who still competes), `why` (one attempt), `compare` (two attempts), and `recall` (find an attempt by the sentence you wrote). Do not open `.parabok/graph.sqlite`, the log, or the pack.
 
-## Parabok and container-use
-
-[container-use](https://github.com/dagger/container-use) (Dagger) gives a coding agent a sandbox and a Git branch, so the experiment does not touch your checkout. Parabok remembers the attempts, the numbers, and which one you approved for Git. One does not replace the other. Pick by what you need.
-
-container-use creates an environment: a Dagger container, a worktree, and a branch. Commands run in that container. File changes land on that branch. Operation history and container state are stored as Git notes. You inspect with `container-use log`, `diff`, and `checkout`, then accept the work with `merge` (keep the environment commits) or `apply` (stage the diff and write your own commit). A failed environment can be deleted. Several agents can run at once because each one has its own container and branch.
-
-Parabok starts with one question and one first version of the files (`seed`): what you believe, what you are assuming, what you hope to get, and the files. Later versions are `record`. The edge says what kind of step it was: `mutate` changes the files, `revert` goes back to an earlier idea, `revise_premise` changes the belief itself, `synthesize` combines two or more attempts. You then write the numbers. Git receives a commit only when you run `promote --git` for the attempt you approve.
-
-### Comparison
-
-| Question | Parabok | container-use |
-| --- | --- | --- |
-| What is one attempt? | One version of the files, the sentence that says what you believe, and how it relates to the previous version | An environment: a container plus a Git branch |
-| Where do the other attempts live? | In `.parabok`; only the approved one is materialized with `--dest` or committed with `--git` | On environment branches, with commits and Git notes |
-| What do you learn from history? | Which measurements still compete, and the reason you wrote when you decided an attempt was finished | Which commands ran, and the diff of that branch |
-| How do you discard? | `reject` with a reason, or leave the attempt off the list of what still competes | Delete the environment |
-| How does the chosen work enter your branch? | `promote --git` materializes and stages those files in an existing worktree, then creates a commit | `merge` keeps the environment commits, or `apply` stages the diff |
-| What runs the code? | You do. Parabok stores the tree and the numbers you report | The agent runs commands inside the container |
-| What isolates the run? | Nothing. The workspace is a directory you already have | The container and the worktree |
-| Who it fits | A researcher or an engineer comparing measured approaches, with or without an agent | Agents working in parallel who must not touch your checkout |
-
-### Tradeoffs, by objective
-
-You want to compare approaches by numbers. Use Parabok. A stitching pipeline, an integral rule, or a store for restaurant tickets is one question: the same numbers, several beliefs, and a list that can keep more than one attempt because each wins on a different number. container-use will keep each prototype on a branch and show the commands. It will not say which attempts still compete, and it will not store the belief next to the numbers.
-
-Let agents work in parallel without colliding. Use container-use. Each agent gets a container and a branch, you watch the log, and you merge or delete. Parabok will not start that container, will not hide the run from your working tree, and will not record the shell history.
-
-Keep Git for the decision. Use Parabok when the abandoned attempts should stay out of the branch history. Use container-use when you want those attempts as branches you can check out, and you are willing to have the agent's commits until you merge or apply.
-
-Need both. An agent can try things inside a container-use environment. The attempt you want to remember — the belief, the numbers, and whether it still competes — is a Parabok record of the files you keep. The container explains how the run was isolated. Parabok explains what the run was claiming and how it measured.
-
 ## License
 
 Parabok is released under the BSD 3-Clause License. You may use, study, modify, and distribute it, including for commercial purposes, when you keep the copyright notice, the list of conditions, and the disclaimer. See `LICENSE`.
