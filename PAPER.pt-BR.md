@@ -19,7 +19,7 @@ A fronteira mantém as medições completas que não foram dominadas; uma rejei�
 permanece um ato separado e exige motivo explícito.
 
 O armazenamento é local e endereçado por conteúdo. Árvores de Merkle evitam
-gravar novamente arquivos idênticos [12], enquanto o Git continua responsável
+gravar novamente arquivos idênticos [11], enquanto o Git continua responsável
 pela variante que será conservada. A regra da fronteira possui um modelo
 TLA+/TLC no repositório. Esta descrição não apresenta estudo com usuários nem
 avaliação de escala em grandes monorepositórios.
@@ -84,7 +84,7 @@ Uma medição só entra na fronteira quando contém todas as métricas declarada
 Medições incompletas continuam no histórico, mas não participam da comparação.
 
 Uma medição domina outra quando não é pior em nenhuma métrica e é melhor em pelo
-menos uma [8, 16, 17]. A fronteira contém todas as medições completas que
+menos uma [8, 15, 16]. A fronteira contém todas as medições completas que
 nenhuma outra domina. Duas alternativas podem permanecer simultaneamente: uma
 pode ser mais rápida enquanto a outra é mais precisa. Métricas de ensaios
 diferentes nunca são combinadas para produzir uma pontuação fictícia.
@@ -117,7 +117,7 @@ desse hash. Assim, pontuar uma hipótese não cria outra hipótese.
 
 ### 4.2 Árvores e escrita incremental
 
-Os arquivos formam uma árvore de Merkle [12]. Um arquivo entra como blob; um
+Os arquivos formam uma árvore de Merkle [11]. Um arquivo entra como blob; um
 diretório referencia nomes, modos, tipos e hashes. Na gravação, um caminho limpo
 reutiliza seu hash. Apenas caminhos novos ou alterados exigem leitura e novo
 blob. Subárvores idênticas podem ser comparadas pelo hash.
@@ -125,7 +125,7 @@ blob. Subárvores idênticas podem ser comparadas pelo hash.
 O armazenamento fica em `.parabok/`. Na escrita normal, blobs e árvores novos são
 anexados a `objects.log`. `pack` move blobs frios para `objects.pack` e reescreve
 o log quente; árvores permanecem no log. O SQLite guarda campanhas, variantes,
-pais, ensaios, rejeições, gastos e o índice textual FTS5 [13]. Interfaces não
+pais, ensaios, rejeições, gastos e o índice textual FTS5 [12]. Interfaces não
 devem abrir esses arquivos diretamente; o contrato público é o executável.
 
 A varredura ignora diretórios fixos, como `.git`, `.parabok`, `target` e
@@ -187,30 +187,29 @@ constituem estudo controlado.
 ## 8. Relação com outros sistemas
 
 Os sistemas abaixo atuam em etapas vizinhas e podem parecer substitutos. A
-comparação delimita responsabilidades: controlar versões, isolar execuções e
-rastrear experimentos não equivalem a preservar hipóteses concorrentes.
+comparação delimita responsabilidades: controlar versões e rastrear
+experimentos não equivalem a preservar hipóteses concorrentes.
 
 | Projeto | O que guarda | Onde para, em relação ao Parabok |
 | --- | --- | --- |
 | Git [1, 2] | Blobs, árvores e commits endereçados por conteúdo | O commit registra uma decisão; hipóteses abandonadas não formam uma fronteira. |
 | Gitless [4] | Camada conceitual sobre o Git | Reorganiza conceitos do Git, sem premissas ou ensaios. |
-| container-use [11] | Container, worktree e branch por agente, com comandos em Git notes | Isola execução; não pontua hipóteses. |
-| Scion [25] | Changesets e blobs endereçados por conteúdo num servidor para monorepo | Barateia histórico e checkout; não mantém uma fronteira de hipóteses medidas. |
+| Scion [24] | Changesets e blobs endereçados por conteúdo num servidor para monorepo | Barateia histórico e checkout; não mantém uma fronteira de hipóteses medidas. |
 | Variolite [5] | Variantes leves dentro do editor | Explora trechos, sem campanha Merkle ou fronteira. |
-| DVC [19] | Dados, modelos e pipelines sobre o Git | A execução do pipeline é central; não há aresta de hipótese nem fronteira de código. |
+| DVC [18] | Dados, modelos e pipelines sobre o Git | A execução do pipeline é central; não há aresta de hipótese nem fronteira de código. |
 | MLflow [9] | Parâmetros, métricas e artefatos de execuções | A execução é central; a árvore não é uma hipótese Merkle. |
 | Sacred [10] | Configuração, fonte e resultados | Registra execução, sem revisão de premissa ou fronteira. |
-| Weights & Biases [20] | Experimentos e gráficos hospedados | Rastreia execuções, não um hash local de hipótese. |
-| Jupyter [21] | Notebook narrativo e saídas | Não compartilha subárvores por hash entre alternativas. |
-| Unison [22] | Definições de linguagem endereçadas por conteúdo | O hash nomeia uma definição, não uma hipótese medida. |
-| Nix [23] | Builds reproduzíveis por derivação | O hash controla build, não premissa e fronteira. |
-| Jujutsu [24] | Controle de versão compatível com Git | Mantém uma história de mudanças, não uma campanha experimental. |
-| Linhas de produto [18] | Variantes de features | Uma feature não é hipótese sob um esquema de métricas. |
+| Weights & Biases [19] | Experimentos e gráficos hospedados | Rastreia execuções, não um hash local de hipótese. |
+| Jupyter [20] | Notebook narrativo e saídas | Não compartilha subárvores por hash entre alternativas. |
+| Unison [21] | Definições de linguagem endereçadas por conteúdo | O hash nomeia uma definição, não uma hipótese medida. |
+| Nix [22] | Builds reproduzíveis por derivação | O hash controla build, não premissa e fronteira. |
+| Jujutsu [23] | Controle de versão compatível com Git | Mantém uma história de mudanças, não uma campanha experimental. |
+| Linhas de produto [17] | Variantes de features | Uma feature não é hipótese sob um esquema de métricas. |
 
 ### 8.1 Scion e Parabok: da exploração ao histórico
 
 O [Scion](https://www.anthropic.com/engineering/redesigning-source-control) é um sistema interno da Anthropic para um monorepo grande e uma carga elevada de
-mudanças produzidas por agentes [25]. Seu modelo cliente-servidor trata
+mudanças produzidas por agentes [24]. Seu modelo cliente-servidor trata
 changesets, consultas e checkouts esparsos. Os números publicados — inclusive
 30.401 merges em 9 de setembro de 2026, histórico de quase 100 GB e `status` de
 19 ms — pertencem ao relato da Anthropic; este repositório não os mediu.
@@ -239,30 +238,18 @@ escala extrema.
 Essa composição ainda é arquitetural, não uma integração entregue por este
 repositório. O Parabok atual sabe materializar arquivos e criar commits Git; não há
 cliente Scion. Um uso conjunto precisa de uma camada externa que transforme a
-hipótese promovida em changeset do Scion. A seção 8.4 mostra onde essa passagem
+hipótese promovida em changeset do Scion. A seção 8.3 mostra onde essa passagem
 entra no fluxo e quais responsabilidades permanecem separadas.
 
-### 8.2 container-use: isolamento de execuções
-
-O [container-use](https://github.com/dagger/container-use) é um servidor MCP e
-uma CLI baseada em Dagger [11]. Ele cria um ambiente isolado por agente, com
-container e branch Git, e registra comandos da execução. Seu objetivo é evitar
-colisão entre trabalhos paralelos.
-
-Ele responde onde a execução ocorreu, quais comandos rodaram e quais arquivos
-mudaram. O Parabok responde o que a tentativa afirmava, como foi medida e se ainda
-pertence à fronteira. Um fluxo pode usar container-use na execução e Parabok na
-memória comparável entre execuções.
-
-### 8.3 Rastreadores, notebooks e proveniência
+### 8.2 Rastreadores, notebooks e proveniência
 
 MLflow, Sacred, DVC e Weights & Biases associam execuções a parâmetros, dados,
-artefatos ou métricas [9, 10, 19, 20]. Notebooks preservam código, narrativa e
-saídas [6, 7, 21]. O W3C PROV oferece um modelo geral de entidades, atividades e
-agentes [15]. O recorte do Parabok é estreito: liga uma premissa humana a uma árvore
+artefatos ou métricas [9, 10, 18, 19]. Notebooks preservam código, narrativa e
+saídas [6, 7, 20]. O W3C PROV oferece um modelo geral de entidades, atividades e
+agentes [14]. O recorte do Parabok é estreito: liga uma premissa humana a uma árvore
 de código, à sua linhagem e a uma comparação multiobjetivo.
 
-### 8.4 Fluxo da composição
+### 8.3 Fluxo da composição
 
 O Parabok fica antes da entrada no histórico. A fronteira informa a escolha;
 `promote` não escolhe a hipótese. Conforme o modo, ele materializa seus arquivos
@@ -358,32 +345,30 @@ mas um objeto explícito para a hipótese que antecede o commit.
 
 [10] K. Greff, A. Klein, M. Chovanec, F. Hutter, and J. Schmidhuber, "The Sacred infrastructure for computational research," in *Proc. SciPy 2017*, pp. 49–56. doi: 10.25080/shinma-7f4c6e7-008
 
-[11] Contribuidores do Dagger, container-use, 2025–. https://github.com/dagger/container-use
+[11] R. C. Merkle, "A digital signature based on a conventional encryption function," in *Advances in Cryptology — CRYPTO '87*, LNCS 293, Springer, 1988, pp. 369–378. doi: 10.1007/3-540-48184-2_32
 
-[12] R. C. Merkle, "A digital signature based on a conventional encryption function," in *Advances in Cryptology — CRYPTO '87*, LNCS 293, Springer, 1988, pp. 369–378. doi: 10.1007/3-540-48184-2_32
+[12] D. R. Hipp, "SQLite FTS5 extension." https://www.sqlite.org/fts5.html
 
-[13] D. R. Hipp, "SQLite FTS5 extension." https://www.sqlite.org/fts5.html
+[13] K. R. Popper, *The Logic of Scientific Discovery*. Hutchinson, 1959. Tradução inglesa de *Logik der Forschung*, 1934.
 
-[14] K. R. Popper, *The Logic of Scientific Discovery*. Hutchinson, 1959. Tradução inglesa de *Logik der Forschung*, 1934.
+[14] L. Moreau, P. Missier, et al., "PROV-DM: The PROV data model," W3C Recommendation, 30 April 2013. https://www.w3.org/TR/prov-dm/
 
-[15] L. Moreau, P. Missier, et al., "PROV-DM: The PROV data model," W3C Recommendation, 30 April 2013. https://www.w3.org/TR/prov-dm/
+[15] V. Pareto, *Manuale di economia politica*. Società Editrice Libraria, 1906.
 
-[16] V. Pareto, *Manuale di economia politica*. Società Editrice Libraria, 1906.
+[16] K. Deb, *Multi-Objective Optimization Using Evolutionary Algorithms*. Wiley, 2001.
 
-[17] K. Deb, *Multi-Objective Optimization Using Evolutionary Algorithms*. Wiley, 2001.
+[17] S. Apel, D. Batory, C. Kästner, and G. Saake, *Feature-Oriented Software Product Lines*. Springer, 2013.
 
-[18] S. Apel, D. Batory, C. Kästner, and G. Saake, *Feature-Oriented Software Product Lines*. Springer, 2013.
+[18] Iterative, DVC: Data Version Control. https://dvc.org
 
-[19] Iterative, DVC: Data Version Control. https://dvc.org
+[19] Weights & Biases. https://wandb.ai
 
-[20] Weights & Biases. https://wandb.ai
+[20] T. Kluyver et al., "Jupyter notebooks — a publishing format for reproducible computational workflows," in *Positioning and Power in Academic Publishing: Players, Agents and Agendas*, IOS Press, 2016, pp. 87–90. doi: 10.3233/978-1-61499-649-1-87
 
-[21] T. Kluyver et al., "Jupyter notebooks — a publishing format for reproducible computational workflows," in *Positioning and Power in Academic Publishing: Players, Agents and Agendas*, IOS Press, 2016, pp. 87–90. doi: 10.3233/978-1-61499-649-1-87
+[21] P. Chiusano and R. Bjarnason, Unison. https://www.unison-lang.org
 
-[22] P. Chiusano and R. Bjarnason, Unison. https://www.unison-lang.org
+[22] E. Dolstra, "The purely functional software deployment model," Ph.D. dissertation, Utrecht University, 2006.
 
-[23] E. Dolstra, "The purely functional software deployment model," Ph.D. dissertation, Utrecht University, 2006.
+[23] M. von Zweigbergk e contribuidores, Jujutsu. https://github.com/jj-vcs/jj
 
-[24] M. von Zweigbergk e contribuidores, Jujutsu. https://github.com/jj-vcs/jj
-
-[25] Nick G. e o time de source control da Anthropic, "Redesigning source control at Anthropic," Anthropic Engineering, 13 de outubro de 2026, atualizado em 15 de outubro de 2026. https://www.anthropic.com/engineering/redesigning-source-control
+[24] Nick G. e o time de source control da Anthropic, "Redesigning source control at Anthropic," Anthropic Engineering, 13 de outubro de 2026, atualizado em 15 de outubro de 2026. https://www.anthropic.com/engineering/redesigning-source-control
