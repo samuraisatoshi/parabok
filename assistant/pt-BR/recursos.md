@@ -21,7 +21,7 @@ Status, nos valores JSON:
 - `rejected` — alguém gravou o motivo.
 - `unmeasured` — ainda não há ensaio completo para o esquema da campanha.
 
-Sair da fronteira não grava rejeição. Se não há motivo, a leitura diz quem ganhou, a métrica e que o motivo não foi gravado. Em pt-BR essa frase é `Motivo não gravado.`
+Sair da fronteira não grava rejeição. Se não há motivo, a leitura diz que o motivo não foi gravado (para `superseded`, também nomeia quem ganhou e a métrica; para `unmeasured`, não há vencedor). Em pt-BR essa frase é `Motivo não gravado.`
 
 O texto que a pessoa vê segue o idioma do computador (`LC_ALL`, depois `LC_MESSAGES`, depois `LANG`). Os quatro valores JSON acima não mudam. Agente lê o campo `status`, não a frase traduzida.
 
@@ -29,9 +29,9 @@ O texto que a pessoa vê segue o idioma do computador (`LC_ALL`, depois `LC_MESS
 
 O store é `.parabok/` no diretório de `--repo`: log append-only, pack e SQLite. Na pasta semeada ficam `.parabok-workspace` e `.parabok-index`.
 
-Mantenha `.parabok/` em disco local. Um store em pasta de rede, ou em Dropbox, OneDrive, iCloud Drive ou pasta sincronizada parecida, faz todo comando acrescentar um item em `warnings` com `code` `shared_folder`; resultado em lista mantém o formato e o aviso vai para stderr. Processos na mesma máquina tomam uma trava de arquivo no log de objetos e esperam um tempo limitado, depois falham com `store_busy`.
+Mantenha `.parabok/` em disco local. Um store em pasta de rede, ou em Dropbox, OneDrive, iCloud Drive ou pasta sincronizada parecida, faz todo comando sob `--format json` acrescentar um item em `warnings` com `code` `shared_folder` (resultado em lista mantém o formato e o aviso vai para stderr; `--format text` imprime o aviso em stdout). Processos na mesma máquina tomam uma trava de arquivo no log de objetos e esperam um tempo limitado, depois falham com `store_busy`.
 
-A varredura não lê `.gitignore`. Pula `.git`, `.parabok`, `target`, `node_modules`, `.build` e `DerivedData`. Um `.parabokignore` na raiz da pasta semeada lista prefixos relativos; esse arquivo não entra no hash. Symlink na varredura é erro. Hardlink é proibido.
+A varredura não lê `.gitignore`. Pula `.git`, `.parabok`, `target`, `node_modules`, `.build` e `DerivedData`. Um `.parabokignore` na raiz da pasta semeada lista prefixos relativos; esse arquivo, `.parabok-workspace` e `.parabok-index` não entram no hash. Symlink na varredura é erro. Evite hardlinks entre árvores (a varredura não os detecta).
 
 ## Comandos
 
@@ -39,11 +39,11 @@ A varredura não lê `.gitignore`. Pula `.git`, `.parabok`, `target`, `node_modu
 
 Leitura, antes de agir:
 
-- `context` — mapa da campanha: problema, causas, agentes, interações, tokens, idade e ramificações. `--view summary` é a primeira leitura: fronteira, becos sem saída, o que falta medir, ids curtos. `--view tree` é uma tabela com todas as hipóteses. `--view full` é o mapa inteiro e é grande. Uma tabela traz `cols` uma vez e um array por linha; `n` é o tamanho real e `omitted` as linhas cortadas (`--limit`, `--depth` na tree, `--ids full` para ids de 64 hex).
+- `context` — mapa da campanha: problema, causas, agentes, interações, tokens, idade e ramificações. `--view summary` é a primeira leitura: fronteira, becos sem saída, o que falta medir, ids curtos. `--view tree` é uma tabela com todas as hipóteses. `--view full` é o mapa inteiro e é grande (na CLI o padrão é `full`; no MCP `context` o padrão é `summary`). Uma tabela traz `cols` uma vez e um array por linha; `n` é o tamanho real e `omitted` as linhas cortadas (`--limit`, `--depth` na tree, `--ids full` para ids de 64 hex).
 - `guide` — comandos mais o mapa do repositório aberto.
 - `frontier` — o que ainda compete.
 - `why` — uma hipótese: causa, medição, quem a superou, pais e filhos. Aceita vários ids e lista as promoções de cada um.
-- `recall` — busca pela premissa. Devolve status e pai. Acento entra na busca.
+- `recall` — busca pela premissa via SQLite FTS5 (`unicode61`). Devolve status e pai. Acentos latinos são normalizados; tonos grego é comparado literalmente.
 - `compare` — duas hipóteses medidas: quem fica e quais arquivos mudaram.
 - `file-diff` — o texto de um caminho entre duas hipóteses.
 - `status` — a pasta de trabalho contra a hipótese materializada.
@@ -54,7 +54,7 @@ Escrita:
 - `init` — cria o store.
 - `campaign create NOME --metric nome:higher|lower` — o esquema. Pode haver mais de uma métrica.
 - `seed` — a primeira hipótese da campanha. A segunda origem é recusada. O caminho seguinte é `record`.
-- `record` — a pasta mudou. Sem `--parent`, o pai é a hipótese do workspace, e o workspace passa a apontar para a hipótese nova. Aresta padrão: `mutate`. Toda escrita (`record`, `score`, `reject`) responde com `status` e com `next`: a única chamada que faz a campanha avançar, por exemplo `{"do":"score","variant":ID,"metrics":[...]}` ou `{"do":"record","parent":ID}`. O `score` diz também `entered` (a fronteira agora tem esta hipótese) e `beat` (os ids que ele tirou da fronteira). Siga o `next` em vez de reler a campanha; um `score` repetido não informa mudança.
+- `record` — a pasta mudou. Sem `--parent`, o pai é a hipótese do workspace, e o workspace passa a apontar para a hipótese nova. Aresta padrão: `mutate` (`synthesize` exige dois ou mais `--parent`; `revise_premise` aceita `--revises`, usando o primeiro pai por padrão). Toda escrita (`record`, `score`, `reject`) responde com `status` e com `next`: um array JSON com o próximo passo (vazio quando não há), por exemplo `[{"do":"score","variant":ID,"metrics":[...]}]` ou `[{"do":"record","parent":ID}]`. O `score` diz também `entered` (a fronteira agora tem esta hipótese) e `beat` (os ids que ele tirou da fronteira). Siga o `next` em vez de reler a campanha; um `score` repetido não informa mudança.
 - `score --key CHAVE --metric nome=número` — acrescenta um ensaio na mesma variante. O identificador não muda. Não apaga os anteriores. `--key` é obrigatório sem `--from-trace` (1 a 128 caracteres de `A-Za-z0-9._:-`). A mesma chave com os mesmos números responde `duplicate: true` e não grava nada. A mesma chave com outros números falha com `idempotency_conflict`. `score --from-trace ARQUIVO` (ou `-` para stdin) lê um arquivo `tlcrs.trace.v1` escrito por `tlc-rs --tlcrs-trace-json=ARQUIVO` e deriva `violations` (0 ou 1), `proof` (0 ou 1), `dead_actions` e `states`; guarda as que a campanha declara e pode ser combinado com `--metric` para as demais. Sem `--key`, a chave é `tlc:` mais um hash do veredito, então ler o mesmo resultado duas vezes dá `duplicate`. Uma execução que não decidiu a afirmação (`CONFIG_ERROR`, `SYNTAX_OR_SEMA_ERROR`) é recusada com `context.field`. O Parabok nunca executa o tlc-rs.
 - `reject --reason "..."` — ato explícito. O motivo fica no grafo.
 - `spend --tokens N` — livro à parte. Não entra no hash, não é métrica e não trava o `record`. Zero tokens é recusado.
@@ -66,7 +66,7 @@ Visores, todos chamam o executável:
 
 - `web` — página em `127.0.0.1:9420`.
 - `tui` — terminal.
-- `mcp` — servidor stdio. Não abre o SQLite. Cada ferramenta reexecuta o binário. As ferramentas são os comandos do agente; `tui`, `web`, `serve`, `obsidian` e `mcp` não são listados e recusam. Todo schema de entrada é fechado: campo desconhecido, tipo errado ou valor fora das opções falha com `invalid_arguments` e `context.field`, nunca com texto da linha de comando. O resultado vem como texto e como `structuredContent` (um array é `{"items": [...]}`); as ferramentas de leitura publicam um `outputSchema`. O prompt `research_loop` (`prompts/list`, `prompts/get`, argumento opcional `campaign`) inicia o ciclo: seu texto são os documentos `como-usar` e `boas-praticas` deste contrato, no idioma do computador. O recurso `parabok://campaign/<nome>/frontier` (`resources/list`, `resources/read`) é a fronteira de uma campanha, no repositório achado a partir da pasta do servidor. `resources/subscribe` faz o servidor enviar `notifications/resources/updated` até 2 segundos depois de uma mudança nessa fronteira, e nada quando ela continua igual. O aviso é uma dica: leia o recurso, ou chame `frontier`, para saber a verdade.
+- `mcp` — servidor stdio. Não abre o SQLite. Cada ferramenta reexecuta o binário. As ferramentas são os comandos do agente; `tui`, `web`, `serve`, `obsidian`, `mcp` e `setup` não são listados e recusam. Todo schema de entrada é fechado: campo desconhecido, tipo errado ou valor fora das opções falha com `invalid_arguments` e `context.field`, nunca com texto da linha de comando. O resultado vem como texto e como `structuredContent` (um array é `{"items": [...]}`); as ferramentas de leitura publicam um `outputSchema`. O prompt `research_loop` (`prompts/list`, `prompts/get`, argumento opcional `campaign`) inicia o ciclo: seu texto são os documentos `como-usar` e `boas-praticas` deste contrato, no idioma do computador. O recurso `parabok://campaign/<nome>/frontier` (`resources/list`, `resources/read`) é a fronteira de uma campanha, no repositório achado a partir da pasta do servidor. `resources/subscribe` faz o servidor enviar `notifications/resources/updated` até 2 segundos depois de uma mudança nessa fronteira, e nada quando ela continua igual (`resources/unsubscribe` interrompe). O aviso é uma dica: leia o recurso, ou chame `frontier`, para saber a verdade. O contrato também é exposto em `parabok://contract` e `parabok://contract/{part}` (`resources/list`, `resources/templates/list`, `resources/read`).
 - `setup <runner>` — `claude-code` escreve `.mcp.json`, `opencode` escreve `opencode.json`, `antigravity` escreve `.agents/plugins/parabok/mcp_config.json`, sempre na pasta do projeto (`--dir`). Ele sobe o comando que vai gravar (`--command`, padrão `parabok`), pede a lista de ferramentas e o prompt `research_loop`, e só grava se responderem. As outras entradas ficam; um arquivo que não é JSON puro é recusado e não é tocado. `--dry-run` não grava nada. Uma pessoa o executa; não é uma ferramenta MCP.
 - `obsidian` — instala o visor no vault. O comando no Obsidian é Open Parabok.
 

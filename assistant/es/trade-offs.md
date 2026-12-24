@@ -27,4 +27,4 @@ Un store `.parabok` al lado de Git. Disciplina de no abrir ese store a mano. Mé
 
 ## Agentes en Cursor, Claude Code y OpenCode
 
-El recurso que esos agentes deben llamar es `parabok` en el `PATH`, o el servidor `parabok mcp` si la sesión ya lo registró. Los dos hablan JSON. Ninguno abre el SQLite. Esta carpeta dice el contrato. El código del ejecutable sigue siendo la implementación.
+El recurso que esos agentes deben llamar es `parabok` en el `PATH`, o el servidor `parabok mcp` si la sesión ya lo registró. Los dos hablan JSON. El agente nunca abre SQLite directamente (`parabok` gestiona `.parabok/graph.sqlite` y `parabok mcp` delega cada llamada a un subproceso `parabok`). Esta carpeta dice el contrato. El código del ejecutable sigue siendo la implementación.

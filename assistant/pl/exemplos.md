@@ -15,8 +15,8 @@ JSON z seed podaje wariant, drzewo, ile plików weszło i które ważyły więce
 ## Następna hipoteza
 
 ```text
-parabok record --repo . --workspace ./hipoteza --parent PREFIKS --premise "indeks jest drzewem" --assumption "klucze są posortowane" --intent "krótsze szukanie" --agent researcher --edge mutate
-parabok score --repo . --key first-run --variant PREFIKS --metric tests_passed=16 --metric latency_ms=4
+parabok record --repo . --workspace ./hipoteza --parent PREFIKS_RODZICA --premise "indeks jest drzewem" --assumption "klucze są posortowane" --intent "krótsze szukanie" --agent researcher --edge mutate
+parabok score --repo . --key first-run --variant PREFIKS_WARIANTU --metric tests_passed=16 --metric latency_ms=4
 ```
 
 ## Zobaczyć, co wciąż konkuruje
@@ -25,13 +25,13 @@ parabok score --repo . --key first-run --variant PREFIKS --metric tests_passed=1
 parabok context --repo . --campaign szukanie --view summary
 parabok frontier --repo . --campaign szukanie
 parabok why --repo . PREFIKS
-parabok recall --repo . --campaign szukanie --query "drzewo"
+parabok recall --repo . --campaign szukanie --query "drzewem"
 parabok compare --repo . PREFIKS_A PREFIKS_B
 ```
 
 `why` pokonanej hipotezy, bez `reject`, podaje, kto wygrał, miarę i mówi, że motyw nie został zapisany.
 
-## Dwa pomiary tej samej hipotezy
+## Wiele pomiarów tej samej hipotezy
 
 ```text
 parabok score --repo . --key try-1 --variant PREFIKS --metric tests_passed=10 --metric latency_ms=10

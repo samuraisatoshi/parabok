@@ -15,8 +15,8 @@ The seed JSON brings the variant, the tree, how many files entered, and which we
 ## The next hypothesis
 
 ```text
-parabok record --repo . --workspace ./hypothesis --parent PREFIX --premise "the index is a tree" --assumption "the keys are sorted" --intent "a shorter search" --agent researcher --edge mutate
-parabok score --repo . --key first-run --variant PREFIX --metric tests_passed=16 --metric latency_ms=4
+parabok record --repo . --workspace ./hypothesis --parent PARENT_PREFIX --premise "the index is a tree" --assumption "the keys are sorted" --intent "a shorter search" --agent researcher --edge mutate
+parabok score --repo . --key first-run --variant VARIANT_PREFIX --metric tests_passed=16 --metric latency_ms=4
 ```
 
 ## See what still competes
@@ -31,7 +31,7 @@ parabok compare --repo . PREFIX_A PREFIX_B
 
 A `why` of a beaten hypothesis, without `reject`, names who won, the metric, and says the motive was not recorded.
 
-## Two measurements of the same hypothesis
+## Multiple measurements of the same hypothesis
 
 ```text
 parabok score --repo . --key try-1 --variant PREFIX --metric tests_passed=10 --metric latency_ms=10

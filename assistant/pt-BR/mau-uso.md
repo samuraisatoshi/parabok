@@ -10,7 +10,7 @@ Estes são os jeitos de o registro deixar de dizer o que diz. As tentativas falh
 - Usar `spend` como orçamento, métrica da fronteira ou trava de `record`. Inventar um número de tokens.
 - Achar que o último `score` apaga o anterior, ou misturar `tests_passed` de um ensaio com `latency_ms` de outro.
 - Ler `.gitignore` como política da varredura. A política explícita é `.parabokignore`.
-- Hardlink entre árvores. Symlink dentro da pasta semeada.
+- Hardlink entre árvores (não detectado pela varredura). Symlink dentro da pasta semeada.
 - `promote` como merge, ou `push`/`fetch` esperando checkout do outro lado.
 - Mostrar hash, aresta ou “left/right” para a pessoa. A frase é a premissa e quem fica.
 - Colar todas as causas numa única necessidade da campanha quando há mais de uma causa no grafo.

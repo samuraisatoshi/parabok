@@ -10,13 +10,13 @@ parabok campaign create zoek --metric tests_passed:higher --metric latency_ms:lo
 parabok seed --repo . --campaign zoek --path ./hypothese --premise "de cache past op schijf" --assumption "de schijf is lokaal" --intent "minder leesacties" --agent researcher
 ```
 
-De JSON van seed brengt de variant, de boom, hoeveel bestanden binnenkwamen en welke zwaarder wogen.
+De JSON van seed bevat de variant, de boom, hoeveel bestanden binnenkwamen en welke zwaarder wogen.
 
 ## De volgende hypothese
 
 ```text
-parabok record --repo . --workspace ./hypothese --parent PREFIX --premise "de index is een boom" --assumption "de sleutels zijn gesorteerd" --intent "een kortere zoekactie" --agent researcher --edge mutate
-parabok score --repo . --key first-run --variant PREFIX --metric tests_passed=16 --metric latency_ms=4
+parabok record --repo . --workspace ./hypothese --parent OUDER_PREFIX --premise "de index is een boom" --assumption "de sleutels zijn gesorteerd" --intent "een kortere zoekactie" --agent researcher --edge mutate
+parabok score --repo . --key first-run --variant VARIANT_PREFIX --metric tests_passed=16 --metric latency_ms=4
 ```
 
 ## Zien wat nog meedingt
@@ -31,7 +31,7 @@ parabok compare --repo . PREFIX_A PREFIX_B
 
 Een `why` van een voorbijgestreefde hypothese, zonder `reject`, noemt wie won, de maat, en zegt dat het motief niet is vastgelegd.
 
-## Twee metingen van dezelfde hypothese
+## Meerdere metingen van dezelfde hypothese
 
 ```text
 parabok score --repo . --key try-1 --variant PREFIX --metric tests_passed=10 --metric latency_ms=10

@@ -215,5 +215,8 @@
   "effect_beat": "A battu : {ids}.",
   "next_record": "Ensuite : enregistrer à partir de {id}.",
   "research_loop_intro": "Travaillez sur la campagne Parabok {campaign}. Répétez cette boucle jusqu'à la fin : lisez-la avec `context`, enregistrez une hypothèse, mesurez-la, puis décidez : rejetez-la ou construisez dessus. Suivez le contrat ci-dessous.",
-  "research_loop_intro_any": "Travaillez sur la campagne Parabok de ce dépôt. Répétez cette boucle jusqu'à la fin : lisez-la avec `context`, enregistrez une hypothèse, mesurez-la, puis décidez : rejetez-la ou construisez dessus. Suivez le contrat ci-dessous."
+  "research_loop_intro_any": "Travaillez sur la campagne Parabok de ce dépôt. Répétez cette boucle jusqu'à la fin : lisez-la avec `context`, enregistrez une hypothèse, mesurez-la, puis décidez : rejetez-la ou construisez dessus. Suivez le contrat ci-dessous.",
+  "spend_total": "la campagne {campaign} totalise {total} jetons",
+  "guide_live_heading": "Dans ce dépôt maintenant :",
+  "obsidian_installed": "Visualiseur installé dans {vault}. Dans Obsidian, la commande est Open Parabok."
 }

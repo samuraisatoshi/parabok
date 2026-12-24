@@ -132,7 +132,7 @@ pub const TOOLS: &[Tool] = &[
         command: &["fetch"],
         fields: &[
             text("from", "--from", "The `host:port` where a person runs `parabok serve` for the other repository, for example `127.0.0.1:9419`.").must(),
-            prefix("variant", "--variant", "The hypothesis to receive.").must(),
+            super::model::hash("variant", "--variant", "Full 64-hex hypothesis id to receive.").must(),
             text("campaign", "--campaign", "Campaign name. Omit it when the repository has one campaign."),
         ],
         notes: REMOTE,

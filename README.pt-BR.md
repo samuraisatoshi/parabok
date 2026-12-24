@@ -55,11 +55,11 @@ cargo build --release -p parabok-cli
 install -m 755 target/release/parabok ~/.local/bin/parabok
 ```
 
-Os arquivos de release, quando publicados, são Linux x86_64, Linux arm64, macOS Apple Silicon e macOS x86_64 (`.tar.gz`), mais Windows x86_64 (`.zip`). Cada arquivo traz o binário e o `LICENSE`. O `SHA256SUMS` lista todos os arquivos; confira um download com `sha256sum -c SHA256SUMS`.
+Os arquivos de release, quando publicados, são Linux x86_64, Linux arm64, macOS Apple Silicon e macOS x86_64 (`.tar.gz`), mais Windows x86_64 (`.zip`). Cada arquivo traz o binário e o `LICENSE`. O `SHA256SUMS` lista todos os arquivos; confira um download com `sha256sum --ignore-missing -c SHA256SUMS`.
 
 A saída padrão é JSON. Use `--format text` quando quiser frases. As frases seguem o idioma do computador (`LC_ALL`, depois `LC_MESSAGES`, depois `LANG`). O inglês é o recurso quando o idioma não é identificado. Estes quatro valores de status no JSON não dependem do idioma: `on_frontier`, `superseded`, `rejected`, `unmeasured`.
 
-## Agents LLM
+## Agentes LLM
 
 Uma pessoa lê esta página. Um agente que vai usar a ferramenta roda `parabok assistant` antes de explicar o Parabok ou chamar outro comando. A resposta volta no idioma do computador. Se você registra `parabok mcp`, essa mesma resposta é a ferramenta `assistant`.
 
@@ -73,7 +73,7 @@ parabok --format text assistant
 parabok assistant --part como-usar
 ```
 
-O padrão é JSON. `lang` é o idioma (`en-US` quando a língua falta ou é desconhecida). `documents` é o contrato: cada item tem `id`, `source`, `text` e `metadata`. `index` diz a um agent que também tem o MCP do Ukar para enviar esse array `documents` ao `rag.index` uma vez. A busca seguinte usa `rag.search`. `--part` devolve um documento. Uma parte desconhecida é erro (`unknown assistant document`).
+O padrão é JSON. `lang` é o idioma (`en-US` quando a língua falta ou é desconhecida). `documents` é o contrato: cada item tem `id`, `source`, `text` e `metadata`. `index` diz a um agente que também tem o MCP do Ukar para enviar esse array `documents` ao `rag.index` uma vez. A busca seguinte usa `rag.search`. `--part` devolve um documento. Uma parte desconhecida é erro (`unknown assistant document`).
 
 O trabalho passa pelo mesmo binário. `seed`, `record`, `score`, `frontier`, `why`, `recall`, `compare`, `reject` e `promote` são os verbos. Não abra `.parabok/graph.sqlite`, o log nem o pack. No JSON, leia o campo `status`. Os quatro valores continuam `on_frontier`, `superseded`, `rejected` e `unmeasured`. A frase traduzida é para uma pessoa.
 
@@ -81,7 +81,7 @@ Mantenha `.parabok/` em disco local. Um store em pasta de rede, ou em Dropbox, O
 
 Um agente lê a campanha com `parabok context --view summary` (a ferramenta `context` do MCP responde assim por padrão): a fronteira, os becos sem saída com o motivo, o que ainda falta medir e `next`. Custa menos de 3 KB com 30 hipóteses, onde o mapa completo custa 19 KB, e continua limitado conforme a campanha cresce. `--view tree` é uma tabela com todas as hipóteses, o pai e quem a superou; `--view full` é o mapa inteiro. Os ids são curtos (12 hex ou mais, sempre resolvíveis); `--ids full` dá 64 hex. Uma tabela declara `cols` uma vez e manda um array por linha; `n` é o tamanho real e `omitted` as linhas cortadas por `--limit`.
 
-Toda escrita (`record`, `score`, `reject`) responde com `status` e com `next`: a única chamada que faz a campanha avançar, por exemplo `{"do":"score","variant":ID,"metrics":[...]}` ou `{"do":"record","parent":ID}`. O `score` diz também `entered` (a fronteira agora tem esta hipótese) e `beat` (os ids que ele tirou da fronteira). Siga o `next` em vez de reler a campanha; um `score` repetido não informa mudança.
+Toda escrita (`record`, `score`, `reject`) responde com `status` e com `next`: um array JSON com o próximo passo que faz a campanha avançar (vazio quando não há passo), por exemplo `[{"do":"score","variant":ID,"metrics":[...]}]` ou `[{"do":"record","parent":ID}]`. O `score` diz também `entered` (a fronteira agora tem esta hipótese) e, quando superou uma ou mais hipóteses da fronteira, `beat` (os ids que ele tirou da fronteira). Siga o `next` em vez de reler a campanha; um `score` repetido não informa mudança.
 
 `score --from-trace ARQUIVO` (ou `-` para stdin) lê um arquivo `tlcrs.trace.v1` escrito por `tlc-rs --tlcrs-trace-json=ARQUIVO` e deriva `violations` (0 ou 1), `proof` (0 ou 1), `dead_actions` e `states`; guarda as que a campanha declara e pode ser combinado com `--metric` para as demais. Sem `--key`, a chave é `tlc:` mais um hash do veredito, então ler o mesmo resultado duas vezes dá `duplicate`. Uma execução que não decidiu a afirmação (`CONFIG_ERROR`, `SYNTAX_OR_SEMA_ERROR`) é recusada com `context.field`. O Parabok nunca executa o tlc-rs.
 
@@ -100,7 +100,7 @@ Toda escrita (`record`, `score`, `reject`) responde com `status` e com `next`: a
 }
 ```
 
-Chame a ferramenta `assistant` primeiro, com o argumento opcional `part`. As outras ferramentas são os verbos da CLI. Passe `repo` quando a campanha não está no diretório atual do servidor. `tui`, `web`, `serve`, `obsidian` e `mcp` são para uma pessoa: não são listados e recusam sob o MCP. Todo schema de entrada é fechado. Campo desconhecido, tipo errado, valor fora das opções ou argumento obrigatório ausente falha com `invalid_arguments` e `context.field`; o erro nunca traz texto do parser da linha de comando. O resultado vem como texto e como `structuredContent` (um array vira `{"items": [...]}`), as ferramentas de leitura publicam um `outputSchema` e toda ferramenta traz `readOnlyHint`, `destructiveHint`, `idempotentHint` e `openWorldHint`.
+Chame a ferramenta `assistant` primeiro, com o argumento opcional `part`. As outras ferramentas são os verbos da CLI. Passe `repo` quando a campanha não está no diretório atual do servidor. `tui`, `web`, `serve`, `obsidian`, `mcp` e `setup` são para uma pessoa: não são listados e recusam sob o MCP. Todo schema de entrada é fechado. Campo desconhecido, tipo errado, valor fora das opções ou argumento obrigatório ausente falha com `invalid_arguments` e `context.field`; o erro nunca traz texto do parser da linha de comando. O resultado vem como texto e como `structuredContent` (um array vira `{"items": [...]}`), as ferramentas de leitura publicam um `outputSchema` e toda ferramenta traz `readOnlyHint`, `destructiveHint`, `idempotentHint` e `openWorldHint`.
 
 O servidor também oferece o prompt `research_loop` (`prompts/list`, `prompts/get`, argumento opcional `campaign`). Um runner pode listá-lo como comando pronto. O texto são os documentos `como-usar` e `boas-praticas` do `parabok assistant`, no idioma do computador, então não há segunda cópia para manter.
 
@@ -123,7 +123,7 @@ parabok --format text campaign create integral \
   --metric evaluations:lower
 ```
 
-O nome é um token: letras, dígitos e `_`.
+O nome da campanha tem de 1 a 64 caracteres de `A-Za-z0-9._-`.
 
 `seed` guarda a primeira versão dos arquivos e a frase que diz o que você acredita. Uma campanha tem uma primeira versão. Depois de editar os arquivos, `record` guarda a versão seguinte e aponta para a que você editou.
 
@@ -147,44 +147,13 @@ parabok --format text promote --variant <id> --git <checkout>
 
 Pergunte com `frontier` (quem ainda compete), `why` (uma tentativa), `compare` (duas tentativas) e `recall` (achar uma tentativa pela frase que você escreveu). Não abra `.parabok/graph.sqlite`, o log nem o pack.
 
-## Parabok e container-use
-
-O [container-use](https://github.com/dagger/container-use) (Dagger) dá a um agente de código uma caixa isolada e um branch Git, para o experimento não mexer no seu checkout. O Parabok lembra as tentativas, os números e qual delas você aprovou para o Git. Um não substitui o outro. A escolha segue o que você precisa.
-
-O container-use cria um environment: um container Dagger, uma worktree e um branch. Os comandos rodam nesse container. As mudanças de arquivo caem nesse branch. O histórico de operações e o estado do container ficam em Git notes. Você inspeciona com `container-use log`, `diff` e `checkout`, e aceita o trabalho com `merge` (fica com os commits do environment) ou `apply` (deixa o diff preparado e escreve o seu commit). Um environment que falhou pode ser apagado. Vários agentes podem trabalhar ao mesmo tempo porque cada um tem o próprio container e o próprio branch.
-
-O Parabok começa com uma pergunta e uma primeira versão dos arquivos (`seed`): o que você acredita, o que está supondo, o que espera conseguir e os arquivos. As versões seguintes são `record`. A aresta diz que tipo de passo foi: `mutate` muda os arquivos, `revert` volta a uma ideia anterior, `revise_premise` muda a própria crença, `synthesize` junta duas ou mais tentativas. Aí você escreve os números. O Git recebe um commit só quando você executa `promote --git` para a tentativa aprovada.
-
-### Comparação
-
-| Pergunta | Parabok | container-use |
-| --- | --- | --- |
-| O que é uma tentativa? | Uma versão dos arquivos, a frase que diz o que você acredita, e como ela se liga à versão anterior | Um environment: um container mais um branch Git |
-| Onde ficam as outras tentativas? | Em `.parabok`; só a aprovada é materializada com `--dest` ou gravada com `--git` | Em branches de environment, com commits e Git notes |
-| O que o histórico responde? | Quais medições ainda competem, e o motivo que você escreveu quando decidiu que uma tentativa acabou | Quais comandos rodaram, e o diff daquele branch |
-| Como se descarta? | `reject` com um motivo, ou a tentativa fica fora da lista do que ainda compete | Apaga o environment |
-| Como o trabalho escolhido entra no seu branch? | `promote --git` materializa e adiciona esses arquivos numa worktree existente e cria um commit | `merge` conserva os commits do environment, ou `apply` prepara o diff |
-| Quem executa o código? | Você. O Parabok guarda a árvore e os números que você informa | O agente executa comandos dentro do container |
-| O que isola a execução? | Nada. O workspace é um diretório que você já tem | O container e a worktree |
-| Para quem serve | Um pesquisador ou um engenheiro comparando abordagens medidas, com ou sem agente | Agentes em paralelo que não podem mexer no seu checkout |
-
-### Tradeoffs, pelo objetivo
-
-Você quer comparar abordagens por números. Use o Parabok. Um pipeline de costura, uma regra de integração ou um armazenamento de comandas é uma pergunta: os mesmos números, várias crenças, e uma lista que pode guardar mais de uma tentativa porque cada uma vence num número diferente. O container-use guarda cada protótipo num branch e mostra os comandos. Ele não diz quais tentativas ainda competem, e não guarda a crença ao lado dos números.
-
-Deixar agentes trabalharem em paralelo sem colidir. Use o container-use. Cada agente recebe um container e um branch, você acompanha o log, e faz merge ou apaga. O Parabok não sobe esse container, não esconde a execução da sua árvore de trabalho e não grava o histórico do shell.
-
-Guardar o Git para a decisão. Use o Parabok quando as tentativas abandonadas devem ficar fora do histórico do branch. Use o container-use quando você quer essas tentativas como branches para fazer checkout, e aceita os commits do agente até o merge ou o apply.
-
-Precisa dos dois. Um agente pode experimentar dentro de um environment do container-use. A tentativa que você quer lembrar — a crença, os números e se ela ainda compete — é um registro Parabok dos arquivos que você conserva. O container explica como a execução foi isolada. O Parabok explica o que a execução afirmava e como ela foi medida.
-
 ## Licença
 
 O Parabok é publicado sob a BSD 3-Clause License. Você pode usar, estudar, modificar e distribuir, inclusive para fins comerciais, desde que conserve o aviso de direitos autorais, a lista de condições e a isenção de garantia. Veja `LICENSE`.
 
 ## Caso A. Um problema matemático
 
-Você está integrando uma função suave num intervalo fechado. Dois números importam: a distância da resposta até o valor verdadeiro, e quantas vezes a regra avalia a função. Menor é melhor nos dois. Cada regra é uma tentativa. O Git recebe só a regra que você aprova.
+Você está integrando uma função suave num intervalo fechado. Dois números importam: a distância da resposta até o valor verdadeiro, e quantas vezes a regra avalia a função. Menor é melhor nos dois. Cada regra é uma tentativa. O Git recebe só a regra que você aprova. Os Casos A, B e C rodam dentro de uma worktree Git existente (execute `git init` antes em uma pasta nova antes de chamar `promote --git .`).
 
 ```bash
 mkdir -p integral

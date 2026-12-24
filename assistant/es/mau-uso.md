@@ -10,7 +10,7 @@ Estas son las formas en que el registro deja de decir lo que dice. Los intentos 
 - Usar `spend` como presupuesto, métrica de la frontera o traba de `record`. Inventar un número de tokens.
 - Creer que el último `score` borra el anterior, o mezclar `tests_passed` de un ensayo con `latency_ms` de otro.
 - Leer `.gitignore` como política del recorrido. La política explícita es `.parabokignore`.
-- Hardlink entre árboles. Symlink dentro de la carpeta sembrada.
+- Hardlink entre árboles (no detectado por el recorrido). Symlink dentro de la carpeta sembrada.
 - `promote` como merge, o `push`/`fetch` esperando checkout del otro lado.
 - Mostrar hash, arista o “left/right” a la persona. La frase es la premisa y quién se queda.
 - Pegar todas las causas en una sola necesidad de la campaña cuando hay más de una causa en el grafo.

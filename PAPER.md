@@ -19,7 +19,7 @@ frontier retains complete measurements that are not dominated; rejection
 remains a separate act and requires an explicit reason.
 
 Storage is local and content-addressed. Merkle trees avoid writing identical
-files again [12], while Git remains responsible for the variant that will be
+files again [11], while Git remains responsible for the variant that will be
 preserved. The frontier rule has a TLA+/TLC model in the repository. This paper
 does not present a user study or an evaluation at large-monorepo scale.
 
@@ -56,7 +56,7 @@ A **campaign** represents a comparable question. It declares the metrics in
 advance and the direction of each metric: `higher` when larger values are
 better, and `lower` when smaller values are better.
 
-A **hypothesis** includes:
+A **hypothesis** includes (in the spirit of explicit, falsifiable claims [13]):
 
 - a premise and assumptions written in human language;
 - the experiment's intent and the agent's identity;
@@ -85,18 +85,20 @@ by the campaign. Incomplete measurements remain in history but do not
 participate in comparison.
 
 One measurement dominates another when it is no worse in every metric and
-better in at least one [8, 16, 17]. The frontier contains every complete
+better in at least one [8, 15, 16]. The frontier contains every complete
 measurement that no other measurement dominates. Two alternatives may remain
 simultaneously: one may be faster while the other is more accurate. Metrics
 from different trials are never combined into a fictitious score.
 
-Within one hypothesis, a strictly worse complete trial ceases to represent it.
-Across the campaign, all non-dominated representatives remain.
+Within one hypothesis, a dominated complete trial ceases to represent it.
+Across the campaign, `frontier` keeps all non-dominated representatives; summary
+views (`why`, `compare`, `context`, `status`, and `cloud`) currently display or
+compare only the first undominated trial.
 
 The JSON state uses four stable values:
 
 - `on_frontier`: a non-dominated complete measurement exists;
-- `superseded`: another hypothesis has a dominating measurement;
+- `superseded`: another non-rejected hypothesis has a dominating complete measurement;
 - `rejected`: someone explicitly recorded closure and its reason;
 - `unmeasured`: no complete trial exists yet.
 
@@ -119,7 +121,7 @@ hypothesis.
 
 ### 4.2 Trees and incremental writing
 
-Files form a Merkle tree [12]. A file becomes a blob; a directory references
+Files form a Merkle tree [11]. A file becomes a blob; a directory references
 names, modes, types, and hashes. During recording, a clean path reuses its hash.
 Only new or changed paths require reading and a new blob. Identical subtrees can
 be compared by hash.
@@ -127,7 +129,7 @@ be compared by hash.
 Storage lives in `.parabok/`. During normal writes, new blobs and trees are
 appended to `objects.log`. `pack` moves cold blobs to `objects.pack` and rewrites
 the hot log; trees remain in the log. SQLite stores campaigns, variants,
-parents, trials, rejections, spending, and the FTS5 text index [13]. Interfaces
+parents, trials, rejections, promotions, spending, and the FTS5 text index [12]. Interfaces
 must not open these files directly; the executable is the public contract.
 
 Scanning ignores fixed directories such as `.git`, `.parabok`, `target`, and
@@ -154,8 +156,11 @@ rather than estimated.
 At the end, `promote --dest` materializes the hypothesis files in a directory.
 `promote --git` requires a Git worktree, materializes and stages those files,
 and creates a commit. Neither mode clears the destination or removes paths that
-are absent from the hypothesis. The operation neither merges nor rewrites
-hypothesis history.
+are absent from the hypothesis. Both modes refuse off-frontier hypotheses with
+`not_on_frontier` unless overridden on the CLI with `--force --reason` under
+`PARABOK_FORCE_PROMOTE` (default `deny`; unavailable on MCP). Promotions are
+recorded idempotently (`already_promoted`, crash-safe resume) in the append-only
+`promotions` table. The operation neither merges nor rewrites hypothesis history.
 
 ## 6. Interfaces and source of truth
 
@@ -191,32 +196,30 @@ do not constitute a controlled study.
 ## 8. Relationship to other systems
 
 The systems below operate at neighboring stages and may appear to be
-substitutes. The comparison separates responsibilities: version control,
-execution isolation, and experiment tracking are not the same as preserving
-competing hypotheses.
+substitutes. The comparison separates responsibilities: version control and
+experiment tracking are not the same as preserving competing hypotheses.
 
 | Project | What it stores | Where it stops, relative to Parabok |
 | --- | --- | --- |
 | Git [1, 2] | Content-addressed blobs, trees, and commits | A commit records a decision; abandoned hypotheses do not form a frontier. |
 | Gitless [4] | A conceptual layer over Git | Reorganizes Git concepts without premises or trials. |
-| container-use [11] | A container, worktree, and branch per agent, with commands in Git notes | Isolates execution; it does not score hypotheses. |
-| Scion [25] | Content-addressed changesets and blobs on a server for a monorepo | Makes history and checkout cheaper; it does not keep a frontier of measured hypotheses. |
+| Scion [24] | Content-addressed changesets and blobs on a server for a monorepo | Makes history and checkout cheaper; it does not keep a frontier of measured hypotheses. |
 | Variolite [5] | Lightweight variants inside the editor | Explores fragments without a Merkle campaign or frontier. |
-| DVC [19] | Data, models, and pipelines over Git | Pipeline execution is central; there is no hypothesis edge or code frontier. |
+| DVC [18] | Data, models, and pipelines over Git | Pipeline execution is central; there is no hypothesis edge or code frontier. |
 | MLflow [9] | Run parameters, metrics, and artifacts | The run is central; the tree is not a Merkle hypothesis. |
 | Sacred [10] | Configuration, source, and results | Records execution without premise revision or a frontier. |
-| Weights & Biases [20] | Hosted experiments and charts | Tracks runs, not a local hypothesis hash. |
-| Jupyter [21] | Narrative notebooks and outputs | Does not share subtrees by hash across alternatives. |
-| Unison [22] | Content-addressed language definitions | The hash names a definition, not a measured hypothesis. |
-| Nix [23] | Reproducible builds by derivation | The hash controls a build, not a premise and frontier. |
-| Jujutsu [24] | Git-compatible version control | Maintains change history, not an experimental campaign. |
-| Software product lines [18] | Feature variants | A feature is not a hypothesis under a metric schema. |
+| Weights & Biases [19] | Hosted experiments and charts | Tracks runs, not a local hypothesis hash. |
+| Jupyter [20] | Narrative notebooks and outputs | Does not share subtrees by hash across alternatives. |
+| Unison [21] | Content-addressed language definitions | The hash names a definition, not a measured hypothesis. |
+| Nix [22] | Reproducible builds by derivation | The hash controls a build, not a premise and frontier. |
+| Jujutsu [23] | Git-compatible version control | Maintains change history, not an experimental campaign. |
+| Software product lines [17] | Feature variants | A feature is not a hypothesis under a metric schema. |
 
 ### 8.1 Scion and Parabok: from exploration to history
 
 [Scion](https://www.anthropic.com/engineering/redesigning-source-control) is an
 internal Anthropic system for a large monorepo and a high volume of changes
-produced by agents [25]. Its client-server model handles changesets, queries,
+produced by agents [24]. Its client-server model handles changesets, queries,
 and sparse checkouts. The published numbers—including 30,401 merges on
 September 9, 2026, nearly 100 GB of history, and a 19 ms `status`—come from
 Anthropic's report; this repository did not measure them.
@@ -244,30 +247,18 @@ Parabok organizes the decision without solving checkout or blame at extreme scal
 This composition is still architectural, not an integration delivered by this
 repository. Current Parabok can materialize files and create Git commits; it has no
 Scion client. Joint use requires an external layer that converts a promoted
-hypothesis into a Scion changeset. Section 8.4 shows where this handoff enters
+hypothesis into a Scion changeset. Section 8.3 shows where this handoff enters
 the flow and which responsibilities remain separate.
 
-### 8.2 container-use: execution isolation
-
-[container-use](https://github.com/dagger/container-use) is an MCP server and a
-Dagger-based CLI [11]. It creates an isolated environment for each agent, with
-a container and Git branch, and records execution commands. Its purpose is to
-prevent collisions between parallel work.
-
-It answers where execution happened, which commands ran, and which files
-changed. Parabok answers what the attempt claimed, how it was measured, and whether
-it still belongs to the frontier. A workflow can use container-use for
-execution and Parabok for comparable memory across executions.
-
-### 8.3 Trackers, notebooks, and provenance
+### 8.2 Trackers, notebooks, and provenance
 
 MLflow, Sacred, DVC, and Weights & Biases associate runs with parameters, data,
-artifacts, or metrics [9, 10, 19, 20]. Notebooks preserve code, narrative, and
-outputs [6, 7, 21]. W3C PROV provides a general model of entities, activities,
-and agents [15]. Parabok's scope is narrow: it links a human premise to a code
+artifacts, or metrics [9, 10, 18, 19]. Notebooks preserve code, narrative, and
+outputs [6, 7, 20]. W3C PROV provides a general model of entities, activities,
+and agents [14]. Parabok's scope is narrow: it links a human premise to a code
 tree, its lineage, and a multi-objective comparison.
 
-### 8.4 Composition flow
+### 8.3 Composition flow
 
 Parabok sits before entry into history. The frontier informs the choice; `promote`
 does not choose the hypothesis. Depending on the mode, it materializes files or
@@ -291,7 +282,8 @@ flowchart TB
     direction LR
     a2["agent records and measures"] --> f2["Parabok computes the frontier"]
     f2 --> h2["person reads the frontier"]
-    h2 --> g2["promote --dest or reject"]
+    h2 --> g2["promote --dest materializes files"]
+    h2 --> rej2["reject records reason in .parabok"]
     h2 --> r2["other attempts remain in .parabok"]
     g2 --> x2["external integration creates changeset"]
     x2 --> s2["Scion records the decision"]
@@ -320,10 +312,12 @@ processes. Shells, containers, and CI remain responsible for those tasks.
 
 ### 9.3 Portability and scale
 
-The current identity model uses Unix metadata; Windows is outside the documented
-scope. There is also no evaluation for checkouts of hundreds of gigabytes or
-tens of millions of operations. A cache does not turn a campaign into a source
-control system for monorepos.
+Only the executable permission bit (`0o100755` vs `0o100644`) enters tree
+identity; `inode` is used only in the local cache fingerprint. Windows builds
+(`x86_64`) are supported with file mode falling back to non-executable
+`0o100644` (without POSIX executable-bit fidelity). There is also no evaluation
+for checkouts of hundreds of gigabytes or tens of millions of operations. A
+cache does not turn a campaign into a source control system for monorepos.
 
 ### 9.4 Contract evolution
 
@@ -363,32 +357,30 @@ but an explicit object for the hypothesis that precedes the commit.
 
 [10] K. Greff, A. Klein, M. Chovanec, F. Hutter, and J. Schmidhuber, "The Sacred infrastructure for computational research," in *Proc. SciPy 2017*, pp. 49–56. doi: 10.25080/shinma-7f4c6e7-008
 
-[11] Dagger contributors, container-use, 2025–. https://github.com/dagger/container-use
+[11] R. C. Merkle, "A digital signature based on a conventional encryption function," in *Advances in Cryptology — CRYPTO '87*, LNCS 293, Springer, 1988, pp. 369–378. doi: 10.1007/3-540-48184-2_32
 
-[12] R. C. Merkle, "A digital signature based on a conventional encryption function," in *Advances in Cryptology — CRYPTO '87*, LNCS 293, Springer, 1988, pp. 369–378. doi: 10.1007/3-540-48184-2_32
+[12] D. R. Hipp, "SQLite FTS5 extension." https://www.sqlite.org/fts5.html
 
-[13] D. R. Hipp, "SQLite FTS5 extension." https://www.sqlite.org/fts5.html
+[13] K. R. Popper, *The Logic of Scientific Discovery*. Hutchinson, 1959. English translation of *Logik der Forschung*, 1934.
 
-[14] K. R. Popper, *The Logic of Scientific Discovery*. Hutchinson, 1959. English translation of *Logik der Forschung*, 1934.
+[14] L. Moreau, P. Missier, et al., "PROV-DM: The PROV data model," W3C Recommendation, 30 April 2013. https://www.w3.org/TR/prov-dm/
 
-[15] L. Moreau, P. Missier, et al., "PROV-DM: The PROV data model," W3C Recommendation, 30 April 2013. https://www.w3.org/TR/prov-dm/
+[15] V. Pareto, *Manuale di economia politica*. Società Editrice Libraria, 1906.
 
-[16] V. Pareto, *Manuale di economia politica*. Società Editrice Libraria, 1906.
+[16] K. Deb, *Multi-Objective Optimization Using Evolutionary Algorithms*. Wiley, 2001.
 
-[17] K. Deb, *Multi-Objective Optimization Using Evolutionary Algorithms*. Wiley, 2001.
+[17] S. Apel, D. Batory, C. Kästner, and G. Saake, *Feature-Oriented Software Product Lines*. Springer, 2013.
 
-[18] S. Apel, D. Batory, C. Kästner, and G. Saake, *Feature-Oriented Software Product Lines*. Springer, 2013.
+[18] Iterative, DVC: Data Version Control. https://dvc.org
 
-[19] Iterative, DVC: Data Version Control. https://dvc.org
+[19] Weights & Biases. https://wandb.ai
 
-[20] Weights & Biases. https://wandb.ai
+[20] T. Kluyver et al., "Jupyter notebooks — a publishing format for reproducible computational workflows," in *Positioning and Power in Academic Publishing: Players, Agents and Agendas*, IOS Press, 2016, pp. 87–90. doi: 10.3233/978-1-61499-649-1-87
 
-[21] T. Kluyver et al., "Jupyter notebooks — a publishing format for reproducible computational workflows," in *Positioning and Power in Academic Publishing: Players, Agents and Agendas*, IOS Press, 2016, pp. 87–90. doi: 10.3233/978-1-61499-649-1-87
+[21] P. Chiusano and R. Bjarnason, Unison. https://www.unison-lang.org
 
-[22] P. Chiusano and R. Bjarnason, Unison. https://www.unison-lang.org
+[22] E. Dolstra, "The purely functional software deployment model," Ph.D. dissertation, Utrecht University, 2006.
 
-[23] E. Dolstra, "The purely functional software deployment model," Ph.D. dissertation, Utrecht University, 2006.
+[23] M. von Zweigbergk and contributors, Jujutsu. https://github.com/jj-vcs/jj
 
-[24] M. von Zweigbergk and contributors, Jujutsu. https://github.com/jj-vcs/jj
-
-[25] Nick G. and Anthropic's source control team, "Redesigning source control at Anthropic," Anthropic Engineering, 13 October 2026, updated 15 October 2026. https://www.anthropic.com/engineering/redesigning-source-control
+[24] Nick G. and Anthropic's source control team, "Redesigning source control at Anthropic," Anthropic Engineering, 13 October 2026, updated 15 October 2026. https://www.anthropic.com/engineering/redesigning-source-control

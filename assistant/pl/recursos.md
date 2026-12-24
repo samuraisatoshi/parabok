@@ -21,7 +21,7 @@ Status, jako wartości JSON:
 - `rejected` — ktoś zapisał motyw.
 - `unmeasured` — nie ma jeszcze pełnej próby dla schematu kampanii.
 
-Zejście z granicy nie zapisuje odrzucenia. Gdy nie ma motywu, odczyt podaje, kto wygrał, miarę i że motyw nie został zapisany. Po polsku to zdanie brzmi `Motyw nie został zapisany.`
+Zejście z granicy nie zapisuje odrzucenia. Gdy nie ma motywu, odczyt podaje, że motyw nie został zapisany (dla `superseded` wymienia też zwycięzcę i miarę; dla `unmeasured` nie ma zwycięzcy). Po polsku to zdanie brzmi `Motyw nie został zapisany.`
 
 Tekst, który widzi człowiek, idzie za językiem komputera (`LC_ALL`, potem `LC_MESSAGES`, potem `LANG`). Cztery wartości JSON powyżej się nie zmieniają. Agent czyta pole `status`, nie przetłumaczone zdanie.
 
@@ -29,9 +29,9 @@ Tekst, który widzi człowiek, idzie za językiem komputera (`LC_ALL`, potem `LC
 
 Magazyn to `.parabok/` w katalogu `--repo`: dziennik tylko dopisywany, pack i SQLite. Zasiany folder trzyma `.parabok-workspace` i `.parabok-index`.
 
-Trzymaj `.parabok/` na dysku lokalnym. Store w folderze sieciowym albo w Dropbox, OneDrive, iCloud Drive lub podobnym folderze synchronizowanym sprawia, że każde polecenie dodaje element do `warnings` z `code` `shared_folder`; wynik w postaci listy zachowuje kształt, a ostrzeżenie idzie na stderr. Procesy na jednej maszynie biorą blokadę pliku na logu obiektów i czekają ograniczony czas, potem kończą się błędem `store_busy`.
+Trzymaj `.parabok/` na dysku lokalnym. Store w folderze sieciowym albo w Dropbox, OneDrive, iCloud Drive lub podobnym folderze synchronizowanym sprawia, że każde polecenie w `--format json` dodaje element do `warnings` z `code` `shared_folder` (wynik w postaci listy zachowuje kształt, a ostrzeżenie idzie na stderr; `--format text` wypisuje ostrzeżenie na stdout). Procesy na jednej maszynie biorą blokadę pliku na logu obiektów i czekają ograniczony czas, potem kończą się błędem `store_busy`.
 
-Skan nie czyta `.gitignore`. Pomija `.git`, `.parabok`, `target`, `node_modules`, `.build` i `DerivedData`. `.parabokignore` w korzeniu zasianego folderu wymienia względne prefiksy; ten plik nie wchodzi do hasha. Symlink podczas skanu jest błędem. Hardlink jest zabroniony.
+Skan nie czyta `.gitignore`. Pomija `.git`, `.parabok`, `target`, `node_modules`, `.build` i `DerivedData`. `.parabokignore` w katalogu głównym zasianego folderu wymienia względne prefiksy; ten plik, `.parabok-workspace` i `.parabok-index` nie wchodzą do hasha. Symlink podczas skanu jest błędem. Unikaj hardlinków między drzewami (skan ich nie wykrywa).
 
 ## Polecenia
 
@@ -39,11 +39,11 @@ Skan nie czyta `.gitignore`. Pomija `.git`, `.parabok`, `target`, `node_modules`
 
 Odczyt, zanim coś zrobisz:
 
-- `context` — mapa kampanii: problem, przyczyny, agenci, interakcje, tokeny, wiek i rozgałęzienia. `--view summary` to pierwszy odczyt: front, ślepe uliczki, co czeka na pomiar, krótkie ids. `--view tree` to jedna tabela wszystkich hipotez. `--view full` to cała mapa i jest duża. Tabela podaje `cols` raz i jedną tablicę na wiersz; `n` to prawdziwa długość, a `omitted` to ucięte wiersze (`--limit`, `--depth` przy tree, `--ids full` dla ids 64 hex).
+- `context` — mapa kampanii: problem, przyczyny, agenci, interakcje, tokeny, wiek i rozgałęzienia. `--view summary` to pierwszy odczyt: front, ślepe uliczki, co czeka na pomiar, krótkie id. `--view tree` to jedna tabela wszystkich hipotez. `--view full` to cała mapa i jest duża (w CLI domyślnie `full`; w MCP `context` domyślnie `summary`). Tabela podaje `cols` raz i jedną tablicę na wiersz; `n` to prawdziwa długość, a `omitted` to ucięte wiersze (`--limit`, `--depth` przy tree, `--ids full` dla id 64 hex).
 - `guide` — polecenia oraz mapa otwartego repozytorium.
 - `frontier` — co wciąż konkuruje.
 - `why` — jedna hipoteza: przyczyna, pomiar, kto ją pokonał, rodzice i dzieci. Przyjmuje kilka identyfikatorów i wypisuje promocje każdego.
-- `recall` — szukanie po przesłance. Zwraca status i rodzica. Akcent wchodzi do szukania.
+- `recall` — szukanie po przesłance przez SQLite FTS5 (`unicode61`). Zwraca status i rodzica. Łacińskie znaki diakrytyczne są normalizowane; grecki tonos dopasowywany jest dosłownie.
 - `compare` — dwie zmierzone hipotezy: która zostaje i które pliki się zmieniły.
 - `file-diff` — tekst jednej ścieżki między dwiema hipotezami.
 - `status` — folder roboczy wobec zmaterializowanej hipotezy.
@@ -54,7 +54,7 @@ Zapis:
 - `init` — tworzy magazyn.
 - `campaign create NAZWA --metric nazwa:higher|lower` — schemat. Miar może być więcej niż jedna.
 - `seed` — pierwsza hipoteza kampanii. Drugie pochodzenie jest odrzucane. Następną drogą jest `record`.
-- `record` — folder się zmienił. Bez `--parent` rodzicem jest hipoteza workspace, a workspace wskazuje potem nową hipotezę. Domyślna krawędź: `mutate`. Każdy zapis (`record`, `score`, `reject`) odpowiada polem `status` i polem `next`: jedynym wywołaniem, które posuwa kampanię naprzód, np. `{"do":"score","variant":ID,"metrics":[...]}` albo `{"do":"record","parent":ID}`. `score` podaje też `entered` (front zawiera teraz tę hipotezę) i `beat` (ids, które wypchnęła z frontu). Idź za `next` zamiast czytać kampanię od nowa; powtórzony `score` nie zgłasza zmian.
+- `record` — folder się zmienił. Bez `--parent` rodzicem jest hipoteza wskazywana przez workspace, a workspace wskazuje potem nową hipotezę. Domyślna krawędź: `mutate` (`synthesize` wymaga co najmniej dwóch `--parent`; `revise_premise` przyjmuje `--revises`, domyślnie pierwszego rodzica). Każdy zapis (`record`, `score`, `reject`) odpowiada polem `status` i polem `next`: tablicą JSON z kolejnym krokiem (pusta, gdy brak), np. `[{"do":"score","variant":ID,"metrics":[...]}]` albo `[{"do":"record","parent":ID}]`. `score` podaje też `entered` (granica zawiera teraz tę hipotezę) i `beat` (id, które wypchnęła z granicy). Idź za `next` zamiast czytać kampanię od nowa; powtórzony `score` nie zgłasza zmian.
 - `score --key KLUCZ --metric nazwa=liczba` — dopisuje próbę do tej samej hipotezy. Identyfikator się nie zmienia. Nie kasuje wcześniejszych. `--key` jest wymagany bez `--from-trace` (od 1 do 128 znaków z `A-Za-z0-9._:-`). Ten sam klucz z tymi samymi liczbami odpowiada `duplicate: true` i niczego nie zapisuje. Ten sam klucz z innymi liczbami kończy się błędem `idempotency_conflict`. `score --from-trace PLIK` (lub `-` dla stdin) czyta plik `tlcrs.trace.v1` zapisany przez `tlc-rs --tlcrs-trace-json=PLIK` i wyprowadza `violations` (0 lub 1), `proof` (0 lub 1), `dead_actions` i `states`; zachowuje te, które kampania deklaruje, i można go łączyć z `--metric` dla reszty. Bez `--key` kluczem jest `tlc:` plus hash werdyktu, więc dwukrotne wczytanie tego samego wyniku daje `duplicate`. Przebieg, który nie rozstrzygnął twierdzenia (`CONFIG_ERROR`, `SYNTAX_OR_SEMA_ERROR`), jest odrzucany z `context.field`. Parabok nigdy nie uruchamia tlc-rs.
 - `reject --reason "..."` — jawny czyn. Motyw zostaje w grafie.
 - `spend --tokens N` — osobna księga. Nie wchodzi do hasha, nie jest miarą i nie blokuje `record`. Zero tokenów jest odrzucane.
@@ -66,7 +66,7 @@ Podglądy, wszystkie wołają program:
 
 - `web` — strona pod `127.0.0.1:9420`.
 - `tui` — terminal.
-- `mcp` — serwer stdio. Nie otwiera SQLite. Każde narzędzie uruchamia plik binarny od nowa. Narzędzia to polecenia agenta; `tui`, `web`, `serve`, `obsidian` i `mcp` nie są wymienione i odmawiają. Każdy schemat wejścia jest zamknięty: nieznane pole, zły typ lub wartość spoza opcji kończy się błędem `invalid_arguments` z `context.field`, nigdy tekstem wiersza poleceń. Wynik przychodzi jako tekst i jako `structuredContent` (tablica to `{"items": [...]}`); narzędzia odczytu publikują `outputSchema`. Prompt `research_loop` (`prompts/list`, `prompts/get`, opcjonalny argument `campaign`) uruchamia pętlę: jego tekst to dokumenty `como-usar` i `boas-praticas` tego kontraktu, w języku komputera. Zasób `parabok://campaign/<nazwa>/frontier` (`resources/list`, `resources/read`) to granica jednej kampanii, w repozytorium znalezionym od folderu serwera. `resources/subscribe` sprawia, że serwer wysyła `notifications/resources/updated` do 2 sekund po zmianie tej granicy, a nic, gdy się nie zmienia. Powiadomienie to wskazówka: przeczytaj zasób albo wywołaj `frontier`, aby poznać prawdę.
+- `mcp` — serwer stdio. Nie otwiera SQLite. Każde narzędzie uruchamia plik binarny od nowa. Narzędzia to polecenia agenta; `tui`, `web`, `serve`, `obsidian`, `mcp` i `setup` nie są wymienione i są odrzucane. Każdy schemat wejścia jest zamknięty: nieznane pole, zły typ lub wartość spoza opcji kończy się błędem `invalid_arguments` z `context.field`, nigdy tekstem wiersza poleceń. Wynik przychodzi jako tekst i jako `structuredContent` (tablica to `{"items": [...]}`); narzędzia odczytu publikują `outputSchema`. Prompt `research_loop` (`prompts/list`, `prompts/get`, opcjonalny argument `campaign`) uruchamia pętlę: jego tekst to dokumenty `como-usar` i `boas-praticas` tego kontraktu, w języku komputera. Zasób `parabok://campaign/<nazwa>/frontier` (`resources/list`, `resources/read`) to granica jednej kampanii, w repozytorium znalezionym od folderu serwera. `resources/subscribe` sprawia, że serwer wysyła `notifications/resources/updated` do 2 sekund po zmianie tej granicy, a nic, gdy się nie zmienia. Powiadomienie to wskazówka: przeczytaj zasób albo wywołaj `frontier`, aby poznać prawdę (`resources/unsubscribe` zatrzymuje powiadomienia). Sam kontrakt jest dostępny pod `parabok://contract` i `parabok://contract/{part}` (`resources/list`, `resources/templates/list`, `resources/read`).
 - `setup <runner>` — `claude-code` zapisuje `.mcp.json`, `opencode` zapisuje `opencode.json`, `antigravity` zapisuje `.agents/plugins/parabok/mcp_config.json`, zawsze w folderze projektu (`--dir`). Uruchamia polecenie, które zapisze (`--command`, domyślnie `parabok`), pyta o listę narzędzi i prompt `research_loop` i zapisuje tylko wtedy, gdy odpowiedzą. Inne wpisy zostają; plik, który nie jest zwykłym JSON, jest odrzucany i nietknięty. `--dry-run` niczego nie zapisuje. Uruchamia je człowiek; to nie jest narzędzie MCP.
 - `obsidian` — instaluje podgląd w vault. Polecenie w Obsidian to Open Parabok.
 
