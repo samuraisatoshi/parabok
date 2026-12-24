@@ -1,4 +1,4 @@
-// What a write changed and what to do next: obsidian-vault/12-Scope-Docs/CD-PRBK-10-respostas-com-mudanca.md
+// What a write changed and what to do next.
 use parabok_domain::{Hash, Result};
 
 use crate::App;

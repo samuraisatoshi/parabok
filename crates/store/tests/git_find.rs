@@ -1,4 +1,4 @@
-// A commit is found by the variant line in its message. obsidian-vault/12-Scope-Docs/CD-PRBK-24-promote-so-da-fronteira.md
+// A commit is found by the variant line in its message.
 use std::fs;
 use std::path::{Path, PathBuf};
 use std::process::Command;

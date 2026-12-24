@@ -43,7 +43,7 @@ impl Db {
             .map_err(|_| parabok_domain::coded(&parabok_domain::INTERNAL, "sqlite lock poisoned"))
     }
 
-    // Every store write goes through here: obsidian-vault/11-Domain-Reference/parabok-store-busy.md
+    // Every store write goes through here.
     pub(crate) fn write<T>(
         &self,
         op: &str,

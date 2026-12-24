@@ -43,6 +43,7 @@ function open(context: vscode.ExtensionContext): void {
   const panel = vscode.window.createWebviewPanel("parabok", "Parabok", vscode.ViewColumn.One, {
     enableScripts: true,
   });
+  panel.iconPath = vscode.Uri.joinPath(context.extensionUri, "media", "parabok-logo.svg");
   panel.webview.html = pageHtml();
   const viewer = new Viewer(panel);
   context.subscriptions.push(

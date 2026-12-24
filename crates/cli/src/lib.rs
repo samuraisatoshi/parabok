@@ -19,6 +19,7 @@ mod mcp_tools;
 mod notes;
 mod obsidian;
 mod present;
+mod present_analysis;
 mod remote;
 mod setup;
 mod trace;

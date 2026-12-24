@@ -1,4 +1,4 @@
-// A retried score never duplicates a measurement. obsidian-vault/12-Scope-Docs/CD-PRBK-23-score-idempotente.md
+// A retried score never duplicates a measurement.
 use std::fs;
 use std::path::{Path, PathBuf};
 use std::process::{Command, Output};

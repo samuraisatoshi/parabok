@@ -1,4 +1,4 @@
-// What a write changed and the one next call: obsidian-vault/12-Scope-Docs/CD-PRBK-10-respostas-com-mudanca.md
+// What a write changed and the one next call.
 use std::fmt::Write;
 
 use parabok_app::{App, Effect, Next, RecordReport, Standing};

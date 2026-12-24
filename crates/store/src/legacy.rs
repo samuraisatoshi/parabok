@@ -1,4 +1,4 @@
-// Trials scored as -0.0 before 0.2.0 mend on read. obsidian-vault/12-Scope-Docs/CD-PRBK-31-reparo-de-trial-com-zero-negativo.md
+// Trials scored with non-canonical -0.0 metric bytes mend on read.
 use std::collections::BTreeMap;
 
 use parabok_domain::{Hash, Result, StoredTrial, Trial, legacy_negative_zeros};

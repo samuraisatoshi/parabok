@@ -1,4 +1,4 @@
-// Busy-write policy and retry loop: obsidian-vault/11-Domain-Reference/parabok-store-busy.md
+// Busy-write policy and retry loop.
 use std::thread;
 use std::time::{Duration, Instant};
 

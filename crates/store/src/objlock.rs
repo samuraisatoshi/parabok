@@ -1,4 +1,4 @@
-// One system file lock for objects.log. obsidian-vault/12-Scope-Docs/CD-PRBK-30-store-compartilhado.md
+// One system file lock for objects.log.
 use std::fs::{File, OpenOptions, TryLockError};
 use std::path::{Path, PathBuf};
 use std::thread;

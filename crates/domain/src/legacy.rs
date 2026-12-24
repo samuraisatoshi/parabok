@@ -1,4 +1,4 @@
-//! Trials scored as -0.0 before 0.2.0. obsidian-vault/12-Scope-Docs/CD-PRBK-31-reparo-de-trial-com-zero-negativo.md
+//! Trials scored with non-canonical -0.0 metric bytes.
 
 use crate::codec::{push_f64, push_hash, push_str, push_u32, push_u64};
 use crate::{Hash, Trial};
@@ -59,7 +59,7 @@ mod tests {
         }
     }
 
-    // What 0.1.2 stored as the id: the bytes of the metrics exactly as scored.
+    // Legacy id format: raw metric bytes as scored.
     fn old_id(trial: &Trial, scored: &[(&str, f64)]) -> Hash {
         let mut bytes = Vec::new();
         push_hash(&mut bytes, &trial.variant);

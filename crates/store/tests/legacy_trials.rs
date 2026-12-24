@@ -1,4 +1,4 @@
-// A trial scored as -0.0 before 0.2.0 mends on read. obsidian-vault/12-Scope-Docs/CD-PRBK-31-reparo-de-trial-com-zero-negativo.md
+// A trial scored with non-canonical -0.0 metric bytes mends on read.
 use std::collections::BTreeMap;
 use std::fs;
 use std::path::{Path, PathBuf};
@@ -49,7 +49,7 @@ fn raw(dir: &Path) -> Connection {
     Connection::open(dir.join(".parabok/graph.sqlite")).unwrap()
 }
 
-// The id 0.1.2 gave: the metric bytes exactly as scored, sign of zero included.
+// Non-canonical id: metric bytes as scored, sign of zero included.
 fn old_id(variant: Hash, nonce: u64, scored: &[(&str, f64)]) -> Hash {
     let mut bytes = Vec::new();
     bytes.extend_from_slice(variant.as_bytes());
@@ -63,7 +63,7 @@ fn old_id(variant: Hash, nonce: u64, scored: &[(&str, f64)]) -> Hash {
     Hash::trial(&bytes)
 }
 
-// Writes a row the way 0.1.2 did: its id, and the metrics through SQLite.
+// Writes a row with a non-canonical -0.0 id directly through SQLite.
 fn plant(
     dir: &Path,
     id: Hash,

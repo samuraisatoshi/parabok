@@ -1,4 +1,4 @@
-// Forcing a promote is a human act the policy can refuse. obsidian-vault/12-Scope-Docs/CD-PRBK-24-promote-so-da-fronteira.md
+// Forcing a promote is a human act the policy can refuse.
 use std::io::IsTerminal;
 
 use parabok_domain::{FORCE_DENIED, INVALID_INPUT, Result, coded};

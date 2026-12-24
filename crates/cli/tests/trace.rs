@@ -1,4 +1,4 @@
-// Score from a tlc-rs trace: obsidian-vault/12-Scope-Docs/CD-PRBK-32-score-a-partir-de-trace-tlc.md
+// Score from a tlc-rs trace.
 use std::fs;
 use std::io::{BufRead, BufReader, Write};
 use std::path::{Path, PathBuf};

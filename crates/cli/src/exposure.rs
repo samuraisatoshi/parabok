@@ -1,4 +1,4 @@
-// Which commands an agent may run: obsidian-vault/12-Scope-Docs/CD-PRBK-25-mcp-so-ferramentas-que-retornam.md
+// Which commands an agent may run.
 use crate::args::Command;
 
 /// Set by the MCP server on every command it runs, so a CLI-only command refuses to start under it.

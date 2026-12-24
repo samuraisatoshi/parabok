@@ -1,4 +1,4 @@
-// What an agent can rely on from `parabok mcp`: obsidian-vault/12-Scope-Docs/CD-PRBK-26-mcp-resultado-estruturado.md
+// What an agent can rely on from `parabok mcp`.
 use std::io::{BufRead, BufReader, Write};
 use std::path::PathBuf;
 use std::process::{Command, Stdio};

@@ -1,4 +1,4 @@
-// A store holding a -0.0 trial from 0.1.2 reads again: obsidian-vault/12-Scope-Docs/CD-PRBK-31-reparo-de-trial-com-zero-negativo.md
+// A store holding a non-canonical -0.0 trial reads again.
 use std::fs;
 use std::path::{Path, PathBuf};
 use std::process::{Command, Output};
@@ -31,7 +31,7 @@ fn json(out: &Output) -> Value {
     })
 }
 
-// A repo whose only trial carries the id 0.1.2 gave to a score of -0.0.
+// A repo whose only trial carries a non-canonical -0.0 id.
 fn legacy_repo(name: &str) -> (PathBuf, String, String) {
     let root = PathBuf::from(env!("CARGO_MANIFEST_DIR"))
         .join("../../target/parabok-tests")

@@ -29,7 +29,7 @@ El texto que ve la persona sigue el idioma del computador (`LC_ALL`, después `L
 
 El store es `.parabok/` en el directorio de `--repo`: log solo de añadido, pack y SQLite. En la carpeta sembrada quedan `.parabok-workspace` y `.parabok-index`.
 
-Mantén `.parabok/` en un disco local. Un store en una carpeta de red, o en Dropbox, OneDrive, iCloud Drive o una carpeta sincronizada similar, hace que cada comando añada un elemento en `warnings` con `code` `shared_folder`; un resultado en lista conserva su forma y el aviso va a stderr. Los procesos de una máquina toman un bloqueo de archivo sobre el log de objetos y esperan un tiempo acotado; luego fallan con `store_busy`. El log de objetos de la 0.1.2 se actualiza en la primera escritura y la 0.1.2 pasa a rechazar el store; no mezcles la 0.1.2 con binarios nuevos en un mismo store.
+Mantén `.parabok/` en un disco local. Un store en una carpeta de red, o en Dropbox, OneDrive, iCloud Drive o una carpeta sincronizada similar, hace que cada comando añada un elemento en `warnings` con `code` `shared_folder`; un resultado en lista conserva su forma y el aviso va a stderr. Los procesos de una máquina toman un bloqueo de archivo sobre el log de objetos y esperan un tiempo acotado; luego fallan con `store_busy`.
 
 El recorrido no lee `.gitignore`. Salta `.git`, `.parabok`, `target`, `node_modules`, `.build` y `DerivedData`. Un `.parabokignore` en la raíz de la carpeta sembrada lista prefijos relativos; ese archivo no entra en el hash. Un symlink en el recorrido es un error. El hardlink está prohibido.
 

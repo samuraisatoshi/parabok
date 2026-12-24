@@ -24,7 +24,7 @@ impl Trial {
     }
 }
 
-// One value per number: -0.0 is 0.0. obsidian-vault/13-Formal-Specs/CD-PRBK-23/review/REVIEW.md
+// One value per number: -0.0 is 0.0.
 pub fn canonical_metric(value: f64) -> f64 {
     if value == 0.0 { 0.0 } else { value }
 }

@@ -1,4 +1,4 @@
-// The research loop as an MCP prompt: obsidian-vault/12-Scope-Docs/CD-PRBK-20-prompt-do-ciclo.md
+// The research loop as an MCP prompt.
 use parabok_domain::{INVALID_ARGUMENTS, Result, UNKNOWN_PROMPT, coded, validate_campaign_name};
 use serde_json::{Map, Value, json};
 

@@ -29,7 +29,7 @@ De tekst die een persoon ziet volgt de taal van de computer (`LC_ALL`, dan `LC_M
 
 De store is `.parabok/` in de map van `--repo`: een log die alleen groeit, een pack en SQLite. De gezaaide map houdt `.parabok-workspace` en `.parabok-index`.
 
-Houd `.parabok/` op een lokale schijf. Een store op een netwerkmap, of in Dropbox, OneDrive, iCloud Drive of een vergelijkbare gesynchroniseerde map, laat elk commando een item in `warnings` toevoegen met `code` `shared_folder`; een lijstresultaat behoudt zijn vorm en de waarschuwing gaat naar stderr. Processen op één machine nemen een bestandsvergrendeling op het objectlog en wachten een begrensde tijd, en falen dan met `store_busy`. Het objectlog van 0.1.2 wordt bij de eerste schrijfactie bijgewerkt en 0.1.2 weigert de store daarna; meng 0.1.2 en nieuwere binaire bestanden niet op één store.
+Houd `.parabok/` op een lokale schijf. Een store op een netwerkmap, of in Dropbox, OneDrive, iCloud Drive of een vergelijkbare gesynchroniseerde map, laat elk commando een item in `warnings` toevoegen met `code` `shared_folder`; een lijstresultaat behoudt zijn vorm en de waarschuwing gaat naar stderr. Processen op één machine nemen een bestandsvergrendeling op het objectlog en wachten een begrensde tijd, en falen dan met `store_busy`.
 
 De scan leest `.gitignore` niet. Hij slaat `.git`, `.parabok`, `target`, `node_modules`, `.build` en `DerivedData` over. Een `.parabokignore` in de wortel van de gezaaide map noemt relatieve prefixen; dat bestand gaat niet in de hash. Een symlink tijdens de scan is een fout. Een hardlink is verboden.
 

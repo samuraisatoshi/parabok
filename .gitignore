@@ -9,3 +9,37 @@ AGENTS.md
 CLAUDE.md
 .domain-and-rag-ignore
 obsidian-vault/
+
+# Credentials and local env
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+
+# OS and IDE files
+.DS_Store
+Thumbs.db
+/.vscode/
+.idea/
+*.swp
+*~
+
+# Local agent, MCP, and Ukar configs
+.ukar/
+.asb/
+.agents/
+.codex/
+.gemini/
+.mcp.json
+opencode.json
+
+# Build, TLA+, and SQLite transient artifacts
+*.vsix
+*.tsbuildinfo
+specs/**/states/
+specs/**/*_TTrace_*
+*.sqlite-wal
+*.sqlite-shm
+*.sqlite-journal

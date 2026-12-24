@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none" role="img" aria-label="Parabok logo">
+  <defs>
+    <linearGradient id="parabok-hex-edge" x1="16" y1="12" x2="112" y2="116" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0EA5E9"/>
+      <stop offset="50%" stop-color="#10B981"/>
+      <stop offset="100%" stop-color="#F5B041"/>
+    </linearGradient>
+    <linearGradient id="parabok-frontier-arc" x1="42" y1="36" x2="94" y2="84" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#10B981"/>
+      <stop offset="52%" stop-color="#0EA5E9"/>
+      <stop offset="100%" stop-color="#F5B041"/>
+    </linearGradient>
+  </defs>
+  <polygon points="64,6 114,35 114,93 64,122 14,93 14,35" fill="#0A1424" stroke="url(#parabok-hex-edge)" stroke-width="4" stroke-linejoin="round"/>
+  <polygon points="64,22 98,42 98,86 64,106 30,86 30,42" fill="#0E1B31" stroke="#1E3354" stroke-width="1.5"/>
+  <!-- Subtle lineage from seed toward dominated/rejected attempts -->
+  <path d="M30 86 L46 76 M46 76 L62 84 M46 76 L64 22 M30 86 L82 90" stroke="#1E3354" stroke-width="1.8" stroke-linecap="round"/>
+  <circle cx="46" cy="76" r="3" fill="#334155"/>
+  <circle cx="62" cy="84" r="3" fill="#334155"/>
+  <circle cx="82" cy="90" r="3.6" fill="#E11D48" stroke="#0A1424" stroke-width="1.5"/>
+  <!-- Glowing Pareto frontier arc connecting non-dominated nodes -->
+  <path d="M64 22 C84 26 94 34 98 42 C99 60 98 72 98 86" stroke="url(#parabok-frontier-arc)" stroke-width="3" stroke-linecap="round" opacity="0.9"/>
+  <!-- Bold geometric P monogram -->
+  <path d="M46 90 V42 H67 C77 42 84 48.5 84 57.5 C84 66.5 77 73 67 73 H46" stroke="#F8FAFC" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Seed & Pareto frontier nodes -->
+  <circle cx="30" cy="86" r="5" fill="#1B3B6F" stroke="#0EA5E9" stroke-width="2"/>
+  <circle cx="64" cy="22" r="5.5" fill="#10B981" stroke="#0A1424" stroke-width="2"/>
+  <circle cx="98" cy="42" r="5.5" fill="#0EA5E9" stroke="#0A1424" stroke-width="2"/>
+  <circle cx="98" cy="86" r="5.5" fill="#F5B041" stroke="#0A1424" stroke-width="2"/>
+</svg>

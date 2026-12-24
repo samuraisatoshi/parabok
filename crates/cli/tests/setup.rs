@@ -1,4 +1,4 @@
-// `parabok setup` writes a runner config and proves it works: obsidian-vault/12-Scope-Docs/CD-PRBK-21-setup-por-runner.md
+// `parabok setup` writes a runner config and proves it works.
 use std::fs;
 use std::io::{BufRead, BufReader, Write};
 use std::path::{Path, PathBuf};

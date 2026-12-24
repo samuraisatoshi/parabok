@@ -1,4 +1,4 @@
-// Many processes write one store: obsidian-vault/11-Domain-Reference/parabok-store-busy.md
+// Many processes write one store.
 use std::fs;
 use std::path::{Path, PathBuf};
 use std::process::Command;

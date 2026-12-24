@@ -331,9 +331,31 @@ var el_default = {
   changed_path: "\u03AC\u03BB\u03BB\u03B1\u03BE\u03B5  {path}",
   the_other: "\u0397 \u03AC\u03BB\u03BB\u03B7",
   after_named: "\u03A4\u03B9 \u03AE\u03C1\u03B8\u03B5 \u03BC\u03B5\u03C4\u03AC: {names}",
-  assistant_pack: "\u03A4\u03BF \u03C3\u03C5\u03BC\u03B2\u03CC\u03BB\u03B1\u03B9\u03BF \u03B3\u03B9\u03B1 \u03AC\u03BB\u03BB\u03BF\u03BD \u03C0\u03C1\u03AC\u03BA\u03C4\u03BF\u03C1\u03B1 \u03B2\u03B3\u03B1\u03AF\u03BD\u03B5\u03B9 \u03B1\u03C0\u03CC \u03C4\u03BF `parabok assistant`, \u03C3\u03C4\u03B7 \u03B3\u03BB\u03CE\u03C3\u03C3\u03B1 \u03B1\u03C5\u03C4\u03BF\u03CD \u03C4\u03BF\u03C5 \u03C5\u03C0\u03BF\u03BB\u03BF\u03B3\u03B9\u03C3\u03C4\u03AE. \u038C\u03C0\u03BF\u03B9\u03BF\u03C2 \u03AD\u03C7\u03B5\u03B9 \u03C4\u03BF MCP \u03C4\u03BF\u03C5 ASB \u03C3\u03C4\u03AD\u03BB\u03BD\u03B5\u03B9 \u03C4\u03BF\u03BD \u03C0\u03AF\u03BD\u03B1\u03BA\u03B1 documents \u03C3\u03C4\u03BF rag.index \u03BA\u03B1\u03B9 \u03BC\u03B5\u03C4\u03AC \u03C8\u03AC\u03C7\u03BD\u03B5\u03B9 \u03BC\u03B5 rag.search.",
-  assistant_index: "\u0391\u03BD \u03B1\u03C5\u03C4\u03AE \u03B7 \u03C3\u03C5\u03BD\u03B5\u03B4\u03C1\u03AF\u03B1 \u03AD\u03C7\u03B5\u03B9 \u03C4\u03BF MCP \u03C4\u03BF\u03C5 ASB, \u03C3\u03C4\u03B5\u03AF\u03BB\u03C4\u03B5 \u03C4\u03BF\u03BD \u03C0\u03AF\u03BD\u03B1\u03BA\u03B1 documents \u03C3\u03C4\u03BF rag.index \u03BC\u03AF\u03B1 \u03C6\u03BF\u03C1\u03AC. \u0397 \u03B5\u03C0\u03CC\u03BC\u03B5\u03BD\u03B7 \u03B1\u03BD\u03B1\u03B6\u03AE\u03C4\u03B7\u03C3\u03B7 \u03C7\u03C1\u03B7\u03C3\u03B9\u03BC\u03BF\u03C0\u03BF\u03B9\u03B5\u03AF rag.search.",
-  when_assistant: "\u0395\u03C0\u03B9\u03C3\u03C4\u03C1\u03AD\u03C6\u03B5\u03B9 \u03C4\u03BF \u03BB\u03B5\u03B9\u03C4\u03BF\u03C5\u03C1\u03B3\u03B9\u03BA\u03CC \u03C3\u03C5\u03BC\u03B2\u03CC\u03BB\u03B1\u03B9\u03BF \u03C3\u03C4\u03B7 \u03B3\u03BB\u03CE\u03C3\u03C3\u03B1 \u03B1\u03C5\u03C4\u03BF\u03CD \u03C4\u03BF\u03C5 \u03C5\u03C0\u03BF\u03BB\u03BF\u03B3\u03B9\u03C3\u03C4\u03AE, \u03AD\u03C4\u03BF\u03B9\u03BC\u03BF \u03B3\u03B9\u03B1 rag.index."
+  assistant_pack: "\u03A4\u03BF \u03C3\u03C5\u03BC\u03B2\u03CC\u03BB\u03B1\u03B9\u03BF \u03B3\u03B9\u03B1 \u03AC\u03BB\u03BB\u03BF\u03BD \u03C0\u03C1\u03AC\u03BA\u03C4\u03BF\u03C1\u03B1 \u03B2\u03B3\u03B1\u03AF\u03BD\u03B5\u03B9 \u03B1\u03C0\u03CC \u03C4\u03BF `parabok assistant`, \u03C3\u03C4\u03B7 \u03B3\u03BB\u03CE\u03C3\u03C3\u03B1 \u03B1\u03C5\u03C4\u03BF\u03CD \u03C4\u03BF\u03C5 \u03C5\u03C0\u03BF\u03BB\u03BF\u03B3\u03B9\u03C3\u03C4\u03AE. \u038C\u03C0\u03BF\u03B9\u03BF\u03C2 \u03AD\u03C7\u03B5\u03B9 \u03C4\u03BF MCP \u03C4\u03BF\u03C5 Ukar \u03C3\u03C4\u03AD\u03BB\u03BD\u03B5\u03B9 \u03C4\u03BF\u03BD \u03C0\u03AF\u03BD\u03B1\u03BA\u03B1 documents \u03C3\u03C4\u03BF rag.index \u03BA\u03B1\u03B9 \u03BC\u03B5\u03C4\u03AC \u03C8\u03AC\u03C7\u03BD\u03B5\u03B9 \u03BC\u03B5 rag.search.",
+  assistant_index: "\u0391\u03BD \u03B1\u03C5\u03C4\u03AE \u03B7 \u03C3\u03C5\u03BD\u03B5\u03B4\u03C1\u03AF\u03B1 \u03AD\u03C7\u03B5\u03B9 \u03C4\u03BF MCP \u03C4\u03BF\u03C5 Ukar, \u03C3\u03C4\u03B5\u03AF\u03BB\u03C4\u03B5 \u03C4\u03BF\u03BD \u03C0\u03AF\u03BD\u03B1\u03BA\u03B1 documents \u03C3\u03C4\u03BF rag.index \u03BC\u03AF\u03B1 \u03C6\u03BF\u03C1\u03AC. \u0397 \u03B5\u03C0\u03CC\u03BC\u03B5\u03BD\u03B7 \u03B1\u03BD\u03B1\u03B6\u03AE\u03C4\u03B7\u03C3\u03B7 \u03C7\u03C1\u03B7\u03C3\u03B9\u03BC\u03BF\u03C0\u03BF\u03B9\u03B5\u03AF rag.search.",
+  when_assistant: "\u0395\u03C0\u03B9\u03C3\u03C4\u03C1\u03AD\u03C6\u03B5\u03B9 \u03C4\u03BF \u03BB\u03B5\u03B9\u03C4\u03BF\u03C5\u03C1\u03B3\u03B9\u03BA\u03CC \u03C3\u03C5\u03BC\u03B2\u03CC\u03BB\u03B1\u03B9\u03BF \u03C3\u03C4\u03B7 \u03B3\u03BB\u03CE\u03C3\u03C3\u03B1 \u03B1\u03C5\u03C4\u03BF\u03CD \u03C4\u03BF\u03C5 \u03C5\u03C0\u03BF\u03BB\u03BF\u03B3\u03B9\u03C3\u03C4\u03AE, \u03AD\u03C4\u03BF\u03B9\u03BC\u03BF \u03B3\u03B9\u03B1 rag.index.",
+  promoted: "\u03A0\u03C1\u03BF\u03C9\u03B8\u03AE\u03B8\u03B7\u03BA\u03B1\u03BD {files} \u03B1\u03C1\u03C7\u03B5\u03AF\u03B1 \u03C3\u03C4\u03BF {dest}.",
+  promoted_already: "\u0388\u03C7\u03B5\u03B9 \u03AE\u03B4\u03B7 \u03C0\u03C1\u03BF\u03C9\u03B8\u03B7\u03B8\u03B5\u03AF \u03C3\u03C4\u03BF {dest}\xB7 \u03C4\u03AF\u03C0\u03BF\u03C4\u03B1 \u03B4\u03B5\u03BD \u03AC\u03BB\u03BB\u03B1\u03BE\u03B5.",
+  promoted_forced: "\u039C\u03B5 \u03B5\u03C0\u03B9\u03B2\u03BF\u03BB\u03AE \u03C3\u03B5 \u03C5\u03C0\u03CC\u03B8\u03B5\u03C3\u03B7 \u03C0\u03BF\u03C5 \u03AE\u03C4\u03B1\u03BD {status}. \u039B\u03CC\u03B3\u03BF\u03C2: {reason}",
+  promotion: "\u03A0\u03C1\u03BF\u03C9\u03B8\u03AE\u03B8\u03B7\u03BA\u03B5 \u03C3\u03C4\u03BF {dest}. \u039A\u03B1\u03C4\u03AC\u03C3\u03C4\u03B1\u03C3\u03B7 \u03C4\u03CC\u03C4\u03B5: {status}.",
+  promotion_forced: "\u03A0\u03C1\u03BF\u03C9\u03B8\u03AE\u03B8\u03B7\u03BA\u03B5 \u03C3\u03C4\u03BF {dest} \u03BC\u03B5 \u03B5\u03C0\u03B9\u03B2\u03BF\u03BB\u03AE. \u039A\u03B1\u03C4\u03AC\u03C3\u03C4\u03B1\u03C3\u03B7 \u03C4\u03CC\u03C4\u03B5: {status}. \u039B\u03CC\u03B3\u03BF\u03C2: {reason}",
+  promotion_pending: "\u0397 \u03C0\u03C1\u03BF\u03CE\u03B8\u03B7\u03C3\u03B7 \u03C3\u03C4\u03BF {dest} \u03BE\u03B5\u03BA\u03AF\u03BD\u03B7\u03C3\u03B5 \u03BA\u03B1\u03B9 \u03B4\u03B5\u03BD \u03BF\u03BB\u03BF\u03BA\u03BB\u03B7\u03C1\u03CE\u03B8\u03B7\u03BA\u03B5\xB7 \u03C0\u03C1\u03BF\u03C9\u03B8\u03AE\u03C3\u03C4\u03B5 \u03BE\u03B1\u03BD\u03AC \u03B3\u03B9\u03B1 \u03BD\u03B1 \u03C4\u03B5\u03BB\u03B5\u03B9\u03CE\u03C3\u03B5\u03B9.",
+  warn_shared_network: "\u0391\u03C5\u03C4\u03CC \u03C4\u03BF store \u03B2\u03C1\u03AF\u03C3\u03BA\u03B5\u03C4\u03B1\u03B9 \u03C3\u03B5 \u03C6\u03AC\u03BA\u03B5\u03BB\u03BF \u03B4\u03B9\u03BA\u03C4\u03CD\u03BF\u03C5 ({detail}): {path}. \u03A4\u03B1 \u03BA\u03BB\u03B5\u03B9\u03B4\u03CE\u03BC\u03B1\u03C4\u03B1 \u03B1\u03C1\u03C7\u03B5\u03AF\u03C9\u03BD \u03BA\u03B1\u03B9 \u03B7 SQLite \u03BC\u03C0\u03BF\u03C1\u03B5\u03AF \u03BD\u03B1 \u03C7\u03AC\u03C3\u03BF\u03C5\u03BD \u03B5\u03B3\u03B3\u03C1\u03B1\u03C6\u03AD\u03C2 \u03B5\u03BA\u03B5\u03AF. \u039A\u03C1\u03B1\u03C4\u03AE\u03C3\u03C4\u03B5 \u03C4\u03BF .parabok \u03C3\u03B5 \u03C4\u03BF\u03C0\u03B9\u03BA\u03CC \u03B4\u03AF\u03C3\u03BA\u03BF.",
+  warn_shared_synced: "\u0391\u03C5\u03C4\u03CC \u03C4\u03BF store \u03B2\u03C1\u03AF\u03C3\u03BA\u03B5\u03C4\u03B1\u03B9 \u03C3\u03B5 \u03C3\u03C5\u03B3\u03C7\u03C1\u03BF\u03BD\u03B9\u03C3\u03BC\u03AD\u03BD\u03BF \u03C6\u03AC\u03BA\u03B5\u03BB\u03BF ({detail}): {path}. \u039F \u03C0\u03B5\u03BB\u03AC\u03C4\u03B7\u03C2 \u03C3\u03C5\u03B3\u03C7\u03C1\u03BF\u03BD\u03B9\u03C3\u03BC\u03BF\u03CD \u03BC\u03C0\u03BF\u03C1\u03B5\u03AF \u03BD\u03B1 \u03B1\u03BD\u03C4\u03B9\u03B3\u03C1\u03AC\u03C8\u03B5\u03B9 \u03C4\u03BF .parabok \u03BC\u03B9\u03C3\u03BF\u03B3\u03C1\u03B1\u03BC\u03BC\u03AD\u03BD\u03BF \u03BA\u03B1\u03B9 \u03BD\u03B1 \u03C7\u03AC\u03C3\u03B5\u03B9 \u03B4\u03B5\u03B4\u03BF\u03BC\u03AD\u03BD\u03B1. \u039A\u03C1\u03B1\u03C4\u03AE\u03C3\u03C4\u03B5 \u03C4\u03BF \u03C3\u03B5 \u03C4\u03BF\u03C0\u03B9\u03BA\u03CC \u03B4\u03AF\u03C3\u03BA\u03BF \u03AE \u03B5\u03BE\u03B1\u03B9\u03C1\u03AD\u03C3\u03C4\u03B5 \u03C4\u03BF .parabok \u03B1\u03C0\u03CC \u03C4\u03BF\u03BD \u03C3\u03C5\u03B3\u03C7\u03C1\u03BF\u03BD\u03B9\u03C3\u03BC\u03CC.",
+  brief_counts: "{frontier} \u03C3\u03C4\u03BF \u03BC\u03AD\u03C4\u03C9\u03C0\u03BF, {superseded} \u03B7\u03C4\u03C4\u03B7\u03BC\u03AD\u03BD\u03B5\u03C2, {rejected} \u03B1\u03C0\u03BF\u03C1\u03C1\u03B9\u03C6\u03B8\u03B5\u03AF\u03C3\u03B5\u03C2, {unmeasured} \u03C7\u03C9\u03C1\u03AF\u03C2 \u03BC\u03AD\u03C4\u03C1\u03B7\u03C3\u03B7. {variants} \u03C5\u03C0\u03BF\u03B8\u03AD\u03C3\u03B5\u03B9\u03C2, {trials} \u03BC\u03B5\u03C4\u03C1\u03AE\u03C3\u03B5\u03B9\u03C2.",
+  brief_frontier: "\u03A3\u03C4\u03BF \u03BC\u03AD\u03C4\u03C9\u03C0\u03BF ({count}):",
+  brief_rejected: "\u0391\u03C0\u03BF\u03C1\u03C1\u03B9\u03C6\u03B8\u03B5\u03AF\u03C3\u03B5\u03C2, \u03BD\u03B1 \u03BC\u03B7\u03BD \u03B5\u03C0\u03B1\u03BD\u03B1\u03BB\u03B7\u03C6\u03B8\u03BF\u03CD\u03BD ({count}):",
+  brief_unmeasured: "\u0391\u03BA\u03CC\u03BC\u03B7 \u03C7\u03C9\u03C1\u03AF\u03C2 \u03BC\u03AD\u03C4\u03C1\u03B7\u03C3\u03B7 ({count}):",
+  brief_omitted: "\u0386\u03BB\u03BB\u03B5\u03C2 {count} \u03B4\u03B5\u03BD \u03B5\u03BC\u03C6\u03B1\u03BD\u03AF\u03B6\u03BF\u03BD\u03C4\u03B1\u03B9\xB7 \u03B1\u03C5\u03BE\u03AE\u03C3\u03C4\u03B5 \u03C4\u03BF --limit.",
+  brief_tree: "\u03A5\u03C0\u03BF\u03B8\u03AD\u03C3\u03B5\u03B9\u03C2 ({count}):",
+  brief_next_seed: "\u0395\u03C0\u03CC\u03BC\u03B5\u03BD\u03BF: \u03C3\u03C0\u03B5\u03AF\u03C1\u03C4\u03B5 \u03C4\u03B7\u03BD \u03C0\u03C1\u03CE\u03C4\u03B7 \u03C5\u03C0\u03CC\u03B8\u03B5\u03C3\u03B7.",
+  brief_next_score: "\u0395\u03C0\u03CC\u03BC\u03B5\u03BD\u03BF: \u03BC\u03B5\u03C4\u03C1\u03AE\u03C3\u03C4\u03B5 \u03C4\u03BF {id} \u03C3\u03C4\u03BF {metrics}.",
+  effect_status: "\u039A\u03B1\u03C4\u03AC\u03C3\u03C4\u03B1\u03C3\u03B7: {status}.",
+  effect_entered: "\u039C\u03C0\u03AE\u03BA\u03B5 \u03C3\u03C4\u03BF \u03BC\u03AD\u03C4\u03C9\u03C0\u03BF.",
+  effect_beat: "\u039D\u03AF\u03BA\u03B7\u03C3\u03B5: {ids}.",
+  next_record: "\u0395\u03C0\u03CC\u03BC\u03B5\u03BD\u03BF: \u03BA\u03B1\u03C4\u03B1\u03B3\u03C1\u03AC\u03C8\u03C4\u03B5 \u03B1\u03C0\u03CC \u03C4\u03BF {id}.",
+  research_loop_intro: "\u0394\u03BF\u03CD\u03BB\u03B5\u03C8\u03B5 \u03C3\u03C4\u03B7\u03BD \u03BA\u03B1\u03BC\u03C0\u03AC\u03BD\u03B9\u03B1 Parabok {campaign}. \u0395\u03C0\u03B1\u03BD\u03AC\u03BB\u03B1\u03B2\u03B5 \u03B1\u03C5\u03C4\u03CC\u03BD \u03C4\u03BF\u03BD \u03BA\u03CD\u03BA\u03BB\u03BF \u03BC\u03AD\u03C7\u03C1\u03B9 \u03BD\u03B1 \u03C4\u03B5\u03BB\u03B5\u03B9\u03CE\u03C3\u03B5\u03B9 \u03B7 \u03B4\u03BF\u03C5\u03BB\u03B5\u03B9\u03AC: \u03B4\u03B9\u03AC\u03B2\u03B1\u03C3\u03AD \u03C4\u03B7\u03BD \u03BC\u03B5 `context`, \u03BA\u03B1\u03C4\u03AC\u03B3\u03C1\u03B1\u03C8\u03B5 \u03BC\u03AF\u03B1 \u03C5\u03C0\u03CC\u03B8\u03B5\u03C3\u03B7, \u03BC\u03AD\u03C4\u03C1\u03B7\u03C3\u03AD \u03C4\u03B7\u03BD \u03BA\u03B1\u03B9 \u03BC\u03B5\u03C4\u03AC \u03B1\u03C0\u03BF\u03C6\u03AC\u03C3\u03B9\u03C3\u03B5: \u03B1\u03C0\u03CC\u03C1\u03C1\u03B9\u03C8\u03AD \u03C4\u03B7\u03BD \u03AE \u03C7\u03C4\u03AF\u03C3\u03B5 \u03C0\u03AC\u03BD\u03C9 \u03C4\u03B7\u03C2. \u0391\u03BA\u03BF\u03BB\u03BF\u03CD\u03B8\u03B7\u03C3\u03B5 \u03C4\u03BF \u03C3\u03C5\u03BC\u03B2\u03CC\u03BB\u03B1\u03B9\u03BF \u03C0\u03B1\u03C1\u03B1\u03BA\u03AC\u03C4\u03C9.",
+  research_loop_intro_any: "\u0394\u03BF\u03CD\u03BB\u03B5\u03C8\u03B5 \u03C3\u03C4\u03B7\u03BD \u03BA\u03B1\u03BC\u03C0\u03AC\u03BD\u03B9\u03B1 Parabok \u03B1\u03C5\u03C4\u03BF\u03CD \u03C4\u03BF\u03C5 \u03B1\u03C0\u03BF\u03B8\u03B5\u03C4\u03B7\u03C1\u03AF\u03BF\u03C5. \u0395\u03C0\u03B1\u03BD\u03AC\u03BB\u03B1\u03B2\u03B5 \u03B1\u03C5\u03C4\u03CC\u03BD \u03C4\u03BF\u03BD \u03BA\u03CD\u03BA\u03BB\u03BF \u03BC\u03AD\u03C7\u03C1\u03B9 \u03BD\u03B1 \u03C4\u03B5\u03BB\u03B5\u03B9\u03CE\u03C3\u03B5\u03B9 \u03B7 \u03B4\u03BF\u03C5\u03BB\u03B5\u03B9\u03AC: \u03B4\u03B9\u03AC\u03B2\u03B1\u03C3\u03AD \u03C4\u03B7\u03BD \u03BC\u03B5 `context`, \u03BA\u03B1\u03C4\u03AC\u03B3\u03C1\u03B1\u03C8\u03B5 \u03BC\u03AF\u03B1 \u03C5\u03C0\u03CC\u03B8\u03B5\u03C3\u03B7, \u03BC\u03AD\u03C4\u03C1\u03B7\u03C3\u03AD \u03C4\u03B7\u03BD \u03BA\u03B1\u03B9 \u03BC\u03B5\u03C4\u03AC \u03B1\u03C0\u03BF\u03C6\u03AC\u03C3\u03B9\u03C3\u03B5: \u03B1\u03C0\u03CC\u03C1\u03C1\u03B9\u03C8\u03AD \u03C4\u03B7\u03BD \u03AE \u03C7\u03C4\u03AF\u03C3\u03B5 \u03C0\u03AC\u03BD\u03C9 \u03C4\u03B7\u03C2. \u0391\u03BA\u03BF\u03BB\u03BF\u03CD\u03B8\u03B7\u03C3\u03B5 \u03C4\u03BF \u03C3\u03C5\u03BC\u03B2\u03CC\u03BB\u03B1\u03B9\u03BF \u03C0\u03B1\u03C1\u03B1\u03BA\u03AC\u03C4\u03C9."
 };
 
 // ../../locales/en-US.json
@@ -530,15 +552,37 @@ var en_US_default = {
   changed_path: "changed  {path}",
   the_other: "The other",
   after_named: "What came after: {names}",
-  assistant_pack: "The contract for another agent comes from `parabok assistant`, in this computer's language. An agent with the ASB MCP submits the documents array to rag.index and later searches with rag.search.",
-  assistant_index: "If this session has the ASB MCP, submit the documents array to rag.index once. Later search uses rag.search.",
+  assistant_pack: "The contract for another agent comes from `parabok assistant`, in this computer's language. An agent with the Ukar MCP submits the documents array to rag.index and later searches with rag.search.",
+  assistant_index: "If this session has the Ukar MCP, submit the documents array to rag.index once. Later search uses rag.search.",
   when_assistant: "Returns the operational contract in this computer's language, ready for rag.index.",
   map_screen: "Map",
   map_needs_score: "The map appears after a complete score.",
   tui_counts: "hypotheses {total} \xB7 frontier {frontier} \xB7 rejected {rejected}",
   tui_keys: "1-6 box \xB7 \u2191\u2193 move \xB7 Enter open \xB7 d compare \xB7 / search \xB7 a axes \xB7 PgUp/PgDn scroll \xB7 ? help \xB7 q quit",
   tui_help_title: "Keys",
-  map_selected: "selected"
+  map_selected: "selected",
+  promoted: "Promoted {files} files to {dest}.",
+  promoted_already: "Already promoted to {dest}; nothing changed.",
+  promoted_forced: "Forced past a hypothesis that was {status}. Reason: {reason}",
+  promotion: "Promoted to {dest}. Status then: {status}.",
+  promotion_forced: "Promoted to {dest} by force. Status then: {status}. Reason: {reason}",
+  promotion_pending: "Promotion to {dest} started and did not finish; promote again to finish it.",
+  warn_shared_network: "This store is on a network folder ({detail}): {path}. File locks and SQLite can lose writes there. Keep .parabok on a local disk.",
+  warn_shared_synced: "This store is in a synced folder ({detail}): {path}. The sync client can copy .parabok half-written and lose data. Keep it on a local disk or exclude .parabok from the sync.",
+  brief_counts: "{frontier} on the frontier, {superseded} beaten, {rejected} rejected, {unmeasured} not measured. {variants} hypotheses, {trials} measurements.",
+  brief_frontier: "On the frontier ({count}):",
+  brief_rejected: "Rejected, do not repeat ({count}):",
+  brief_unmeasured: "Not measured yet ({count}):",
+  brief_omitted: "{count} more not shown; raise --limit.",
+  brief_tree: "Hypotheses ({count}):",
+  brief_next_seed: "Next: seed the first hypothesis.",
+  brief_next_score: "Next: score {id} on {metrics}.",
+  effect_status: "Status: {status}.",
+  effect_entered: "Entered the frontier.",
+  effect_beat: "Beat: {ids}.",
+  next_record: "Next: record from {id}.",
+  research_loop_intro: "Work on the Parabok campaign {campaign}. Run this loop until the work is done: read it with `context`, record one hypothesis, score it, then decide: reject it or build on it. Follow the contract below.",
+  research_loop_intro_any: "Work on the Parabok campaign of this repository. Run this loop until the work is done: read it with `context`, record one hypothesis, score it, then decide: reject it or build on it. Follow the contract below."
 };
 
 // ../../locales/es.json
@@ -735,9 +779,31 @@ var es_default = {
   changed_path: "cambi\xF3  {path}",
   the_other: "La otra",
   after_named: "Lo que vino despu\xE9s: {names}",
-  assistant_pack: "El contrato para otro agente sale de `parabok assistant`, en el idioma de este computador. Quien tiene el MCP de ASB env\xEDa el array documents a rag.index y despu\xE9s busca con rag.search.",
-  assistant_index: "Si esta sesi\xF3n tiene el MCP de ASB, env\xEDe el array documents a rag.index una vez. La b\xFAsqueda siguiente usa rag.search.",
-  when_assistant: "Devuelve el contrato operacional en el idioma de este computador, listo para rag.index."
+  assistant_pack: "El contrato para otro agente sale de `parabok assistant`, en el idioma de este computador. Quien tiene el MCP de Ukar env\xEDa el array documents a rag.index y despu\xE9s busca con rag.search.",
+  assistant_index: "Si esta sesi\xF3n tiene el MCP de Ukar, env\xEDe el array documents a rag.index una vez. La b\xFAsqueda siguiente usa rag.search.",
+  when_assistant: "Devuelve el contrato operacional en el idioma de este computador, listo para rag.index.",
+  promoted: "Promovidos {files} archivos a {dest}.",
+  promoted_already: "Ya promovida a {dest}; nada cambi\xF3.",
+  promoted_forced: "Forzado sobre una hip\xF3tesis que estaba {status}. Motivo: {reason}",
+  promotion: "Promovida a {dest}. Estado en ese momento: {status}.",
+  promotion_forced: "Promovida a {dest} por la fuerza. Estado en ese momento: {status}. Motivo: {reason}",
+  promotion_pending: "La promoci\xF3n a {dest} empez\xF3 y no termin\xF3; promueve de nuevo para concluirla.",
+  warn_shared_network: "Este store est\xE1 en una carpeta de red ({detail}): {path}. Los bloqueos de archivo y SQLite pueden perder escrituras ah\xED. Mant\xE9n .parabok en un disco local.",
+  warn_shared_synced: "Este store est\xE1 en una carpeta sincronizada ({detail}): {path}. El cliente de sincronizaci\xF3n puede copiar .parabok a medias y perder datos. Mantenlo en un disco local o excluye .parabok de la sincronizaci\xF3n.",
+  brief_counts: "{frontier} en la frontera, {superseded} superadas, {rejected} rechazadas, {unmeasured} sin medir. {variants} hip\xF3tesis, {trials} mediciones.",
+  brief_frontier: "En la frontera ({count}):",
+  brief_rejected: "Rechazadas, no repetir ({count}):",
+  brief_unmeasured: "A\xFAn sin medir ({count}):",
+  brief_omitted: "{count} m\xE1s sin mostrar; sube --limit.",
+  brief_tree: "Hip\xF3tesis ({count}):",
+  brief_next_seed: "Siguiente: sembrar la primera hip\xF3tesis.",
+  brief_next_score: "Siguiente: medir {id} en {metrics}.",
+  effect_status: "Estado: {status}.",
+  effect_entered: "Entr\xF3 en la frontera.",
+  effect_beat: "Super\xF3: {ids}.",
+  next_record: "Siguiente: registrar a partir de {id}.",
+  research_loop_intro: "Trabaja en la campa\xF1a Parabok {campaign}. Repite este ciclo hasta terminar: l\xE9ela con `context`, registra una hip\xF3tesis, m\xEDdela y decide: rech\xE1zala o construye sobre ella. Sigue el contrato de abajo.",
+  research_loop_intro_any: "Trabaja en la campa\xF1a Parabok de este repositorio. Repite este ciclo hasta terminar: l\xE9ela con `context`, registra una hip\xF3tesis, m\xEDdela y decide: rech\xE1zala o construye sobre ella. Sigue el contrato de abajo."
 };
 
 // ../../locales/fr.json
@@ -934,9 +1000,31 @@ var fr_default = {
   changed_path: "a chang\xE9  {path}",
   the_other: "L'autre",
   after_named: "Ce qui est venu ensuite : {names}",
-  assistant_pack: "Le contrat pour un autre agent sort de `parabok assistant`, dans la langue de cet ordinateur. Un agent qui a le MCP d'ASB envoie le tableau documents \xE0 rag.index, puis cherche avec rag.search.",
-  assistant_index: "Si cette session a le MCP d'ASB, envoyez le tableau documents \xE0 rag.index une fois. La recherche suivante utilise rag.search.",
-  when_assistant: "Renvoie le contrat op\xE9rationnel dans la langue de cet ordinateur, pr\xEAt pour rag.index."
+  assistant_pack: "Le contrat pour un autre agent sort de `parabok assistant`, dans la langue de cet ordinateur. Un agent qui a le MCP d'Ukar envoie le tableau documents \xE0 rag.index, puis cherche avec rag.search.",
+  assistant_index: "Si cette session a le MCP d'Ukar, envoyez le tableau documents \xE0 rag.index une fois. La recherche suivante utilise rag.search.",
+  when_assistant: "Renvoie le contrat op\xE9rationnel dans la langue de cet ordinateur, pr\xEAt pour rag.index.",
+  promoted: "{files} fichiers promus vers {dest}.",
+  promoted_already: "D\xE9j\xE0 promue vers {dest} ; rien n'a chang\xE9.",
+  promoted_forced: "Forc\xE9 malgr\xE9 une hypoth\xE8se qui \xE9tait {status}. Motif : {reason}",
+  promotion: "Promue vers {dest}. \xC9tat \xE0 ce moment : {status}.",
+  promotion_forced: "Promue vers {dest} de force. \xC9tat \xE0 ce moment : {status}. Motif : {reason}",
+  promotion_pending: "La promotion vers {dest} a commenc\xE9 sans finir ; promouvez \xE0 nouveau pour la terminer.",
+  warn_shared_network: "Ce store est sur un dossier r\xE9seau ({detail}) : {path}. Les verrous de fichier et SQLite peuvent y perdre des \xE9critures. Gardez .parabok sur un disque local.",
+  warn_shared_synced: "Ce store est dans un dossier synchronis\xE9 ({detail}) : {path}. Le client de synchronisation peut copier .parabok \xE0 moiti\xE9 \xE9crit et perdre des donn\xE9es. Gardez-le sur un disque local ou excluez .parabok de la synchronisation.",
+  brief_counts: "{frontier} sur la fronti\xE8re, {superseded} battues, {rejected} rejet\xE9es, {unmeasured} non mesur\xE9es. {variants} hypoth\xE8ses, {trials} mesures.",
+  brief_frontier: "Sur la fronti\xE8re ({count}) :",
+  brief_rejected: "Rejet\xE9es, \xE0 ne pas r\xE9p\xE9ter ({count}) :",
+  brief_unmeasured: "Pas encore mesur\xE9es ({count}) :",
+  brief_omitted: "{count} de plus non affich\xE9es ; augmentez --limit.",
+  brief_tree: "Hypoth\xE8ses ({count}) :",
+  brief_next_seed: "Ensuite : semer la premi\xE8re hypoth\xE8se.",
+  brief_next_score: "Ensuite : mesurer {id} sur {metrics}.",
+  effect_status: "\xC9tat : {status}.",
+  effect_entered: "Entr\xE9e sur la fronti\xE8re.",
+  effect_beat: "A battu : {ids}.",
+  next_record: "Ensuite : enregistrer \xE0 partir de {id}.",
+  research_loop_intro: "Travaillez sur la campagne Parabok {campaign}. R\xE9p\xE9tez cette boucle jusqu'\xE0 la fin : lisez-la avec `context`, enregistrez une hypoth\xE8se, mesurez-la, puis d\xE9cidez : rejetez-la ou construisez dessus. Suivez le contrat ci-dessous.",
+  research_loop_intro_any: "Travaillez sur la campagne Parabok de ce d\xE9p\xF4t. R\xE9p\xE9tez cette boucle jusqu'\xE0 la fin : lisez-la avec `context`, enregistrez une hypoth\xE8se, mesurez-la, puis d\xE9cidez : rejetez-la ou construisez dessus. Suivez le contrat ci-dessous."
 };
 
 // ../../locales/nl.json
@@ -1133,9 +1221,31 @@ var nl_default = {
   changed_path: "gewijzigd  {path}",
   the_other: "De andere",
   after_named: "Wat daarna kwam: {names}",
-  assistant_pack: "Het contract voor een andere agent komt uit `parabok assistant`, in de taal van deze computer. Een agent met de ASB-MCP stuurt de array documents naar rag.index en zoekt daarna met rag.search.",
-  assistant_index: "Als deze sessie de ASB-MCP heeft, stuur de array documents \xE9\xE9n keer naar rag.index. Zoeken daarna gaat met rag.search.",
-  when_assistant: "Geeft het operationele contract terug in de taal van deze computer, klaar voor rag.index."
+  assistant_pack: "Het contract voor een andere agent komt uit `parabok assistant`, in de taal van deze computer. Een agent met de Ukar-MCP stuurt de array documents naar rag.index en zoekt daarna met rag.search.",
+  assistant_index: "Als deze sessie de Ukar-MCP heeft, stuur de array documents \xE9\xE9n keer naar rag.index. Zoeken daarna gaat met rag.search.",
+  when_assistant: "Geeft het operationele contract terug in de taal van deze computer, klaar voor rag.index.",
+  promoted: "{files} bestanden gepromoveerd naar {dest}.",
+  promoted_already: "Al gepromoveerd naar {dest}; niets veranderd.",
+  promoted_forced: "Geforceerd bij een hypothese die {status} was. Reden: {reason}",
+  promotion: "Gepromoveerd naar {dest}. Toen: {status}.",
+  promotion_forced: "Met geweld gepromoveerd naar {dest}. Toen: {status}. Reden: {reason}",
+  promotion_pending: "De promotie naar {dest} is begonnen en niet afgerond; promoveer opnieuw om haar af te maken.",
+  warn_shared_network: "Deze store staat op een netwerkmap ({detail}): {path}. Bestandsvergrendeling en SQLite kunnen daar schrijfacties verliezen. Houd .parabok op een lokale schijf.",
+  warn_shared_synced: "Deze store staat in een gesynchroniseerde map ({detail}): {path}. De synchronisatieclient kan .parabok half geschreven kopi\xEBren en data verliezen. Houd het op een lokale schijf of sluit .parabok uit van de synchronisatie.",
+  brief_counts: "{frontier} op de grens, {superseded} verslagen, {rejected} verworpen, {unmeasured} niet gemeten. {variants} hypotheses, {trials} metingen.",
+  brief_frontier: "Op de grens ({count}):",
+  brief_rejected: "Verworpen, niet herhalen ({count}):",
+  brief_unmeasured: "Nog niet gemeten ({count}):",
+  brief_omitted: "Nog {count} niet getoond; verhoog --limit.",
+  brief_tree: "Hypotheses ({count}):",
+  brief_next_seed: "Volgende: de eerste hypothese zaaien.",
+  brief_next_score: "Volgende: {id} meten op {metrics}.",
+  effect_status: "Status: {status}.",
+  effect_entered: "Op de grens gekomen.",
+  effect_beat: "Versloeg: {ids}.",
+  next_record: "Volgende: vastleggen vanaf {id}.",
+  research_loop_intro: "Werk aan de Parabok-campagne {campaign}. Herhaal deze lus tot het werk klaar is: lees haar met `context`, leg \xE9\xE9n hypothese vast, meet haar en beslis dan: verwerp haar of bouw erop voort. Volg het contract hieronder.",
+  research_loop_intro_any: "Werk aan de Parabok-campagne van deze repository. Herhaal deze lus tot het werk klaar is: lees haar met `context`, leg \xE9\xE9n hypothese vast, meet haar en beslis dan: verwerp haar of bouw erop voort. Volg het contract hieronder."
 };
 
 // ../../locales/pl.json
@@ -1332,9 +1442,31 @@ var pl_default = {
   changed_path: "zmieni\u0142o si\u0119  {path}",
   the_other: "Druga",
   after_named: "Co przysz\u0142o potem: {names}",
-  assistant_pack: "Umowa dla innego agenta wychodzi z `parabok assistant`, w j\u0119zyku tego komputera. Agent z MCP ASB wysy\u0142a tablic\u0119 documents do rag.index, a potem szuka przez rag.search.",
-  assistant_index: "Je\u015Bli ta sesja ma MCP ASB, wy\u015Blij tablic\u0119 documents do rag.index raz. P\xF3\u017Aniejsze szukanie u\u017Cywa rag.search.",
-  when_assistant: "Zwraca umow\u0119 operacyjn\u0105 w j\u0119zyku tego komputera, gotow\u0105 dla rag.index."
+  assistant_pack: "Umowa dla innego agenta wychodzi z `parabok assistant`, w j\u0119zyku tego komputera. Agent z MCP Ukar wysy\u0142a tablic\u0119 documents do rag.index, a potem szuka przez rag.search.",
+  assistant_index: "Je\u015Bli ta sesja ma MCP Ukar, wy\u015Blij tablic\u0119 documents do rag.index raz. P\xF3\u017Aniejsze szukanie u\u017Cywa rag.search.",
+  when_assistant: "Zwraca umow\u0119 operacyjn\u0105 w j\u0119zyku tego komputera, gotow\u0105 dla rag.index.",
+  promoted: "Przeniesiono {files} plik\xF3w do {dest}.",
+  promoted_already: "Ju\u017C przeniesiona do {dest}; nic si\u0119 nie zmieni\u0142o.",
+  promoted_forced: "Wymuszono przy hipotezie, kt\xF3ra by\u0142a {status}. Pow\xF3d: {reason}",
+  promotion: "Przeniesiona do {dest}. Wtedy: {status}.",
+  promotion_forced: "Przeniesiona do {dest} si\u0142\u0105. Wtedy: {status}. Pow\xF3d: {reason}",
+  promotion_pending: "Przenoszenie do {dest} si\u0119 zacz\u0119\u0142o i nie sko\u0144czy\u0142o; przenie\u015B ponownie, aby je doko\u0144czy\u0107.",
+  warn_shared_network: "Ten store jest w folderze sieciowym ({detail}): {path}. Blokady plik\xF3w i SQLite mog\u0105 tam traci\u0107 zapisy. Trzymaj .parabok na dysku lokalnym.",
+  warn_shared_synced: "Ten store jest w folderze synchronizowanym ({detail}): {path}. Klient synchronizacji mo\u017Ce skopiowa\u0107 .parabok w po\u0142owie zapisu i utraci\u0107 dane. Trzymaj go na dysku lokalnym lub wy\u0142\u0105cz .parabok z synchronizacji.",
+  brief_counts: "{frontier} na froncie, {superseded} pokonanych, {rejected} odrzuconych, {unmeasured} niezmierzonych. {variants} hipotez, {trials} pomiar\xF3w.",
+  brief_frontier: "Na froncie ({count}):",
+  brief_rejected: "Odrzucone, nie powtarza\u0107 ({count}):",
+  brief_unmeasured: "Jeszcze niezmierzone ({count}):",
+  brief_omitted: "Jeszcze {count} nie pokazano; zwi\u0119ksz --limit.",
+  brief_tree: "Hipotezy ({count}):",
+  brief_next_seed: "Dalej: zasiej pierwsz\u0105 hipotez\u0119.",
+  brief_next_score: "Dalej: zmierz {id} w {metrics}.",
+  effect_status: "Stan: {status}.",
+  effect_entered: "Wesz\u0142a na front.",
+  effect_beat: "Pokona\u0142a: {ids}.",
+  next_record: "Dalej: zapisz na podstawie {id}.",
+  research_loop_intro: "Pracuj nad kampani\u0105 Parabok {campaign}. Powtarzaj t\u0119 p\u0119tl\u0119 do ko\u0144ca pracy: przeczytaj j\u0105 przez `context`, zapisz jedn\u0105 hipotez\u0119, zmierz j\u0105, potem zdecyduj: odrzu\u0107 j\u0105 albo rozwijaj dalej. Stosuj kontrakt poni\u017Cej.",
+  research_loop_intro_any: "Pracuj nad kampani\u0105 Parabok tego repozytorium. Powtarzaj t\u0119 p\u0119tl\u0119 do ko\u0144ca pracy: przeczytaj j\u0105 przez `context`, zapisz jedn\u0105 hipotez\u0119, zmierz j\u0105, potem zdecyduj: odrzu\u0107 j\u0105 albo rozwijaj dalej. Stosuj kontrakt poni\u017Cej."
 };
 
 // ../../locales/pt-BR.json
@@ -1531,15 +1663,37 @@ var pt_BR_default = {
   changed_path: "mudou  {path}",
   the_other: "A outra",
   after_named: "O que veio depois: {names}",
-  assistant_pack: "O contrato para outro agente sai de `parabok assistant`, no idioma deste computador. Quem tem o MCP do ASB envia o array documents para rag.index e depois busca com rag.search.",
-  assistant_index: "Se esta sess\xE3o tem o MCP do ASB, envie o array documents para rag.index uma vez. A busca seguinte usa rag.search.",
+  assistant_pack: "O contrato para outro agente sai de `parabok assistant`, no idioma deste computador. Quem tem o MCP do Ukar envia o array documents para rag.index e depois busca com rag.search.",
+  assistant_index: "Se esta sess\xE3o tem o MCP do Ukar, envie o array documents para rag.index uma vez. A busca seguinte usa rag.search.",
   when_assistant: "Devolve o contrato operacional no idioma deste computador, pronto para rag.index.",
   map_screen: "Mapa",
   map_needs_score: "O mapa aparece depois de uma medi\xE7\xE3o completa.",
   tui_counts: "hip\xF3teses {total} \xB7 fronteira {frontier} \xB7 rejeitadas {rejected}",
   tui_keys: "1-6 caixa \xB7 \u2191\u2193 move \xB7 Enter abre \xB7 d compara \xB7 / busca \xB7 a eixos \xB7 PgUp/PgDn rola \xB7 ? ajuda \xB7 q sai",
   tui_help_title: "Teclas",
-  map_selected: "selecionada"
+  map_selected: "selecionada",
+  promoted: "Promovidos {files} arquivos para {dest}.",
+  promoted_already: "J\xE1 promovida para {dest}; nada mudou.",
+  promoted_forced: "For\xE7ado sobre uma hip\xF3tese que estava {status}. Motivo: {reason}",
+  promotion: "Promovida para {dest}. Estado na hora: {status}.",
+  promotion_forced: "Promovida para {dest} \xE0 for\xE7a. Estado na hora: {status}. Motivo: {reason}",
+  promotion_pending: "A promo\xE7\xE3o para {dest} come\xE7ou e n\xE3o terminou; promova de novo para concluir.",
+  warn_shared_network: "Este store est\xE1 em uma pasta de rede ({detail}): {path}. Travas de arquivo e SQLite podem perder escritas ali. Mantenha o .parabok em um disco local.",
+  warn_shared_synced: "Este store est\xE1 em uma pasta sincronizada ({detail}): {path}. O cliente de sincroniza\xE7\xE3o pode copiar o .parabok pela metade e perder dados. Mantenha-o em um disco local ou exclua o .parabok da sincroniza\xE7\xE3o.",
+  brief_counts: "{frontier} na fronteira, {superseded} superadas, {rejected} rejeitadas, {unmeasured} sem medi\xE7\xE3o. {variants} hip\xF3teses, {trials} medi\xE7\xF5es.",
+  brief_frontier: "Na fronteira ({count}):",
+  brief_rejected: "Rejeitadas, n\xE3o repetir ({count}):",
+  brief_unmeasured: "Ainda sem medi\xE7\xE3o ({count}):",
+  brief_omitted: "Mais {count} n\xE3o mostradas; aumente --limit.",
+  brief_tree: "Hip\xF3teses ({count}):",
+  brief_next_seed: "Pr\xF3ximo: semear a primeira hip\xF3tese.",
+  brief_next_score: "Pr\xF3ximo: medir {id} em {metrics}.",
+  effect_status: "Estado: {status}.",
+  effect_entered: "Entrou na fronteira.",
+  effect_beat: "Superou: {ids}.",
+  next_record: "Pr\xF3ximo: registrar a partir de {id}.",
+  research_loop_intro: "Trabalhe na campanha Parabok {campaign}. Repita este ciclo at\xE9 terminar: leia com `context`, registre uma hip\xF3tese, me\xE7a, depois decida: rejeite ou construa sobre ela. Siga o contrato abaixo.",
+  research_loop_intro_any: "Trabalhe na campanha Parabok deste reposit\xF3rio. Repita este ciclo at\xE9 terminar: leia com `context`, registre uma hip\xF3tese, me\xE7a, depois decida: rejeite ou construa sobre ela. Siga o contrato abaixo."
 };
 
 // ../../locales/ru.json
@@ -1736,9 +1890,31 @@ var ru_default = {
   changed_path: "\u0438\u0437\u043C\u0435\u043D\u0438\u043B\u043E\u0441\u044C  {path}",
   the_other: "\u0414\u0440\u0443\u0433\u0430\u044F",
   after_named: "\u0427\u0442\u043E \u0431\u044B\u043B\u043E \u043F\u043E\u0442\u043E\u043C: {names}",
-  assistant_pack: "\u041A\u043E\u043D\u0442\u0440\u0430\u043A\u0442 \u0434\u043B\u044F \u0434\u0440\u0443\u0433\u043E\u0433\u043E \u0430\u0433\u0435\u043D\u0442\u0430 \u0432\u044B\u0434\u0430\u0451\u0442 `parabok assistant`, \u043D\u0430 \u044F\u0437\u044B\u043A\u0435 \u044D\u0442\u043E\u0433\u043E \u043A\u043E\u043C\u043F\u044C\u044E\u0442\u0435\u0440\u0430. \u0410\u0433\u0435\u043D\u0442 \u0441 MCP ASB \u043E\u0442\u043F\u0440\u0430\u0432\u043B\u044F\u0435\u0442 \u043C\u0430\u0441\u0441\u0438\u0432 documents \u0432 rag.index, \u0430 \u043F\u043E\u0442\u043E\u043C \u0438\u0449\u0435\u0442 \u0447\u0435\u0440\u0435\u0437 rag.search.",
-  assistant_index: "\u0415\u0441\u043B\u0438 \u0432 \u044D\u0442\u043E\u0439 \u0441\u0435\u0441\u0441\u0438\u0438 \u0435\u0441\u0442\u044C MCP ASB, \u043E\u0442\u043F\u0440\u0430\u0432\u044C\u0442\u0435 \u043C\u0430\u0441\u0441\u0438\u0432 documents \u0432 rag.index \u043E\u0434\u0438\u043D \u0440\u0430\u0437. \u0414\u0430\u043B\u044C\u043D\u0435\u0439\u0448\u0438\u0439 \u043F\u043E\u0438\u0441\u043A \u0438\u0434\u0451\u0442 \u0447\u0435\u0440\u0435\u0437 rag.search.",
-  when_assistant: "\u0412\u043E\u0437\u0432\u0440\u0430\u0449\u0430\u0435\u0442 \u043E\u043F\u0435\u0440\u0430\u0446\u0438\u043E\u043D\u043D\u044B\u0439 \u043A\u043E\u043D\u0442\u0440\u0430\u043A\u0442 \u043D\u0430 \u044F\u0437\u044B\u043A\u0435 \u044D\u0442\u043E\u0433\u043E \u043A\u043E\u043C\u043F\u044C\u044E\u0442\u0435\u0440\u0430, \u0433\u043E\u0442\u043E\u0432\u044B\u0439 \u0434\u043B\u044F rag.index."
+  assistant_pack: "\u041A\u043E\u043D\u0442\u0440\u0430\u043A\u0442 \u0434\u043B\u044F \u0434\u0440\u0443\u0433\u043E\u0433\u043E \u0430\u0433\u0435\u043D\u0442\u0430 \u0432\u044B\u0434\u0430\u0451\u0442 `parabok assistant`, \u043D\u0430 \u044F\u0437\u044B\u043A\u0435 \u044D\u0442\u043E\u0433\u043E \u043A\u043E\u043C\u043F\u044C\u044E\u0442\u0435\u0440\u0430. \u0410\u0433\u0435\u043D\u0442 \u0441 MCP Ukar \u043E\u0442\u043F\u0440\u0430\u0432\u043B\u044F\u0435\u0442 \u043C\u0430\u0441\u0441\u0438\u0432 documents \u0432 rag.index, \u0430 \u043F\u043E\u0442\u043E\u043C \u0438\u0449\u0435\u0442 \u0447\u0435\u0440\u0435\u0437 rag.search.",
+  assistant_index: "\u0415\u0441\u043B\u0438 \u0432 \u044D\u0442\u043E\u0439 \u0441\u0435\u0441\u0441\u0438\u0438 \u0435\u0441\u0442\u044C MCP Ukar, \u043E\u0442\u043F\u0440\u0430\u0432\u044C\u0442\u0435 \u043C\u0430\u0441\u0441\u0438\u0432 documents \u0432 rag.index \u043E\u0434\u0438\u043D \u0440\u0430\u0437. \u0414\u0430\u043B\u044C\u043D\u0435\u0439\u0448\u0438\u0439 \u043F\u043E\u0438\u0441\u043A \u0438\u0434\u0451\u0442 \u0447\u0435\u0440\u0435\u0437 rag.search.",
+  when_assistant: "\u0412\u043E\u0437\u0432\u0440\u0430\u0449\u0430\u0435\u0442 \u043E\u043F\u0435\u0440\u0430\u0446\u0438\u043E\u043D\u043D\u044B\u0439 \u043A\u043E\u043D\u0442\u0440\u0430\u043A\u0442 \u043D\u0430 \u044F\u0437\u044B\u043A\u0435 \u044D\u0442\u043E\u0433\u043E \u043A\u043E\u043C\u043F\u044C\u044E\u0442\u0435\u0440\u0430, \u0433\u043E\u0442\u043E\u0432\u044B\u0439 \u0434\u043B\u044F rag.index.",
+  promoted: "\u041F\u0435\u0440\u0435\u043D\u0435\u0441\u0435\u043D\u043E \u0444\u0430\u0439\u043B\u043E\u0432: {files}, \u0432 {dest}.",
+  promoted_already: "\u0423\u0436\u0435 \u043F\u0435\u0440\u0435\u043D\u0435\u0441\u0435\u043D\u0430 \u0432 {dest}; \u043D\u0438\u0447\u0435\u0433\u043E \u043D\u0435 \u0438\u0437\u043C\u0435\u043D\u0438\u043B\u043E\u0441\u044C.",
+  promoted_forced: "\u041F\u0440\u0438\u043D\u0443\u0434\u0438\u0442\u0435\u043B\u044C\u043D\u043E, \u0445\u043E\u0442\u044F \u0433\u0438\u043F\u043E\u0442\u0435\u0437\u0430 \u0431\u044B\u043B\u0430: {status}. \u041F\u0440\u0438\u0447\u0438\u043D\u0430: {reason}",
+  promotion: "\u041F\u0435\u0440\u0435\u043D\u0435\u0441\u0435\u043D\u0430 \u0432 {dest}. \u0422\u043E\u0433\u0434\u0430: {status}.",
+  promotion_forced: "\u041F\u0440\u0438\u043D\u0443\u0434\u0438\u0442\u0435\u043B\u044C\u043D\u043E \u043F\u0435\u0440\u0435\u043D\u0435\u0441\u0435\u043D\u0430 \u0432 {dest}. \u0422\u043E\u0433\u0434\u0430: {status}. \u041F\u0440\u0438\u0447\u0438\u043D\u0430: {reason}",
+  promotion_pending: "\u041F\u0435\u0440\u0435\u043D\u043E\u0441 \u0432 {dest} \u043D\u0430\u0447\u0430\u043B\u0441\u044F \u0438 \u043D\u0435 \u0437\u0430\u0432\u0435\u0440\u0448\u0438\u043B\u0441\u044F; \u043F\u043E\u0432\u0442\u043E\u0440\u0438\u0442\u0435 \u043F\u0435\u0440\u0435\u043D\u043E\u0441, \u0447\u0442\u043E\u0431\u044B \u0437\u0430\u043A\u043E\u043D\u0447\u0438\u0442\u044C.",
+  warn_shared_network: "\u042D\u0442\u043E \u0445\u0440\u0430\u043D\u0438\u043B\u0438\u0449\u0435 \u043D\u0430\u0445\u043E\u0434\u0438\u0442\u0441\u044F \u0432 \u0441\u0435\u0442\u0435\u0432\u043E\u0439 \u043F\u0430\u043F\u043A\u0435 ({detail}): {path}. \u0411\u043B\u043E\u043A\u0438\u0440\u043E\u0432\u043A\u0438 \u0444\u0430\u0439\u043B\u043E\u0432 \u0438 SQLite \u043C\u043E\u0433\u0443\u0442 \u0442\u0430\u043C \u0442\u0435\u0440\u044F\u0442\u044C \u0437\u0430\u043F\u0438\u0441\u0438. \u0414\u0435\u0440\u0436\u0438\u0442\u0435 .parabok \u043D\u0430 \u043B\u043E\u043A\u0430\u043B\u044C\u043D\u043E\u043C \u0434\u0438\u0441\u043A\u0435.",
+  warn_shared_synced: "\u042D\u0442\u043E \u0445\u0440\u0430\u043D\u0438\u043B\u0438\u0449\u0435 \u043D\u0430\u0445\u043E\u0434\u0438\u0442\u0441\u044F \u0432 \u0441\u0438\u043D\u0445\u0440\u043E\u043D\u0438\u0437\u0438\u0440\u0443\u0435\u043C\u043E\u0439 \u043F\u0430\u043F\u043A\u0435 ({detail}): {path}. \u041A\u043B\u0438\u0435\u043D\u0442 \u0441\u0438\u043D\u0445\u0440\u043E\u043D\u0438\u0437\u0430\u0446\u0438\u0438 \u043C\u043E\u0436\u0435\u0442 \u0441\u043A\u043E\u043F\u0438\u0440\u043E\u0432\u0430\u0442\u044C .parabok \u043D\u0430\u043F\u043E\u043B\u043E\u0432\u0438\u043D\u0443 \u0437\u0430\u043F\u0438\u0441\u0430\u043D\u043D\u044B\u043C \u0438 \u043F\u043E\u0442\u0435\u0440\u044F\u0442\u044C \u0434\u0430\u043D\u043D\u044B\u0435. \u0414\u0435\u0440\u0436\u0438\u0442\u0435 \u0435\u0433\u043E \u043D\u0430 \u043B\u043E\u043A\u0430\u043B\u044C\u043D\u043E\u043C \u0434\u0438\u0441\u043A\u0435 \u0438\u043B\u0438 \u0438\u0441\u043A\u043B\u044E\u0447\u0438\u0442\u0435 .parabok \u0438\u0437 \u0441\u0438\u043D\u0445\u0440\u043E\u043D\u0438\u0437\u0430\u0446\u0438\u0438.",
+  brief_counts: "{frontier} \u043D\u0430 \u0444\u0440\u043E\u043D\u0442\u0435, {superseded} \u043F\u043E\u0431\u0435\u0436\u0434\u0435\u043D\u044B, {rejected} \u043E\u0442\u0432\u0435\u0440\u0433\u043D\u0443\u0442\u044B, {unmeasured} \u0431\u0435\u0437 \u0438\u0437\u043C\u0435\u0440\u0435\u043D\u0438\u044F. \u0413\u0438\u043F\u043E\u0442\u0435\u0437: {variants}, \u0438\u0437\u043C\u0435\u0440\u0435\u043D\u0438\u0439: {trials}.",
+  brief_frontier: "\u041D\u0430 \u0444\u0440\u043E\u043D\u0442\u0435 ({count}):",
+  brief_rejected: "\u041E\u0442\u0432\u0435\u0440\u0433\u043D\u0443\u0442\u044B, \u043D\u0435 \u043F\u043E\u0432\u0442\u043E\u0440\u044F\u0442\u044C ({count}):",
+  brief_unmeasured: "\u0415\u0449\u0451 \u043D\u0435 \u0438\u0437\u043C\u0435\u0440\u0435\u043D\u044B ({count}):",
+  brief_omitted: "\u0415\u0449\u0451 {count} \u043D\u0435 \u043F\u043E\u043A\u0430\u0437\u0430\u043D\u043E; \u0443\u0432\u0435\u043B\u0438\u0447\u044C\u0442\u0435 --limit.",
+  brief_tree: "\u0413\u0438\u043F\u043E\u0442\u0435\u0437\u044B ({count}):",
+  brief_next_seed: "\u0414\u0430\u043B\u044C\u0448\u0435: \u043F\u043E\u0441\u0435\u044F\u0442\u044C \u043F\u0435\u0440\u0432\u0443\u044E \u0433\u0438\u043F\u043E\u0442\u0435\u0437\u0443.",
+  brief_next_score: "\u0414\u0430\u043B\u044C\u0448\u0435: \u0438\u0437\u043C\u0435\u0440\u0438\u0442\u044C {id} \u043F\u043E {metrics}.",
+  effect_status: "\u0421\u043E\u0441\u0442\u043E\u044F\u043D\u0438\u0435: {status}.",
+  effect_entered: "\u0412\u043E\u0448\u043B\u0430 \u043D\u0430 \u0444\u0440\u043E\u043D\u0442.",
+  effect_beat: "\u041F\u043E\u0431\u0435\u0434\u0438\u043B\u0430: {ids}.",
+  next_record: "\u0414\u0430\u043B\u044C\u0448\u0435: \u0437\u0430\u043F\u0438\u0441\u0430\u0442\u044C \u043D\u0430 \u043E\u0441\u043D\u043E\u0432\u0435 {id}.",
+  research_loop_intro: "\u0420\u0430\u0431\u043E\u0442\u0430\u0439\u0442\u0435 \u043D\u0430\u0434 \u043A\u0430\u043C\u043F\u0430\u043D\u0438\u0435\u0439 Parabok {campaign}. \u041F\u043E\u0432\u0442\u043E\u0440\u044F\u0439\u0442\u0435 \u044D\u0442\u043E\u0442 \u0446\u0438\u043A\u043B \u0434\u043E \u043A\u043E\u043D\u0446\u0430 \u0440\u0430\u0431\u043E\u0442\u044B: \u043F\u0440\u043E\u0447\u0438\u0442\u0430\u0439\u0442\u0435 \u0435\u0451 \u0447\u0435\u0440\u0435\u0437 `context`, \u0437\u0430\u043F\u0438\u0448\u0438\u0442\u0435 \u043E\u0434\u043D\u0443 \u0433\u0438\u043F\u043E\u0442\u0435\u0437\u0443, \u0438\u0437\u043C\u0435\u0440\u044C\u0442\u0435 \u0435\u0451, \u0437\u0430\u0442\u0435\u043C \u0440\u0435\u0448\u0438\u0442\u0435: \u043E\u0442\u043A\u043B\u043E\u043D\u0438\u0442\u044C \u0435\u0451 \u0438\u043B\u0438 \u0440\u0430\u0437\u0432\u0438\u0432\u0430\u0442\u044C \u0434\u0430\u043B\u044C\u0448\u0435. \u0421\u043B\u0435\u0434\u0443\u0439\u0442\u0435 \u043A\u043E\u043D\u0442\u0440\u0430\u043A\u0442\u0443 \u043D\u0438\u0436\u0435.",
+  research_loop_intro_any: "\u0420\u0430\u0431\u043E\u0442\u0430\u0439\u0442\u0435 \u043D\u0430\u0434 \u043A\u0430\u043C\u043F\u0430\u043D\u0438\u0435\u0439 Parabok \u044D\u0442\u043E\u0433\u043E \u0440\u0435\u043F\u043E\u0437\u0438\u0442\u043E\u0440\u0438\u044F. \u041F\u043E\u0432\u0442\u043E\u0440\u044F\u0439\u0442\u0435 \u044D\u0442\u043E\u0442 \u0446\u0438\u043A\u043B \u0434\u043E \u043A\u043E\u043D\u0446\u0430 \u0440\u0430\u0431\u043E\u0442\u044B: \u043F\u0440\u043E\u0447\u0438\u0442\u0430\u0439\u0442\u0435 \u0435\u0451 \u0447\u0435\u0440\u0435\u0437 `context`, \u0437\u0430\u043F\u0438\u0448\u0438\u0442\u0435 \u043E\u0434\u043D\u0443 \u0433\u0438\u043F\u043E\u0442\u0435\u0437\u0443, \u0438\u0437\u043C\u0435\u0440\u044C\u0442\u0435 \u0435\u0451, \u0437\u0430\u0442\u0435\u043C \u0440\u0435\u0448\u0438\u0442\u0435: \u043E\u0442\u043A\u043B\u043E\u043D\u0438\u0442\u044C \u0435\u0451 \u0438\u043B\u0438 \u0440\u0430\u0437\u0432\u0438\u0432\u0430\u0442\u044C \u0434\u0430\u043B\u044C\u0448\u0435. \u0421\u043B\u0435\u0434\u0443\u0439\u0442\u0435 \u043A\u043E\u043D\u0442\u0440\u0430\u043A\u0442\u0443 \u043D\u0438\u0436\u0435."
 };
 
 // ../client/src/locale.ts
@@ -1879,6 +2055,7 @@ function pageHtml() {
   body { font: 13px/1.45 ui-sans-serif, sans-serif; margin: 0; color: var(--vscode-foreground); background: var(--vscode-editor-background); }
   header, main { padding: 12px; }
   header { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; border-bottom: 1px solid var(--vscode-panel-border); }
+  .brand { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; margin-right: 4px; }
   select, button, input { font: inherit; color: inherit; background: var(--vscode-input-background); border: 1px solid var(--vscode-input-border, transparent); padding: 4px 8px; }
   ul { list-style: none; padding: 0; margin: 8px 0; }
   li { display: flex; gap: 8px; align-items: center; padding: 4px 0; }
@@ -1889,6 +2066,7 @@ function pageHtml() {
 </head>
 <body>
 <header>
+  <span class="brand"><svg width="24" height="24" viewBox="0 0 128 128" fill="none" role="img" aria-label="Parabok"><defs><linearGradient id="pb-hex" x1="16" y1="12" x2="112" y2="116" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#0EA5E9"/><stop offset="50%" stop-color="#10B981"/><stop offset="100%" stop-color="#F5B041"/></linearGradient></defs><polygon points="64,6 114,35 114,93 64,122 14,93 14,35" fill="#0A1424" stroke="url(#pb-hex)" stroke-width="6" stroke-linejoin="round"/><path d="M64 22 C84 26 94 34 98 42 C99 60 98 72 98 86" stroke="#0EA5E9" stroke-width="4" stroke-linecap="round"/><path d="M46 90 V42 H67 C77 42 84 48.5 84 57.5 C84 66.5 77 73 67 73 H46" stroke="#F8FAFC" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><circle cx="30" cy="86" r="5" fill="#1B3B6F" stroke="#0EA5E9" stroke-width="2"/><circle cx="64" cy="22" r="5.5" fill="#10B981"/><circle cx="98" cy="42" r="5.5" fill="#0EA5E9"/><circle cx="98" cy="86" r="5.5" fill="#F5B041"/></svg>Parabok</span>
   <label>Campanha <select id="campaign"></select></label>
   <form id="recall"><input id="query" placeholder="o que a hip\xF3tese afirma" /><button>Buscar</button></form>
 </header>
@@ -1982,6 +2160,7 @@ function open(context) {
   const panel = vscode.window.createWebviewPanel("parabok", "Parabok", vscode.ViewColumn.One, {
     enableScripts: true
   });
+  panel.iconPath = vscode.Uri.joinPath(context.extensionUri, "media", "parabok-logo.svg");
   panel.webview.html = pageHtml();
   const viewer = new Viewer(panel);
   context.subscriptions.push(

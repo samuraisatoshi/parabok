@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# Tests render-formula.py against the tap audit rules: obsidian-vault/12-Scope-Docs/CD-PRBK-27-homebrew-tap.md
+# Tests render-formula.py against the tap audit rules.
 import pathlib
 import re
 import shutil

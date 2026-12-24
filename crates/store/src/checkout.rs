@@ -43,7 +43,6 @@ impl CheckoutWrite for WorkspaceFs {
     }
 }
 
-// obsidian-vault/11-Domain-Reference/parabok-windows.md
 #[cfg(unix)]
 fn apply_mode(to: &Path, mode: u32) -> Result<()> {
     use std::os::unix::fs::PermissionsExt;
@@ -54,7 +53,6 @@ fn apply_mode(to: &Path, mode: u32) -> Result<()> {
     fs::set_permissions(to, perms).map_err(|err| io_err(err, "chmod", to))
 }
 
-// obsidian-vault/11-Domain-Reference/parabok-windows.md
 #[cfg(not(unix))]
 #[allow(clippy::permissions_set_readonly_false)]
 fn apply_mode(to: &Path, _mode: u32) -> Result<()> {

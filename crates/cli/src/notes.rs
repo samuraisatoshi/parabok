@@ -1,4 +1,4 @@
-// Warnings raised while a store opens ride out with the next result. obsidian-vault/12-Scope-Docs/CD-PRBK-30-store-compartilhado.md
+// Warnings raised while a store opens ride out with the next result.
 use std::path::Path;
 use std::sync::Mutex;
 

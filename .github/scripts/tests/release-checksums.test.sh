@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Tests release-checksums.sh on a throwaway dist directory. Rules: CD-PRBK-27 scope doc.
+# Tests release-checksums.sh on a throwaway dist directory.
 set -euo pipefail
 
 script="$(cd "$(dirname "$0")/.." && pwd)/release-checksums.sh"

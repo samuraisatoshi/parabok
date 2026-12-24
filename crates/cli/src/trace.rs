@@ -1,4 +1,4 @@
-// Reads a tlcrs.trace.v1 run as data: obsidian-vault/12-Scope-Docs/CD-PRBK-32-score-a-partir-de-trace-tlc.md
+// Reads a tlcrs.trace.v1 run as data.
 use std::collections::BTreeMap;
 use std::fs::File;
 use std::io::Read;

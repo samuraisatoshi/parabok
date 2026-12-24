@@ -1,4 +1,4 @@
-// The frontier of each campaign as a subscribable MCP resource: obsidian-vault/12-Scope-Docs/CD-PRBK-18-aviso-de-fronteira.md
+// The frontier of each campaign as a subscribable MCP resource.
 use std::collections::BTreeMap;
 use std::fs;
 use std::sync::{Arc, Mutex, MutexGuard};

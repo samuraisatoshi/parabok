@@ -1,4 +1,4 @@
-// Write responses name what changed and the next call: obsidian-vault/12-Scope-Docs/CD-PRBK-10-respostas-com-mudanca.md
+// Write responses name what changed and the next call.
 use std::fs;
 use std::path::{Path, PathBuf};
 use std::process::Command;
