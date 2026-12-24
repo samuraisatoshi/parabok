@@ -24,6 +24,10 @@ fn tools() -> impl Iterator<Item = &'static Tool> {
     catalog_read::TOOLS.iter().chain(catalog::TOOLS.iter())
 }
 
+pub fn names() -> Vec<&'static str> {
+    tools().map(|tool| tool.name).collect()
+}
+
 pub fn list_tools() -> Value {
     json!({ "tools": tools().map(schema::of).collect::<Vec<_>>() })
 }

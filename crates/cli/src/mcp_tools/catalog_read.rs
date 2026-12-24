@@ -134,6 +134,20 @@ pub const TOOLS: &[Tool] = &[
         notes: READ,
     },
     Tool {
+        name: "capabilities",
+        about: "Return machine-readable metadata about this Parabok binary: version, store schema version, MCP transports, tools, resources, prompts, harnesses, and supported features.",
+        command: &["capabilities"],
+        fields: &[],
+        notes: READ,
+    },
+    Tool {
+        name: "doctor",
+        about: "Run read-only health and integrity checks on a Parabok repository (SQLite integrity, WAL mode, object log header and tail, lock availability, and shared folder risk).",
+        command: &["doctor"],
+        fields: &[],
+        notes: READ,
+    },
+    Tool {
         name: "assistant",
         about: "Return the operating contract of Parabok in the language of this computer, as documents ready to index. Call it once per session when you will operate Parabok for a long time. An agent with the Ukar MCP submits the `documents` array to `rag.index`.",
         command: &["assistant"],

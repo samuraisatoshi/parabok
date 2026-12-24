@@ -4,9 +4,11 @@
 mod args;
 mod assistant;
 mod brief;
-mod effects;
+mod capabilities;
 mod consult;
 mod dispatch;
+mod doctor;
+mod effects;
 mod error_body;
 mod exposure;
 mod force;

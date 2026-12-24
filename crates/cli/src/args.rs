@@ -254,6 +254,10 @@ pub enum Command {
     },
     /// Print the commands, when to call each, and a summary of every campaign in this repository.
     Guide,
+    /// Print machine-readable binary capabilities: version, schema, transports, tools and features.
+    Capabilities,
+    /// Run read-only integrity checks on the Parabok repository without modifying any file.
+    Doctor,
     /// Print the operational contract for an agent, in the language of this computer.
     Assistant {
         /// Return one document of the contract instead of all of them.
