@@ -36,12 +36,15 @@ pub fn of(command: &Command) -> Exposure {
         | Command::Promote { .. }
         | Command::Context { .. }
         | Command::Guide
+        | Command::Capabilities
+        | Command::Doctor
+        | Command::Export { .. }
         | Command::Assistant { .. }
         | Command::Spend { .. } => Exposure::Agent,
         Command::Serve { .. }
         | Command::Tui
         | Command::Setup { .. }
-        | Command::Mcp
+        | Command::Mcp { .. }
         | Command::Web { .. }
         | Command::Obsidian { .. } => Exposure::CliOnly,
     }

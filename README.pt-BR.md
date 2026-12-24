@@ -2,7 +2,7 @@
   <img src="docs/assets/parabok-banner.svg" alt="Parabok — Grafo de Hipóteses e Fronteira de Pareto Fora do Git" width="760" />
 </p>
 
-**Parabok** (tupi antigo *parabok*, verbo transitivo: "escolher, separar o bom do ruim") mantém fora do Git as tentativas que falharam durante o trabalho de um agente.
+**Parabok** (*parabok*, verbo transitivo: "escolher, separar o bom do ruim" — do tupi antigo, língua indígena clássica do Brasil da família tupi-guarani, ancestral do nheengatu amazônico) mantém fora do Git as tentativas que falharam durante o trabalho de um agente.
 
 # Parabok
 
@@ -75,7 +75,7 @@ parabok assistant --part como-usar
 
 O padrão é JSON. `lang` é o idioma (`en-US` quando a língua falta ou é desconhecida). `documents` é o contrato: cada item tem `id`, `source`, `text` e `metadata`. `index` diz a um agente que também tem o MCP do Ukar para enviar esse array `documents` ao `rag.index` uma vez. A busca seguinte usa `rag.search`. `--part` devolve um documento. Uma parte desconhecida é erro (`unknown assistant document`).
 
-O trabalho passa pelo mesmo binário. `seed`, `record`, `score`, `frontier`, `why`, `recall`, `compare`, `reject` e `promote` são os verbos. Não abra `.parabok/graph.sqlite`, o log nem o pack. No JSON, leia o campo `status`. Os quatro valores continuam `on_frontier`, `superseded`, `rejected` e `unmeasured`. A frase traduzida é para uma pessoa.
+O trabalho passa pelo mesmo binário. `seed`, `record`, `score`, `frontier`, `why`, `recall`, `compare`, `reject`, `promote`, `capabilities`, `doctor` e `export` são os verbos. `seed`, `record`, `reject`, `promote` e `spend` aceitam tags repetíveis `--ref chave=valor` (fora do hash BLAKE3 da hipótese); `export [--campaign] [--include all|frontier|rejections|promotions|spends] [--since <ms|ISO-8601>] [--ref chave=valor] [--layout json|tsv]` gera um snapshot determinístico para governança e sincronização de ledgers. Não abra `.parabok/graph.sqlite`, o log nem o pack. No JSON, leia o campo `status`. Os quatro valores continuam `on_frontier`, `superseded`, `rejected` e `unmeasured`. A frase traduzida é para uma pessoa.
 
 Mantenha `.parabok/` em disco local. Um store em pasta de rede, ou em Dropbox, OneDrive, iCloud Drive ou pasta sincronizada parecida, faz todo comando acrescentar um item em `warnings` com `code` `shared_folder`; resultado em lista mantém o formato e o aviso vai para stderr. Processos na mesma máquina tomam uma trava de arquivo no log de objetos e esperam um tempo limitado, depois falham com `store_busy`.
 
@@ -87,7 +87,7 @@ Toda escrita (`record`, `score`, `reject`) responde com `status` e com `next`: u
 
 ### MCP
 
-`parabok mcp` fala MCP em stdio. Ele não abre o armazenamento. Cada ferramenta sobe o binário `parabok` de novo e devolve a saída desse processo.
+`parabok mcp` fala MCP em stdio por padrão, ou Streamable HTTP com `parabok mcp --http 127.0.0.1:6589` (`POST /mcp`, `GET /mcp` com notificações SSE, `DELETE /mcp`, `GET /healthz`, `--bearer-env <VAR>` opcional e `--allow-remote` para bind não-loopback). As chamadas de ferramentas executam in-process com isolamento thread-local e nunca expõem comandos CLI-only.
 
 ```json
 {
@@ -100,17 +100,17 @@ Toda escrita (`record`, `score`, `reject`) responde com `status` e com `next`: u
 }
 ```
 
-Chame a ferramenta `assistant` primeiro, com o argumento opcional `part`. As outras ferramentas são os verbos da CLI. Passe `repo` quando a campanha não está no diretório atual do servidor. `tui`, `web`, `serve`, `obsidian`, `mcp` e `setup` são para uma pessoa: não são listados e recusam sob o MCP. Todo schema de entrada é fechado. Campo desconhecido, tipo errado, valor fora das opções ou argumento obrigatório ausente falha com `invalid_arguments` e `context.field`; o erro nunca traz texto do parser da linha de comando. O resultado vem como texto e como `structuredContent` (um array vira `{"items": [...]}`), as ferramentas de leitura publicam um `outputSchema` e toda ferramenta traz `readOnlyHint`, `destructiveHint`, `idempotentHint` e `openWorldHint`.
+Chame a ferramenta `assistant` primeiro, com o argumento opcional `part` (ou chame `capabilities` / `doctor` para inspecionar o binário e a integridade do repositório). As outras ferramentas são os verbos da CLI. Passe `repo`, defina `PARABOK_REPO` ou anuncie MCP `roots` quando a campanha não está no diretório atual do servidor. `tui`, `web`, `serve`, `obsidian`, `mcp` e `setup` são para uma pessoa: não são listados e recusam sob o MCP. Todo schema de entrada é fechado. Campo desconhecido, tipo errado, valor fora das opções ou argumento obrigatório ausente falha com `invalid_arguments` e `context.field`; o erro nunca traz texto do parser da linha de comando. O resultado vem como texto e como `structuredContent` (um array vira `{"items": [...]}`), as ferramentas de leitura publicam um `outputSchema` e toda ferramenta traz `readOnlyHint`, `destructiveHint`, `idempotentHint` e `openWorldHint`.
 
-O servidor também oferece o prompt `research_loop` (`prompts/list`, `prompts/get`, argumento opcional `campaign`). Um runner pode listá-lo como comando pronto. O texto são os documentos `como-usar` e `boas-praticas` do `parabok assistant`, no idioma do computador, então não há segunda cópia para manter.
+O servidor também oferece o prompt `research_loop` (`prompts/list`, `prompts/get`, argumentos opcionais `campaign` e `repo`). Um runner pode listá-lo como comando pronto. O texto são os documentos `como-usar` e `boas-praticas` do `parabok assistant`, no idioma do computador, então não há segunda cópia para manter.
 
 #### Ser avisado quando a fronteira muda
 
-A fronteira de cada campanha é o recurso MCP `parabok://campaign/<nome>/frontier` (`resources/list`, `resources/read`). Ele usa o repositório achado a partir da pasta do servidor. Um agente que espera outros agentes chama `resources/subscribe` uma vez. O servidor então envia `notifications/resources/updated` até 2 segundos depois de uma mudança nessa fronteira, e não envia nada quando uma escrita deixa a fronteira como estava. O servidor olha a pasta do armazenamento duas vezes por segundo e só lê a fronteira de novo quando um arquivo mudou. O aviso é uma dica, não o dado: leia o recurso, ou chame `frontier`, para saber a verdade. `resources/unsubscribe` interrompe o aviso. O contrato operacional canônico também está exposto como os recursos MCP `parabok://contract` e `parabok://contract/<part>` (`resources/list`, `resources/templates/list`, `resources/read`).
+A fronteira de cada campanha é o recurso MCP `parabok://campaign/<nome>/frontier` (ou `parabok://campaign/<nome>/frontier?repo=<caminho-urlencoded>` em sessões multi-workspace, `resources/list`, `resources/read`). Quando o cliente anuncia `capabilities.roots`, o servidor consulta `roots/list` (e atualiza em `notifications/roots/list_changed`) e monitora cada repositório de forma independente. Um agente que espera outros agentes chama `resources/subscribe` uma vez. O servidor então envia `notifications/resources/updated` até 2 segundos depois de uma mudança nessa fronteira, e não envia nada quando uma escrita deixa a fronteira como estava. O servidor olha cada pasta monitorada duas vezes por segundo e só lê a fronteira de novo quando um arquivo mudou. O aviso é uma dica, não o dado: leia o recurso, ou chame `frontier`, para saber a verdade. `resources/unsubscribe` interrompe o aviso. O contrato operacional canônico também está exposto como os recursos MCP `parabok://contract` e `parabok://contract/<part>` (`resources/list`, `resources/templates/list`, `resources/read`).
 
 #### Configurar um runner
 
-`parabok setup claude-code`, `parabok setup opencode` e `parabok setup antigravity` escrevem a entrada no projeto (`.mcp.json`, `opencode.json`, `.agents/plugins/parabok/mcp_config.json` com `plugin.json`). Primeiro sobem o comando (`--command`, padrão `parabok` no `PATH`) e pedem as ferramentas e o prompt `research_loop`; só gravam se o servidor responder. As outras entradas e chaves ficam. Um arquivo que não é JSON puro (comentários, vírgula final) ou que aninha servidores do OpenCode em `mcp.servers` é recusado e não é tocado. `--dry-run` mostra o arquivo e não grava nada. As chaves saem em ordem alfabética. Uma pessoa executa o `setup`; ele não é uma ferramenta MCP. Uma página, uma TUI ou um editor que quer os dados chama esse executável. Não reimplementa o grafo.
+`parabok setup <runner>` suporta todos os seis harnesses — `claude-code` (`.mcp.json`), `opencode` (`opencode.json`), `antigravity` (`.agents/plugins/parabok/mcp_config.json` + `plugin.json`), `cursor` (`.cursor/mcp.json`), `grok` (`.grok/mcp.json`), `codex` (bloco gerenciado em `.codex/config.toml`) ou `all` — com `--transport stdio|http` e `--url`. Em modo `stdio`, sobe o comando (`--command`, padrão `parabok` no `PATH`) e valida as ferramentas e o prompt `research_loop` antes de gravar. Outras entradas e chaves ficam intactas (inclusive blocos `# BEGIN UKAR-MCP MANAGED` em `.codex/config.toml`). Arquivos que não podem ser mesclados com segurança são recusados sem alteração. `--dry-run` mostra o resultado sem gravar nada. Uma pessoa executa o `setup`; ele não é uma ferramenta MCP.
 
 ## Uma campanha
 

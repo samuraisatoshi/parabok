@@ -21,12 +21,37 @@ pub enum Runner {
     ClaudeCode,
     Opencode,
     Antigravity,
+    Cursor,
+    Grok,
+    Codex,
+    All,
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq, ValueEnum)]
+pub enum Transport {
+    Stdio,
+    Http,
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, ValueEnum)]
 pub enum Ids {
     Short,
     Full,
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq, ValueEnum)]
+pub enum ExportInclude {
+    All,
+    Frontier,
+    Rejections,
+    Promotions,
+    Spends,
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq, ValueEnum)]
+pub enum ExportLayout {
+    Json,
+    Tsv,
 }
 
 /// Parabok records hypotheses, their measurements and their frontier. Run `parabok assistant` first.
@@ -72,6 +97,9 @@ pub enum Command {
         /// Who is writing: the agent or model name.
         #[arg(long, default_value = "agent")]
         agent: String,
+        /// External correlation tag written `key=value`; repeat for multiple tags.
+        #[arg(long = "ref")]
+        refs: Vec<String>,
     },
     /// Write the files of one hypothesis into an empty folder and make it its workspace.
     Materialize {
@@ -114,6 +142,9 @@ pub enum Command {
         /// Id prefix of a parent; repeat for several. Default: the workspace hypothesis.
         #[arg(long = "parent")]
         parents: Vec<String>,
+        /// External correlation tag written `key=value`; repeat for multiple tags.
+        #[arg(long = "ref")]
+        refs: Vec<String>,
     },
     /// Attach measurements to a hypothesis, by metric or from a tlc-rs trace. The same key replays without a second trial.
     Score {
@@ -138,6 +169,9 @@ pub enum Command {
         /// Why this is a dead end, in a sentence another agent can read.
         #[arg(long)]
         reason: String,
+        /// External correlation tag written `key=value`; repeat for multiple tags.
+        #[arg(long = "ref")]
+        refs: Vec<String>,
     },
     /// Compare two hypotheses of one campaign: files added, removed and changed, and the numbers side by side.
     Compare {
@@ -233,6 +267,9 @@ pub enum Command {
         /// Why the override is justified; kept with the status it overrode.
         #[arg(long)]
         reason: Option<String>,
+        /// External correlation tag written `key=value`; repeat for multiple tags.
+        #[arg(long = "ref")]
+        refs: Vec<String>,
     },
     /// Read the campaign before you act: frontier, dead ends with reasons, what lacks a measurement, and the next call.
     Context {
@@ -254,6 +291,28 @@ pub enum Command {
     },
     /// Print the commands, when to call each, and a summary of every campaign in this repository.
     Guide,
+    /// Print machine-readable binary capabilities: version, schema, transports, tools and features.
+    Capabilities,
+    /// Run read-only integrity checks on the Parabok repository without modifying any file.
+    Doctor,
+    /// Export frontier, rejections, promotions and spends as JSON or TSV for governance bridges.
+    Export {
+        /// Campaign name. Omit to export every campaign in the repository.
+        #[arg(long)]
+        campaign: Option<String>,
+        /// Sections to include: `all`, `frontier`, `rejections`, `promotions`, or `spends`.
+        #[arg(long, value_enum, default_value_t = ExportInclude::All)]
+        include: ExportInclude,
+        /// Only include records created at or after this Unix ms or UTC ISO-8601 timestamp.
+        #[arg(long)]
+        since: Option<String>,
+        /// Only include records matching every given `key=value` correlation tag.
+        #[arg(long = "ref")]
+        refs: Vec<String>,
+        /// Output layout: `json` (default) or `tsv`.
+        #[arg(long, value_enum, default_value_t = ExportLayout::Json)]
+        layout: ExportLayout,
+    },
     /// Print the operational contract for an agent, in the language of this computer.
     Assistant {
         /// Return one document of the contract instead of all of them.
@@ -274,26 +333,45 @@ pub enum Command {
         /// Who spent them: the agent or model name.
         #[arg(long, default_value = "agent")]
         agent: String,
+        /// External correlation tag written `key=value`; repeat for multiple tags.
+        #[arg(long = "ref")]
+        refs: Vec<String>,
     },
-    /// Write the MCP entry of one runner into a project, then check that it answers. A person runs it.
+    /// Write the MCP entry of one or all runners into a project, then check that it answers. A person runs it.
     Setup {
-        /// Runner to configure: `claude-code`, `opencode` or `antigravity`.
+        /// Runner to configure: `claude-code`, `opencode`, `antigravity`, `cursor`, `grok`, `codex`, or `all`.
         #[arg(value_enum)]
         runner: Runner,
         /// Project folder that receives the config file. Default: the current folder.
         #[arg(long)]
         dir: Option<PathBuf>,
-        /// Command that starts Parabok. Default: `parabok`, found on `PATH`.
+        /// Command that starts Parabok in stdio mode. Default: `parabok`, found on `PATH`.
         #[arg(long, default_value = "parabok")]
         command: String,
+        /// MCP transport to write into the runner config: `stdio` or `http`.
+        #[arg(long, value_enum, default_value_t = Transport::Stdio)]
+        transport: Transport,
+        /// Streamable HTTP MCP URL used when `--transport http` is selected.
+        #[arg(long, default_value = "http://127.0.0.1:6589/mcp")]
+        url: String,
         /// Run the check and show the file, but write nothing.
         #[arg(long)]
         dry_run: bool,
     },
     /// Open the terminal interface for a person.
     Tui,
-    /// Speak MCP on stdio so an agent can call the tools. It does not open the store.
-    Mcp,
+    /// Speak MCP on stdio or Streamable HTTP (`--http`) so an agent can call the tools.
+    Mcp {
+        /// Optional Streamable HTTP bind address, for example `127.0.0.1:6589`. Omit for stdio.
+        #[arg(long)]
+        http: Option<String>,
+        /// Name of an environment variable holding a bearer token required on HTTP `/mcp`.
+        #[arg(long = "bearer-env")]
+        bearer_env: Option<String>,
+        /// Allow binding `--http` to a non-loopback address (requires `--bearer-env`).
+        #[arg(long = "allow-remote")]
+        allow_remote: bool,
+    },
     /// Serve a read-only web page of the campaigns for a person.
     Web {
         /// Address and port to listen on.

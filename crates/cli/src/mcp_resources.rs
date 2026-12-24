@@ -1,18 +1,17 @@
 // The frontier of each campaign as a subscribable MCP resource.
 use std::collections::BTreeMap;
 use std::fs;
+use std::path::{Path, PathBuf};
+use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::{Arc, Mutex, MutexGuard};
 use std::time::{Duration, SystemTime};
 
-use parabok_domain::{
-    ErrorCode, INVALID_ARGUMENTS, Result, UNKNOWN_RESOURCE, coded, validate_campaign_name,
-};
+use parabok_domain::{INVALID_ARGUMENTS, Result, UNKNOWN_RESOURCE, coded};
 use serde_json::{Value, json};
 
+use crate::mcp_roots::{Roots, format_frontier_uri, parse_frontier_uri};
 use crate::mcp_tools;
 
-const PREFIX: &str = "parabok://campaign/";
-const SUFFIX: &str = "/frontier";
 const CONTRACT_URI: &str = "parabok://contract";
 const CONTRACT_PREFIX: &str = "parabok://contract/";
 const TICK: Duration = Duration::from_millis(500);
@@ -24,6 +23,7 @@ pub type Notify = Arc<dyn Fn(&Value) + Send + Sync>;
 #[derive(Default)]
 pub struct Watch {
     seen: Mutex<BTreeMap<String, Value>>,
+    closed: AtomicBool,
 }
 
 impl Watch {
@@ -32,19 +32,14 @@ impl Watch {
             .lock()
             .unwrap_or_else(|poisoned| poisoned.into_inner())
     }
-}
 
-pub fn uri_of(campaign: &str) -> String {
-    format!("{PREFIX}{campaign}{SUFFIX}")
-}
+    pub fn close(&self) {
+        self.closed.store(true, Ordering::Relaxed);
+        self.seen().clear();
+    }
 
-fn campaign_of(uri: &str) -> Result<&str> {
-    let name = uri
-        .strip_prefix(PREFIX)
-        .and_then(|rest| rest.strip_suffix(SUFFIX));
-    match name {
-        Some(name) if validate_campaign_name(name).is_ok() => Ok(name),
-        _ => Err(coded(&UNKNOWN_RESOURCE, "unknown resource").ctx("uri", uri)),
+    pub fn is_closed(&self) -> bool {
+        self.closed.load(Ordering::Relaxed)
     }
 }
 
@@ -70,40 +65,46 @@ pub fn templates() -> Value {
                 "description": "The hypotheses no measured hypothesis beats in one campaign, with their numbers.",
                 "mimeType": "application/json",
             },
+            {
+                "uriTemplate": "parabok://campaign/{campaign}/frontier?repo={repo}",
+                "name": "repo-scoped campaign frontier",
+                "description": "The frontier of one campaign inside a specific URL-encoded Parabok repository path.",
+                "mimeType": "application/json",
+            },
         ]
     })
 }
 
-/// The contract resource, plus one resource per campaign of the repository in this folder.
-pub fn list() -> Result<Value> {
+/// The contract resource, plus one resource per campaign across visible repositories.
+pub fn list(roots: &Roots) -> Result<Value> {
     let mut resources = vec![json!({
         "uri": CONTRACT_URI,
         "name": "Parabok operational contract",
         "description": "Canonical Parabok contract for agents in this computer's language. Read parabok://contract/<part> (indice, objetivo, recursos, como-usar, boas-praticas, exemplos, mau-uso, trade-offs) for a single section.",
         "mimeType": "text/markdown",
     })];
-    if let Err(err) = parabok_store::find_repo(std::path::Path::new(".")) {
-        if err.code() == ErrorCode::RepoNotFound {
-            return Ok(json!({ "resources": resources }));
-        }
-        return Err(err);
+    for (repo, qualify) in roots.list_repos()? {
+        let args = json!({ "repo": repo.display().to_string() });
+        let Ok(listed) = outcome("campaign_list", &args, "parabok://campaign") else {
+            continue;
+        };
+        let names = listed.pointer("/campaigns").and_then(Value::as_array);
+        let uri_repo = qualify.then_some(repo.as_path());
+        resources.extend(
+            names
+                .into_iter()
+                .flatten()
+                .filter_map(Value::as_str)
+                .map(|name| {
+                    json!({
+                        "uri": format_frontier_uri(name, uri_repo),
+                        "name": format!("frontier of {name}"),
+                        "description": "The hypotheses no measured hypothesis beats, with their numbers. Subscribe to be told when it changes; read it again to get the truth.",
+                        "mimeType": "application/json",
+                    })
+                }),
+        );
     }
-    let listed = outcome("campaign_list", &json!({}), "parabok://campaign")?;
-    let names = listed.pointer("/campaigns").and_then(Value::as_array);
-    resources.extend(
-        names
-            .into_iter()
-            .flatten()
-            .filter_map(Value::as_str)
-            .map(|name| {
-                json!({
-                    "uri": uri_of(name),
-                    "name": format!("frontier of {name}"),
-                    "description": "The hypotheses no measured hypothesis beats, with their numbers. Subscribe to be told when it changes; read it again to get the truth.",
-                    "mimeType": "application/json",
-                })
-            }),
-    );
     Ok(json!({ "resources": resources }))
 }
 
@@ -123,23 +124,23 @@ fn contract_text(uri: &str) -> Result<Option<String>> {
     Ok(None)
 }
 
-pub fn read(uri: &str) -> Result<Value> {
+pub fn read(roots: &Roots, uri: &str) -> Result<Value> {
     if let Some(text) = contract_text(uri)? {
         return Ok(json!({
             "contents": [{"uri": uri, "mimeType": "text/markdown", "text": text}]
         }));
     }
-    let frontier = frontier_of(uri)?;
+    let frontier = frontier_of(roots, uri)?;
     Ok(json!({
         "contents": [{"uri": uri, "mimeType": "application/json", "text": frontier.to_string()}]
     }))
 }
 
-pub fn subscribe(watch: &Watch, uri: &str) -> Result<Value> {
+pub fn subscribe(watch: &Watch, roots: &Roots, uri: &str) -> Result<Value> {
     if contract_text(uri)?.is_some() {
         return Ok(json!({}));
     }
-    let frontier = frontier_of(uri)?;
+    let frontier = frontier_of(roots, uri)?;
     watch.seen().insert(uri.to_string(), frontier);
     Ok(json!({}))
 }
@@ -149,9 +150,13 @@ pub fn unsubscribe(watch: &Watch, uri: &str) -> Value {
     json!({})
 }
 
-fn frontier_of(uri: &str) -> Result<Value> {
-    let campaign = campaign_of(uri)?;
-    outcome("frontier", &json!({"campaign": campaign}), uri)
+fn frontier_of(roots: &Roots, uri: &str) -> Result<Value> {
+    let (campaign, explicit_repo) = parse_frontier_uri(uri)?;
+    let mut args = json!({"campaign": campaign});
+    if let Some(repo) = roots.resolve_repo(explicit_repo.as_deref()) {
+        args["repo"] = json!(repo.display().to_string());
+    }
+    outcome("frontier", &args, uri)
 }
 
 /// A tool result as data. A failed call becomes `unknown_resource` with the cause attached.
@@ -165,9 +170,8 @@ fn outcome(tool: &str, arguments: &Value, uri: &str) -> Result<Value> {
     }
 }
 
-/// Every file of the store folder, by name, size and time; the reader's lock file is left out.
-fn signature() -> Option<Vec<(String, u64, SystemTime)>> {
-    let repo = parabok_store::find_repo(std::path::Path::new(".")).ok()?;
+/// Every file of one store folder, by name, size and time; the reader's lock file is left out.
+fn signature_of(repo: &Path) -> Option<Vec<(String, u64, SystemTime)>> {
     let mut files: Vec<_> = fs::read_dir(repo.join(".parabok"))
         .ok()?
         .flatten()
@@ -182,44 +186,59 @@ fn signature() -> Option<Vec<(String, u64, SystemTime)>> {
     Some(files)
 }
 
-/// Looks at the store folder twice a second. A frontier is read again only when a file changed,
-/// and a notification goes out only when that frontier differs from the one the client last saw.
-pub fn watch(watch: Arc<Watch>, notify: Notify) {
+/// Polls each subscribed repository twice a second and notifies only when its frontier changed.
+pub fn watch(watch: Arc<Watch>, roots: Arc<Roots>, notify: Notify) {
     std::thread::spawn(move || {
-        let mut last = None;
+        let mut last: BTreeMap<PathBuf, Vec<(String, u64, SystemTime)>> = BTreeMap::new();
         loop {
             std::thread::sleep(TICK);
-            if watch.seen().is_empty() {
-                continue;
-            }
-            let now = signature();
-            if now == last {
-                continue;
+            if watch.is_closed() {
+                break;
             }
             let uris: Vec<String> = watch.seen().keys().cloned().collect();
+            if uris.is_empty() {
+                continue;
+            }
+            let mut by_repo: BTreeMap<PathBuf, Vec<String>> = BTreeMap::new();
             for uri in uris {
-                let Ok(frontier) = frontier_of(&uri) else {
+                let Ok((_, explicit)) = parse_frontier_uri(&uri) else {
                     continue;
                 };
-                let changed = {
-                    let mut seen = watch.seen();
-                    match seen.get_mut(&uri) {
-                        Some(known) if *known != frontier => {
-                            *known = frontier;
-                            true
-                        }
-                        _ => false,
-                    }
-                };
-                if changed {
-                    notify(&json!({
-                        "jsonrpc": "2.0",
-                        "method": "notifications/resources/updated",
-                        "params": {"uri": uri}
-                    }));
+                if let Some(repo) = roots.resolve_repo(explicit.as_deref()) {
+                    by_repo.entry(repo).or_default().push(uri);
                 }
             }
-            last = now;
+            for (repo, repo_uris) in by_repo {
+                let Some(now) = signature_of(&repo) else {
+                    continue;
+                };
+                if last.get(&repo) == Some(&now) {
+                    continue;
+                }
+                for uri in repo_uris {
+                    let Ok(frontier) = frontier_of(&roots, &uri) else {
+                        continue;
+                    };
+                    let changed = {
+                        let mut seen = watch.seen();
+                        match seen.get_mut(&uri) {
+                            Some(known) if *known != frontier => {
+                                *known = frontier;
+                                true
+                            }
+                            _ => false,
+                        }
+                    };
+                    if changed {
+                        notify(&json!({
+                            "jsonrpc": "2.0",
+                            "method": "notifications/resources/updated",
+                            "params": {"uri": uri}
+                        }));
+                    }
+                }
+                last.insert(repo, now);
+            }
         }
     });
 }
@@ -230,15 +249,24 @@ mod tests {
 
     #[test]
     fn a_uri_names_one_valid_campaign() {
-        assert_eq!(campaign_of(&uri_of("engine")).unwrap(), "engine");
+        assert_eq!(
+            parse_frontier_uri(&format_frontier_uri("engine", None))
+                .unwrap()
+                .0,
+            "engine"
+        );
         for bad in [
             "parabok://campaign//frontier",
             "parabok://campaign/a b/frontier",
             "parabok://campaign/engine",
             "parabok://other/engine/frontier",
         ] {
-            let err = campaign_of(bad).unwrap_err();
-            assert_eq!(err.code(), parabok_domain::ErrorCode::UnknownResource, "{bad}");
+            let err = parse_frontier_uri(bad).unwrap_err();
+            assert_eq!(
+                err.code(),
+                parabok_domain::ErrorCode::UnknownResource,
+                "{bad}"
+            );
         }
     }
 }

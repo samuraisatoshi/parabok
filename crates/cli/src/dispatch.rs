@@ -5,10 +5,10 @@ use std::path::{Path, PathBuf};
 use parabok_app::{RecordRequest, SeedRequest};
 use parabok_domain::{
     CAMPAIGN_NOT_FOUND, Direction, EdgeKind, Hash, INVALID_INPUT, IO_FAILURE, IdemKey, MetricSpec,
-    Result, UNKNOWN_TOOL, coded,
+    RefTag, Result, UNKNOWN_TOOL, coded, parse_refs,
 };
 
-use crate::args::{CampaignCommand, Cli, Command, Format, Ids};
+use crate::args::{CampaignCommand, Cli, Command, ExportLayout, Format, Ids};
 use crate::effects;
 use crate::exposure;
 use crate::init_at;
@@ -81,17 +81,21 @@ pub fn dispatch(cli: Cli) -> Result<()> {
             assumptions,
             intent,
             agent,
+            refs,
         } => {
             let app = from_repo(repo)?;
             let campaign = sole_campaign(&app, campaign)?;
-            let (value, text) = present::seed(&app.seed(SeedRequest {
-                campaign,
+            let tags = parse_refs(&refs)?;
+            let report = app.seed(SeedRequest {
+                campaign: campaign.clone(),
                 path,
                 claim: premise,
                 assumptions,
                 intent,
                 agent,
-            })?);
+            })?;
+            app.attach_refs(&campaign, "variant", &report.variant.to_hex(), &tags)?;
+            let (value, text) = present::seed(&report);
             emit(format, value, text);
         }
         Command::Materialize { variant, into } => {
@@ -115,9 +119,11 @@ pub fn dispatch(cli: Cli) -> Result<()> {
             intent,
             agent,
             parents,
+            refs,
         } => {
             let workspace = workspace.unwrap_or(cwd()?);
             let app = from_workspace(repo, &workspace)?;
+            let tags = parse_refs(&refs)?;
             let report = app.record(RecordRequest {
                 workspace,
                 edge: EdgeKind::parse(&edge)?,
@@ -128,6 +134,7 @@ pub fn dispatch(cli: Cli) -> Result<()> {
                 agent,
                 parents: resolve_all(&app, &parents)?,
             })?;
+            app.attach_refs(&report.campaign, "variant", &report.variant.to_hex(), &tags)?;
             let mut reply = present::record(&report);
             effects::after_record(&app, &mut reply, &report)?;
             emit(format, reply.0, reply.1);
@@ -155,9 +162,16 @@ pub fn dispatch(cli: Cli) -> Result<()> {
             effects::after_score(&app, &mut reply, &id, &before, &app.standing(&id)?)?;
             emit(format, reply.0, reply.1);
         }
-        Command::Reject { variant, reason } => {
+        Command::Reject {
+            variant,
+            reason,
+            refs,
+        } => {
             let (app, id) = here(repo, variant)?;
+            let tags = parse_refs(&refs)?;
             app.reject(&id, &reason)?;
+            let campaign = app.variant_campaign(&id)?;
+            app.attach_refs(&campaign, "rejection", &id.to_hex(), &tags)?;
             let mut reply = (
                 serde_json::json!({ "variant": id.to_hex(), "rejected": true }),
                 format!("rejected {}", id.to_hex()),
@@ -245,7 +259,8 @@ pub fn dispatch(cli: Cli) -> Result<()> {
             git,
             force,
             reason,
-        } => promote(format, repo, &variant, dest, git, (force, reason))?,
+            refs,
+        } => promote(format, repo, &variant, dest, git, (force, reason), &refs)?,
         Command::Context {
             campaign,
             view,
@@ -270,6 +285,40 @@ pub fn dispatch(cli: Cli) -> Result<()> {
             }
             emit(format, value, text);
         }
+        Command::Capabilities => {
+            let (value, text) = crate::capabilities::document();
+            emit(format, value, text);
+        }
+        Command::Doctor => {
+            let (value, text) = crate::doctor::run(repo)?;
+            emit(format, value, text);
+        }
+        Command::Export {
+            campaign,
+            include,
+            since,
+            refs,
+            layout,
+        } => {
+            let app = from_repo(repo)?;
+            let tags = parse_refs(&refs)?;
+            let (value, text) = crate::export::run(
+                &app,
+                &crate::export::ExportOptions {
+                    campaign: campaign.as_deref(),
+                    include,
+                    since: since.as_deref(),
+                    refs: &tags,
+                    layout,
+                },
+            )?;
+            let out_format = if layout == ExportLayout::Tsv {
+                Format::Text
+            } else {
+                format
+            };
+            emit(out_format, value, text);
+        }
         Command::Assistant { part } => {
             let (value, text) = crate::assistant::document(part.as_deref())?;
             emit(format, value, text);
@@ -279,10 +328,12 @@ pub fn dispatch(cli: Cli) -> Result<()> {
             tokens,
             note,
             agent,
+            refs,
         } => {
             let app = from_repo(repo)?;
             let campaign = sole_campaign(&app, campaign)?;
-            let total = app.spend(&campaign, &agent, tokens, &note)?;
+            let tags = parse_refs(&refs)?;
+            let total = app.spend_with_refs(&campaign, &agent, tokens, &note, &tags)?;
             emit(
                 format,
                 serde_json::json!({ "campaign": campaign, "tokens": total, "agent": agent }),
@@ -296,15 +347,38 @@ pub fn dispatch(cli: Cli) -> Result<()> {
             runner,
             dir,
             command,
+            transport,
+            url,
             dry_run,
         } => {
             let dir = dir.unwrap_or_else(|| PathBuf::from("."));
-            let done = crate::setup::run(runner, &dir, &command, dry_run)?;
+            let done = crate::setup::run(
+                runner,
+                &crate::setup::Options {
+                    dir: &dir,
+                    command: &command,
+                    transport,
+                    url: &url,
+                    dry_run,
+                },
+            )?;
             let (value, text) = crate::setup::render(&done);
             emit(format, value, text);
         }
         Command::Tui => parabok_tui::run(&from_repo(repo)?)?,
-        Command::Mcp => crate::mcp::serve()?,
+        Command::Mcp {
+            http: None, ..
+        } => crate::mcp::serve()?,
+        Command::Mcp {
+            http: Some(bind),
+            bearer_env,
+            allow_remote,
+        } => crate::mcp_http::listen(crate::mcp_http::HttpOptions {
+            bind,
+            bearer_env,
+            allow_remote,
+            format,
+        })?,
         Command::Web { bind } => crate::web::listen(repo, &bind, format)?,
         Command::Obsidian { vault } => crate::obsidian::install(format, repo, vault)?,
     }
@@ -318,7 +392,9 @@ fn promote(
     dest: Option<PathBuf>,
     git: Option<PathBuf>,
     (force, reason): (bool, Option<String>),
+    raw_refs: &[String],
 ) -> Result<()> {
+    let tags: Vec<RefTag> = parse_refs(raw_refs)?;
     let reason = crate::force::reason_for(
         force,
         reason.as_deref(),
@@ -337,6 +413,10 @@ fn promote(
             ));
         }
     };
+    let campaign = app.variant_campaign(&id)?;
+    let canonical_dest = std::fs::canonicalize(&report.dest).unwrap_or_else(|_| report.dest.clone());
+    let prom_id = format!("{}:{}", id.to_hex(), canonical_dest.display());
+    app.attach_refs(&campaign, "promotion", &prom_id, &tags)?;
     let (value, text) = present::promote(&report);
     emit(format, value, text);
     Ok(())

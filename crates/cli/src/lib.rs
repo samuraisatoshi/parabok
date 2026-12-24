@@ -4,17 +4,24 @@
 mod args;
 mod assistant;
 mod brief;
-mod effects;
+mod capabilities;
 mod consult;
 mod dispatch;
+mod doctor;
+mod effects;
 mod error_body;
+mod export;
 mod exposure;
 mod force;
 mod guide;
 mod locate;
 mod mcp;
+mod mcp_dispatch;
+mod mcp_http;
+mod mcp_http_wire;
 mod mcp_prompts;
 mod mcp_resources;
+mod mcp_roots;
 mod mcp_tools;
 mod notes;
 mod obsidian;
@@ -33,7 +40,7 @@ use std::sync::Arc;
 use parabok_app::{App, Ports};
 use parabok_domain::{
     BlobCache, CampaignStore, CheckoutWrite, Clock, DirectoryScan, GitPort, IO_FAILURE, IndexIo,
-    MarkerIo, ObjectStore, PromotionStore, RecallStore, Result, SpendStore, TrialStore,
+    MarkerIo, ObjectStore, PromotionStore, RecallStore, RefStore, Result, SpendStore, TrialStore,
     VariantStore, WorkspaceRegistry, coded,
 };
 use parabok_store::{
@@ -82,6 +89,7 @@ fn compose(opened: Opened) -> App {
     let promotions: Arc<dyn PromotionStore> = graph.clone();
     let spends: Arc<dyn SpendStore> = graph.clone();
     let recall: Arc<dyn RecallStore> = graph.clone();
+    let refs: Arc<dyn RefStore> = graph.clone();
     let workspaces: Arc<dyn WorkspaceRegistry> = graph;
     let scan: Arc<dyn DirectoryScan> = files.clone();
     let checkout: Arc<dyn CheckoutWrite> = files.clone();
@@ -99,6 +107,7 @@ fn compose(opened: Opened) -> App {
         promotions,
         spends,
         recall,
+        refs,
         workspaces,
         scan,
         checkout,

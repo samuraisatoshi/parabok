@@ -2,7 +2,7 @@
   <img src="docs/assets/parabok-banner.svg" alt="Parabok — Hypothesis Graph and Pareto Frontier Outside Git" width="760" />
 </p>
 
-**Parabok** (Old Tupi *parabok*, transitive verb: "to select, separate the good from the flawed") keeps a coding agent's failed attempts out of Git.
+**Parabok** (*parabok*, transitive verb: "to select, separate the good from the flawed" — from Old Tupi, a classical Indigenous language of Brazil from the Tupian family, ancestor of Amazonian Nheengatu) keeps a coding agent's failed attempts out of Git.
 
 # Parabok
 
@@ -75,7 +75,7 @@ parabok assistant --part como-usar
 
 The default is JSON. `lang` is the locale (`en-US` when the language is missing or unknown). `documents` is the contract: each item has `id`, `source`, `text`, and `metadata`. `index` tells an agent that also has the Ukar MCP to submit that `documents` array to `rag.index` once. Later search uses `rag.search`. `--part` returns one document. An unknown part is an error (`unknown assistant document`).
 
-Work goes through the same binary. `seed`, `record`, `score`, `frontier`, `why`, `recall`, `compare`, `reject`, and `promote` are the verbs. Do not open `.parabok/graph.sqlite`, the log, or the pack. In JSON, read the field `status`. The four values stay `on_frontier`, `superseded`, `rejected`, and `unmeasured`. The translated sentence is for a person.
+Work goes through the same binary. `seed`, `record`, `score`, `frontier`, `why`, `recall`, `compare`, `reject`, `promote`, `capabilities`, `doctor`, and `export` are the verbs. `seed`, `record`, `reject`, `promote`, and `spend` accept repeatable `--ref key=value` correlation tags (outside the hypothesis BLAKE3 hash); `export [--campaign] [--include all|frontier|rejections|promotions|spends] [--since <ms|ISO-8601>] [--ref key=value] [--layout json|tsv]` emits a deterministic snapshot for governance or ledger sync. Do not open `.parabok/graph.sqlite`, the log, or the pack. In JSON, read the field `status`. The four values stay `on_frontier`, `superseded`, `rejected`, and `unmeasured`. The translated sentence is for a person.
 
 Keep `.parabok/` on a local disk. A store on a network folder, or in a Dropbox, OneDrive, iCloud Drive, or similar synced folder, makes every command add a `warnings` item with `code` `shared_folder`; a list result keeps its shape and the warning goes to stderr. Processes on one machine take a file lock on the object log and wait a bounded time, then fail with `store_busy`.
 
@@ -87,7 +87,7 @@ Every write (`record`, `score`, `reject`) answers with `status`, and with `next`
 
 ### MCP
 
-`parabok mcp` speaks MCP on stdio. It does not open the store. Each tool starts the `parabok` binary again and returns that process's output.
+`parabok mcp` speaks MCP on stdio by default, or Streamable HTTP with `parabok mcp --http 127.0.0.1:6589` (`POST /mcp`, `GET /mcp` SSE notifications, `DELETE /mcp`, `GET /healthz`, optional `--bearer-env <VAR>` and `--allow-remote` for non-loopback binds). Tool calls execute in-process with thread-local isolation and never expose CLI-only commands.
 
 ```json
 {
@@ -100,17 +100,17 @@ Every write (`record`, `score`, `reject`) answers with `status`, and with `next`
 }
 ```
 
-Call the tool `assistant` first, with an optional argument `part`. The other tools are the CLI verbs. Pass `repo` when the campaign is not in the server's current directory. `tui`, `web`, `serve`, `obsidian`, `mcp` and `setup` are for a person: they are not listed and they refuse under MCP. Every input schema is closed. An unknown field, a wrong type, a value outside the choices or a missing required argument fails with `invalid_arguments` and `context.field`; the error never carries command-line parser text. A result comes as text and as `structuredContent` (an array is wrapped as `{"items": [...]}`), the read tools publish an `outputSchema`, and every tool carries `readOnlyHint`, `destructiveHint`, `idempotentHint` and `openWorldHint`.
+Call the tool `assistant` first, with an optional argument `part` (or call `capabilities` / `doctor` to inspect the binary and repository health). The other tools are the CLI verbs. Pass `repo`, set `PARABOK_REPO`, or advertise MCP `roots` when the campaign is not in the server's current directory. `tui`, `web`, `serve`, `obsidian`, `mcp` and `setup` are for a person: they are not listed and they refuse under MCP. Every input schema is closed. An unknown field, a wrong type, a value outside the choices or a missing required argument fails with `invalid_arguments` and `context.field`; the error never carries command-line parser text. A result comes as text and as `structuredContent` (an array is wrapped as `{"items": [...]}`), the read tools publish an `outputSchema`, and every tool carries `readOnlyHint`, `destructiveHint`, `idempotentHint` and `openWorldHint`.
 
-The server also offers the prompt `research_loop` (`prompts/list`, `prompts/get`, optional argument `campaign`). A runner can list it as a ready command. Its text is the `como-usar` and `boas-praticas` documents of `parabok assistant`, in the language of the computer, so there is no second copy to keep.
+The server also offers the prompt `research_loop` (`prompts/list`, `prompts/get`, optional arguments `campaign` and `repo`). A runner can list it as a ready command. Its text is the `como-usar` and `boas-praticas` documents of `parabok assistant`, in the language of the computer, so there is no second copy to keep.
 
 #### Be told when the frontier moves
 
-The frontier of each campaign is the MCP resource `parabok://campaign/<name>/frontier` (`resources/list`, `resources/read`). It uses the repository found from the server's folder. An agent that waits for other agents calls `resources/subscribe` once. The server then sends `notifications/resources/updated` within 2 seconds of a change in that frontier, and sends nothing when a write leaves the frontier as it was. The server looks at the store folder twice a second and reads the frontier again only when a file changed. The notice is a hint, not data: read the resource, or call `frontier`, for the truth. `resources/unsubscribe` stops it. The canonical operational contract is also exposed as the MCP resources `parabok://contract` and `parabok://contract/<part>` (`resources/list`, `resources/templates/list`, `resources/read`).
+The frontier of each campaign is the MCP resource `parabok://campaign/<name>/frontier` (or `parabok://campaign/<name>/frontier?repo=<urlencoded-path>` for multi-workspace sessions, `resources/list`, `resources/read`). When the client advertises `capabilities.roots`, the server queries `roots/list` (and refreshes on `notifications/roots/list_changed`) and watches each repository independently. An agent that waits for other agents calls `resources/subscribe` once. The server then sends `notifications/resources/updated` within 2 seconds of a change in that frontier, and sends nothing when a write leaves the frontier as it was. The server looks at each subscribed store folder twice a second and reads the frontier again only when a file changed. The notice is a hint, not data: read the resource, or call `frontier`, for the truth. `resources/unsubscribe` stops it. The canonical operational contract is also exposed as the MCP resources `parabok://contract` and `parabok://contract/<part>` (`resources/list`, `resources/templates/list`, `resources/read`).
 
 #### Set up a runner
 
-`parabok setup claude-code`, `parabok setup opencode` and `parabok setup antigravity` write the entry into the project (`.mcp.json`, `opencode.json`, `.agents/plugins/parabok/mcp_config.json` with `plugin.json`). First they start the command (`--command`, default `parabok` on `PATH`) and ask for its tools and the `research_loop` prompt; they write only if the server answers. Other entries and keys stay. A file that is not plain JSON (comments, trailing commas), or that nests OpenCode servers under `mcp.servers`, is refused and not touched. `--dry-run` shows the file and writes nothing. Output keys are written sorted. A person runs `setup`; it is not an MCP tool. A page, a TUI, or an editor that wants the data calls this executable. It does not reimplement the graph.
+`parabok setup <runner>` supports all six harnesses — `claude-code` (`.mcp.json`), `opencode` (`opencode.json`), `antigravity` (`.agents/plugins/parabok/mcp_config.json` + `plugin.json`), `cursor` (`.cursor/mcp.json`), `grok` (`.grok/mcp.json`), `codex` (`.codex/config.toml` managed block), or `all` — with `--transport stdio|http` and `--url`. In `stdio` mode it starts the command (`--command`, default `parabok` on `PATH`) and verifies tools and `research_loop` before writing. Other entries and keys stay intact (including existing `# BEGIN UKAR-MCP MANAGED` blocks in `.codex/config.toml`). Files that cannot be merged safely (non-plain JSON, OpenCode `mcp.servers`, or unmanaged `[mcp_servers.parabok]` TOML sections) are refused and left untouched. `--dry-run` shows the result and writes nothing. A person runs `setup`; it is not an MCP tool.
 
 ## One campaign
 

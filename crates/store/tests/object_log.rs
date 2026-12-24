@@ -4,7 +4,7 @@ use std::fs;
 use std::io::Write;
 use std::path::{Path, PathBuf};
 use std::sync::atomic::{AtomicBool, Ordering};
-use std::sync::{Arc, Mutex};
+use std::sync::{Arc, Barrier, Mutex};
 use std::thread;
 
 use parabok_domain::{Hash, ObjectStore};
@@ -87,11 +87,14 @@ fn processes_appending_at_once_leave_a_log_that_holds_every_object() {
 fn opening_the_store_while_others_append_never_meets_half_a_record() {
     let dir = repo("objlog-open");
     let stop = Arc::new(AtomicBool::new(false));
+    let start = Arc::new(Barrier::new(4));
     let writers: Vec<_> = (0..3)
         .map(|writer| {
             let dir = dir.clone();
+            let start = Arc::clone(&start);
             thread::spawn(move || {
                 let store = open_repo(&dir).unwrap().objects;
+                start.wait();
                 for n in 0..60 {
                     store.put_blob(&payload(writer, n)).unwrap();
                 }
@@ -101,11 +104,16 @@ fn opening_the_store_while_others_append_never_meets_half_a_record() {
     let opener = {
         let dir = dir.clone();
         let stop = Arc::clone(&stop);
+        let start = Arc::clone(&start);
         thread::spawn(move || {
+            start.wait();
             let mut opened = 0;
-            while !stop.load(Ordering::Relaxed) {
+            loop {
                 open_repo(&dir).expect("an open met a half written record");
                 opened += 1;
+                if stop.load(Ordering::Relaxed) {
+                    break;
+                }
             }
             opened
         })
@@ -122,13 +130,16 @@ fn opening_the_store_while_others_append_never_meets_half_a_record() {
 fn pack_beside_writers_and_readers_loses_nothing_and_misreads_nothing() {
     let dir = repo("objlog-pack");
     let done = Arc::new(AtomicBool::new(false));
+    let start = Arc::new(Barrier::new(5));
     let told = Arc::new(Mutex::new(Vec::<(Hash, Vec<u8>)>::new()));
     let writers: Vec<_> = (0..3)
         .map(|writer| {
             let dir = dir.clone();
             let told = Arc::clone(&told);
+            let start = Arc::clone(&start);
             thread::spawn(move || {
                 let store = open_repo(&dir).unwrap().objects;
+                start.wait();
                 for n in 0..40 {
                     let bytes = payload(writer, n);
                     let hash = store.put_blob(&bytes).unwrap();
@@ -140,12 +151,17 @@ fn pack_beside_writers_and_readers_loses_nothing_and_misreads_nothing() {
     let packer = {
         let dir = dir.clone();
         let done = Arc::clone(&done);
+        let start = Arc::clone(&start);
         thread::spawn(move || {
             let store = open_repo(&dir).unwrap().objects;
+            start.wait();
             let mut runs = 0;
-            while !done.load(Ordering::Relaxed) {
+            loop {
                 store.pack().unwrap();
                 runs += 1;
+                if done.load(Ordering::Relaxed) {
+                    break;
+                }
             }
             runs
         })
@@ -154,14 +170,19 @@ fn pack_beside_writers_and_readers_loses_nothing_and_misreads_nothing() {
         let dir = dir.clone();
         let done = Arc::clone(&done);
         let told = Arc::clone(&told);
+        let start = Arc::clone(&start);
         thread::spawn(move || {
             let store = open_repo(&dir).unwrap().objects;
+            start.wait();
             let mut reads = 0;
-            while !done.load(Ordering::Relaxed) {
+            loop {
                 let known = told.lock().unwrap().clone();
                 for (hash, bytes) in known {
                     assert_eq!(store.get_blob(&hash).unwrap(), bytes);
                     reads += 1;
+                }
+                if done.load(Ordering::Relaxed) {
+                    break;
                 }
             }
             reads
@@ -218,12 +239,16 @@ fn a_record_cut_short_by_a_dead_writer_is_cut_away_kept_and_the_store_goes_on() 
         let store = open_repo(&dir).unwrap().objects;
         let kept = store.put_blob(b"committed before").unwrap();
         drop(store);
-        let before = fs::metadata(dir.join(".parabok/objects.log")).unwrap().len();
+        let before = fs::metadata(dir.join(".parabok/objects.log"))
+            .unwrap()
+            .len();
         append_raw(&dir, &torn);
 
         let store = open_repo(&dir).unwrap().objects;
         assert_eq!(
-            fs::metadata(dir.join(".parabok/objects.log")).unwrap().len(),
+            fs::metadata(dir.join(".parabok/objects.log"))
+                .unwrap()
+                .len(),
             before
         );
         assert_eq!(torn_copies(&dir), vec![torn.clone()]);

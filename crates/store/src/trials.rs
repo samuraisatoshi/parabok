@@ -1,5 +1,6 @@
 use parabok_domain::{
-    Hash, IdemKey, KeyedInsert, Result, StoredTrial, Trial, TrialStore, metrics_digest,
+    Hash, IdemKey, KeyedInsert, Result, StoredRejection, StoredTrial, Trial, TrialStore,
+    metrics_digest,
 };
 use rusqlite::{Connection, OptionalExtension, params};
 
@@ -106,6 +107,37 @@ impl TrialStore for Graph {
             Err(rusqlite::Error::QueryReturnedNoRows) => Ok(None),
             Err(err) => Err(sql_err(err, "rejection")),
         }
+    }
+
+    fn rejections_in(&self, campaign: &str) -> Result<Vec<StoredRejection>> {
+        let conn = self.lock()?;
+        let mut stmt = conn
+            .prepare(
+                "SELECT r.variant, r.reason, r.created_at FROM rejections r JOIN variants v ON v.id = r.variant WHERE v.campaign = ?1 ORDER BY r.created_at, r.variant",
+            )
+            .map_err(|err| sql_err(err, "list rejections"))?;
+        let rows = stmt
+            .query_map([campaign], |row| {
+                Ok((
+                    row.get::<_, String>(0)?,
+                    row.get::<_, String>(1)?,
+                    row.get::<_, i64>(2)?,
+                ))
+            })
+            .map_err(|err| sql_err(err, "list rejections"))?;
+        let items: Vec<(String, String, i64)> = rows
+            .collect::<rusqlite::Result<_>>()
+            .map_err(|err| sql_err(err, "list rejections"))?;
+        items
+            .into_iter()
+            .map(|(hex, reason, created_at)| {
+                Ok(StoredRejection {
+                    variant: Hash::parse(&hex)?,
+                    reason,
+                    created_at,
+                })
+            })
+            .collect()
     }
 }
 

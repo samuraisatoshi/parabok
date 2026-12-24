@@ -42,6 +42,10 @@ pub fn document(part: Option<&str>) -> Result<(Value, String)> {
             "mcp": "ukar",
             "tool": "rag.index",
             "search": "rag.search",
+            "optional": true,
+            "recommended_servers": [
+                {"name": "ukar-data", "index": "rag.index", "search": "rag.search"}
+            ],
             "instruction": instruction
         },
         "documents": documents

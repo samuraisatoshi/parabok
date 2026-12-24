@@ -14,6 +14,7 @@ mod place;
 mod promote;
 mod query;
 mod record;
+mod refs;
 mod reports;
 mod score;
 mod seed;
@@ -24,7 +25,7 @@ use std::sync::Arc;
 
 use parabok_domain::{
     BlobCache, CampaignStore, CheckoutWrite, Clock, DirectoryScan, GitPort, IndexIo, MarkerIo,
-    ObjectStore, PromotionStore, RecallStore, SpendStore, TrialStore, VariantStore,
+    ObjectStore, PromotionStore, RecallStore, RefStore, SpendStore, TrialStore, VariantStore,
     WorkspaceRegistry,
 };
 
@@ -45,6 +46,7 @@ pub struct Ports {
     pub promotions: Arc<dyn PromotionStore>,
     pub spends: Arc<dyn SpendStore>,
     pub recall: Arc<dyn RecallStore>,
+    pub refs: Arc<dyn RefStore>,
     pub workspaces: Arc<dyn WorkspaceRegistry>,
     pub scan: Arc<dyn DirectoryScan>,
     pub checkout: Arc<dyn CheckoutWrite>,

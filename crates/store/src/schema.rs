@@ -115,4 +115,16 @@ CREATE TRIGGER IF NOT EXISTS promotions_no_update BEFORE UPDATE ON promotions
 BEGIN SELECT RAISE(ABORT, 'promotions are append-only'); END;
 CREATE TRIGGER IF NOT EXISTS promotions_no_delete BEFORE DELETE ON promotions
 BEGIN SELECT RAISE(ABORT, 'promotions are append-only'); END;
+CREATE TABLE IF NOT EXISTS refs (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  campaign TEXT NOT NULL,
+  entity_kind TEXT NOT NULL,
+  entity_id TEXT NOT NULL,
+  key TEXT NOT NULL,
+  value TEXT NOT NULL,
+  created_at INTEGER NOT NULL,
+  FOREIGN KEY (campaign) REFERENCES campaigns(name)
+);
+CREATE INDEX IF NOT EXISTS idx_refs_entity ON refs(entity_kind, entity_id);
+CREATE INDEX IF NOT EXISTS idx_refs_lookup ON refs(campaign, key, value);
 ";

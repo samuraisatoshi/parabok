@@ -326,6 +326,9 @@ fn read_tools_publish_an_output_schema_that_the_result_satisfies() {
             json!({"repo": repo, "left": first, "right": second, "path": "a.txt"}),
         ),
         ("guide", json!({"repo": repo})),
+        ("capabilities", json!({})),
+        ("doctor", json!({"repo": repo})),
+        ("export", json!({"repo": repo})),
         ("assistant", json!({"part": "objetivo"})),
         (
             "spend",
