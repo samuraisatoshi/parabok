@@ -21,6 +21,16 @@ pub enum Runner {
     ClaudeCode,
     Opencode,
     Antigravity,
+    Cursor,
+    Grok,
+    Codex,
+    All,
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq, ValueEnum)]
+pub enum Transport {
+    Stdio,
+    Http,
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, ValueEnum)]
@@ -279,17 +289,23 @@ pub enum Command {
         #[arg(long, default_value = "agent")]
         agent: String,
     },
-    /// Write the MCP entry of one runner into a project, then check that it answers. A person runs it.
+    /// Write the MCP entry of one or all runners into a project, then check that it answers. A person runs it.
     Setup {
-        /// Runner to configure: `claude-code`, `opencode` or `antigravity`.
+        /// Runner to configure: `claude-code`, `opencode`, `antigravity`, `cursor`, `grok`, `codex`, or `all`.
         #[arg(value_enum)]
         runner: Runner,
         /// Project folder that receives the config file. Default: the current folder.
         #[arg(long)]
         dir: Option<PathBuf>,
-        /// Command that starts Parabok. Default: `parabok`, found on `PATH`.
+        /// Command that starts Parabok in stdio mode. Default: `parabok`, found on `PATH`.
         #[arg(long, default_value = "parabok")]
         command: String,
+        /// MCP transport to write into the runner config: `stdio` or `http`.
+        #[arg(long, value_enum, default_value_t = Transport::Stdio)]
+        transport: Transport,
+        /// Streamable HTTP MCP URL used when `--transport http` is selected.
+        #[arg(long, default_value = "http://127.0.0.1:6589/mcp")]
+        url: String,
         /// Run the check and show the file, but write nothing.
         #[arg(long)]
         dry_run: bool,
