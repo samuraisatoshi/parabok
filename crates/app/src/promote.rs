@@ -1,4 +1,4 @@
-// Promote refuses off the frontier and survives a stop. obsidian-vault/13-Formal-Specs/CD-PRBK-24/PromoteCrash.tla
+// Promote refuses off the frontier and survives a stop.
 use std::path::Path;
 
 use parabok_domain::{

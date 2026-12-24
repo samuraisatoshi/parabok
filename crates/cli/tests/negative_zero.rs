@@ -1,4 +1,4 @@
-// A score of -0.0 must not poison the store: obsidian-vault/13-Formal-Specs/CD-PRBK-23/review/REVIEW.md
+// A score of -0.0 must not poison the store.
 use std::fs;
 use std::path::PathBuf;
 use std::process::{Command, Output};

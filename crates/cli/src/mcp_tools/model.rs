@@ -1,4 +1,4 @@
-// The shape of one MCP tool: obsidian-vault/12-Scope-Docs/CD-PRBK-07-mcp-schemas-estritos.md
+// The shape of one MCP tool.
 // A field with an empty flag is positional.
 
 pub struct Field {

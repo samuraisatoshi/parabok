@@ -1,4 +1,4 @@
-// Checks a call against the tool before any process starts: obsidian-vault/12-Scope-Docs/CD-PRBK-07-mcp-schemas-estritos.md
+// Checks a call against the tool before any process starts.
 use parabok_domain::{INVALID_ARGUMENTS, Result, coded};
 use serde_json::{Map, Value};
 

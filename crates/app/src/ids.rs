@@ -2,7 +2,7 @@ use parabok_domain::{Hash, INVALID_INPUT, Result};
 
 use crate::App;
 
-/// Shortest id an agent can paste back: obsidian-vault/12-Scope-Docs/CD-PRBK-11-context-com-orcamento.md
+/// Shortest id an agent can paste back.
 const FLOOR: usize = 12;
 const STEP: usize = 4;
 

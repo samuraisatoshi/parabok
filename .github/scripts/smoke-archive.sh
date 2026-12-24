@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Unpacks a release archive and runs its binary: obsidian-vault/12-Scope-Docs/CD-PRBK-27-homebrew-tap.md
+# Unpacks a release archive and runs its binary.
 set -euo pipefail
 
 tag="${1:?usage: smoke-archive.sh <tag> <target>}"

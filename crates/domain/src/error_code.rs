@@ -1,5 +1,4 @@
 //! Published error codes. Each code has one hint and one retry flag.
-//! Long rationale lives in obsidian-vault/12-Scope-Docs/CD-PRBK-09-erros-com-codigo.md.
 
 use crate::error::Error;
 

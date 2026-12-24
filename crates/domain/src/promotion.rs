@@ -1,4 +1,4 @@
-// Append-only record of each promote. obsidian-vault/12-Scope-Docs/CD-PRBK-24-promote-so-da-fronteira.md
+// Append-only record of each promote.
 use crate::{Hash, Result};
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]

@@ -24,7 +24,7 @@ impl TrialStore for Graph {
         })
     }
 
-    // Lookup and insert share one write transaction. obsidian-vault/13-Formal-Specs/CD-PRBK-23/review/REVIEW.md
+    // Lookup and insert share one write transaction.
     fn insert_keyed_trial(&self, trial: &Trial, key: &IdemKey, now: i64) -> Result<KeyedInsert> {
         let id = trial.id();
         let nonce = nonce_of(trial)?;

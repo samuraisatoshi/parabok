@@ -1,4 +1,4 @@
-// Promotions only append and refuse off the frontier. obsidian-vault/12-Scope-Docs/CD-PRBK-24-promote-so-da-fronteira.md
+// Promotions only append and refuse off the frontier.
 use std::collections::BTreeMap;
 use std::fs;
 use std::path::{Path, PathBuf};
@@ -288,7 +288,7 @@ fn an_unknown_variant_is_not_found() {
     assert_eq!(err.code(), ErrorCode::VariantNotFound);
 }
 
-// The id 0.1.2 gave a trial scored as -0.0: the metric bytes as scored.
+// Non-canonical id for a trial scored as -0.0: raw metric bytes.
 fn old_id(variant: Hash, nonce: u64, scored: &[(&str, f64)]) -> Hash {
     let mut bytes = Vec::new();
     bytes.extend_from_slice(variant.as_bytes());

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Gate a release tag before any build: obsidian-vault/12-Scope-Docs/CD-PRBK-29-release-train.md
+# Gate a release tag before any build.
 set -euo pipefail
 
 tag="${TAG:-${GITHUB_REF_NAME:?GITHUB_REF_NAME is required}}"

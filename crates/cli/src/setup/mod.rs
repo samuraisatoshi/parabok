@@ -1,4 +1,4 @@
-// Writes the MCP entry of one runner into a project: obsidian-vault/12-Scope-Docs/CD-PRBK-21-setup-por-runner.md
+// Writes the MCP entry of one runner into a project.
 use std::fs;
 use std::path::{Path, PathBuf};
 

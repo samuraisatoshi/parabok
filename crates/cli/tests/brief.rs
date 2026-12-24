@@ -1,4 +1,4 @@
-// Budgeted context views: obsidian-vault/12-Scope-Docs/CD-PRBK-11-context-com-orcamento.md
+// Budgeted context views.
 use std::collections::{BTreeMap, BTreeSet};
 use std::fs;
 use std::path::{Path, PathBuf};

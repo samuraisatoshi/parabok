@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Writes SHA256SUMS for a release and refuses a missing target: obsidian-vault/12-Scope-Docs/CD-PRBK-27-homebrew-tap.md
+# Writes SHA256SUMS for a release and refuses a missing target.
 set -euo pipefail
 
 dir="${1:?usage: release-checksums.sh <dist-dir> <tag>}"

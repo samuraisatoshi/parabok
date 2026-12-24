@@ -135,14 +135,12 @@ fn walk(root: &Path, dir: &Path, rules: &[String], out: &mut Vec<ListedFile>) ->
     Ok(())
 }
 
-// obsidian-vault/11-Domain-Reference/parabok-windows.md
 #[cfg(unix)]
 fn executable_and_inode(meta: &fs::Metadata) -> (bool, u64) {
     use std::os::unix::fs::MetadataExt;
     (meta.mode() & 0o111 != 0, meta.ino())
 }
 
-// obsidian-vault/11-Domain-Reference/parabok-windows.md
 #[cfg(not(unix))]
 fn executable_and_inode(_meta: &fs::Metadata) -> (bool, u64) {
     (false, 0)

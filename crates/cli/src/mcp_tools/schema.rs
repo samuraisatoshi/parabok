@@ -1,4 +1,4 @@
-// What tools/list publishes for one tool: obsidian-vault/12-Scope-Docs/CD-PRBK-26-mcp-resultado-estruturado.md
+// What tools/list publishes for one tool.
 use serde_json::{Map, Value, json};
 
 use super::model::{Field, Kind, Need, Tool};
