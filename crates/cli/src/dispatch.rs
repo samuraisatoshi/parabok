@@ -304,10 +304,21 @@ pub fn dispatch(cli: Cli) -> Result<()> {
             runner,
             dir,
             command,
+            transport,
+            url,
             dry_run,
         } => {
             let dir = dir.unwrap_or_else(|| PathBuf::from("."));
-            let done = crate::setup::run(runner, &dir, &command, dry_run)?;
+            let done = crate::setup::run(
+                runner,
+                &crate::setup::Options {
+                    dir: &dir,
+                    command: &command,
+                    transport,
+                    url: &url,
+                    dry_run,
+                },
+            )?;
             let (value, text) = crate::setup::render(&done);
             emit(format, value, text);
         }
