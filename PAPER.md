@@ -56,7 +56,7 @@ A **campaign** represents a comparable question. It declares the metrics in
 advance and the direction of each metric: `higher` when larger values are
 better, and `lower` when smaller values are better.
 
-A **hypothesis** includes:
+A **hypothesis** includes (in the spirit of explicit, falsifiable claims [13]):
 
 - a premise and assumptions written in human language;
 - the experiment's intent and the agent's identity;
@@ -90,13 +90,15 @@ measurement that no other measurement dominates. Two alternatives may remain
 simultaneously: one may be faster while the other is more accurate. Metrics
 from different trials are never combined into a fictitious score.
 
-Within one hypothesis, a strictly worse complete trial ceases to represent it.
-Across the campaign, all non-dominated representatives remain.
+Within one hypothesis, a dominated complete trial ceases to represent it.
+Across the campaign, `frontier` keeps all non-dominated representatives; summary
+views (`why`, `compare`, `context`, `status`, and `cloud`) currently display or
+compare only the first undominated trial.
 
 The JSON state uses four stable values:
 
 - `on_frontier`: a non-dominated complete measurement exists;
-- `superseded`: another hypothesis has a dominating measurement;
+- `superseded`: another non-rejected hypothesis has a dominating complete measurement;
 - `rejected`: someone explicitly recorded closure and its reason;
 - `unmeasured`: no complete trial exists yet.
 
@@ -127,7 +129,7 @@ be compared by hash.
 Storage lives in `.parabok/`. During normal writes, new blobs and trees are
 appended to `objects.log`. `pack` moves cold blobs to `objects.pack` and rewrites
 the hot log; trees remain in the log. SQLite stores campaigns, variants,
-parents, trials, rejections, spending, and the FTS5 text index [12]. Interfaces
+parents, trials, rejections, promotions, spending, and the FTS5 text index [12]. Interfaces
 must not open these files directly; the executable is the public contract.
 
 Scanning ignores fixed directories such as `.git`, `.parabok`, `target`, and
@@ -154,8 +156,11 @@ rather than estimated.
 At the end, `promote --dest` materializes the hypothesis files in a directory.
 `promote --git` requires a Git worktree, materializes and stages those files,
 and creates a commit. Neither mode clears the destination or removes paths that
-are absent from the hypothesis. The operation neither merges nor rewrites
-hypothesis history.
+are absent from the hypothesis. Both modes refuse off-frontier hypotheses with
+`not_on_frontier` unless overridden on the CLI with `--force --reason` under
+`PARABOK_FORCE_PROMOTE` (default `deny`; unavailable on MCP). Promotions are
+recorded idempotently (`already_promoted`, crash-safe resume) in the append-only
+`promotions` table. The operation neither merges nor rewrites hypothesis history.
 
 ## 6. Interfaces and source of truth
 
@@ -277,7 +282,8 @@ flowchart TB
     direction LR
     a2["agent records and measures"] --> f2["Parabok computes the frontier"]
     f2 --> h2["person reads the frontier"]
-    h2 --> g2["promote --dest or reject"]
+    h2 --> g2["promote --dest materializes files"]
+    h2 --> rej2["reject records reason in .parabok"]
     h2 --> r2["other attempts remain in .parabok"]
     g2 --> x2["external integration creates changeset"]
     x2 --> s2["Scion records the decision"]
@@ -306,10 +312,12 @@ processes. Shells, containers, and CI remain responsible for those tasks.
 
 ### 9.3 Portability and scale
 
-The current identity model uses Unix metadata; Windows is outside the documented
-scope. There is also no evaluation for checkouts of hundreds of gigabytes or
-tens of millions of operations. A cache does not turn a campaign into a source
-control system for monorepos.
+Only the executable permission bit (`0o100755` vs `0o100644`) enters tree
+identity; `inode` is used only in the local cache fingerprint. Windows builds
+(`x86_64`) are supported with file mode falling back to non-executable
+`0o100644` (without POSIX executable-bit fidelity). There is also no evaluation
+for checkouts of hundreds of gigabytes or tens of millions of operations. A
+cache does not turn a campaign into a source control system for monorepos.
 
 ### 9.4 Contract evolution
 

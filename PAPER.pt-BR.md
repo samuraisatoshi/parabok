@@ -57,7 +57,7 @@ Uma **campanha** representa uma pergunta comparável. Ela declara previamente as
 métricas e a direção de cada uma: `higher` quando valores maiores são melhores,
 `lower` quando valores menores são melhores.
 
-Uma **hipótese** reúne:
+Uma **hipótese** reúne (no espírito de afirmações explícitas e falseáveis [13]):
 
 - premissa e pressupostos escritos em linguagem humana;
 - intenção do experimento e identidade do agente;
@@ -89,13 +89,15 @@ nenhuma outra domina. Duas alternativas podem permanecer simultaneamente: uma
 pode ser mais rápida enquanto a outra é mais precisa. Métricas de ensaios
 diferentes nunca são combinadas para produzir uma pontuação fictícia.
 
-Dentro da mesma hipótese, um ensaio completo estritamente pior deixa de ser seu
-representante. Na campanha, permanecem todos os representantes não dominados.
+Dentro da mesma hipótese, um ensaio completo dominado deixa de ser seu
+representante. Na campanha, `frontier` preserva todos os representantes não
+dominados; visões resumidas (`why`, `compare`, `context`, `status` e `cloud`)
+exibem ou comparam atualmente apenas o primeiro ensaio não dominado.
 
 O estado JSON usa quatro valores estáveis:
 
 - `on_frontier`: existe uma medição completa não dominada;
-- `superseded`: outra hipótese apresenta uma medição dominante;
+- `superseded`: outra hipótese não rejeitada apresenta uma medição completa dominante;
 - `rejected`: alguém registrou explicitamente o encerramento e seu motivo;
 - `unmeasured`: ainda não existe ensaio completo.
 
@@ -125,7 +127,7 @@ blob. Subárvores idênticas podem ser comparadas pelo hash.
 O armazenamento fica em `.parabok/`. Na escrita normal, blobs e árvores novos são
 anexados a `objects.log`. `pack` move blobs frios para `objects.pack` e reescreve
 o log quente; árvores permanecem no log. O SQLite guarda campanhas, variantes,
-pais, ensaios, rejeições, gastos e o índice textual FTS5 [12]. Interfaces não
+pais, ensaios, rejeições, promoções, gastos e o índice textual FTS5 [12]. Interfaces não
 devem abrir esses arquivos diretamente; o contrato público é o executável.
 
 A varredura ignora diretórios fixos, como `.git`, `.parabok`, `target` e
@@ -151,7 +153,12 @@ métrica, orçamento ou parte da identidade e deve ser observado, não estimado.
 Ao final, `promote --dest` materializa os arquivos da hipótese numa pasta.
 `promote --git` exige uma worktree Git, materializa e adiciona esses arquivos e
 cria um commit. Nenhum dos modos limpa o destino ou remove caminhos ausentes da
-hipótese. A operação não faz merge nem reescreve o histórico de hipóteses.
+hipótese. Ambos os modos recusam hipóteses fora da fronteira com
+`not_on_frontier`, salvo override pela CLI com `--force --reason` sob
+`PARABOK_FORCE_PROMOTE` (padrão `deny`; indisponível no MCP). Promoções são
+gravadas de forma idempotente (`already_promoted`, retomada segura após falha)
+na tabela append-only `promotions`. A operação não faz merge nem reescreve o
+histórico de hipóteses.
 
 ## 6. Interfaces e fonte de verdade
 
@@ -273,7 +280,8 @@ flowchart TB
     direction LR
     a2["agente registra e mede"] --> f2["Parabok calcula a fronteira"]
     f2 --> h2["pessoa lê a fronteira"]
-    h2 --> g2["promote --dest ou reject"]
+    h2 --> g2["promote --dest materializa arquivos"]
+    h2 --> rej2["reject grava motivo em .parabok"]
     h2 --> r2["demais tentativas ficam em .parabok"]
     g2 --> x2["integração externa cria changeset"]
     x2 --> s2["Scion registra a decisão"]
@@ -302,10 +310,13 @@ processos. Shells, containers e CI continuam responsáveis por isso.
 
 ### 9.3 Portabilidade e escala
 
-O modelo atual de identidade usa metadados Unix; Windows está fora do escopo
-documentado. Também não há avaliação para checkouts de centenas de gigabytes ou
-dezenas de milhões de operações. Cache não transforma uma campanha em sistema
-de source control para monorepos.
+Apenas o bit de permissão executável (`0o100755` vs `0o100644`) entra na
+identidade da árvore; o `inode` é usado somente no fingerprint do cache local.
+Builds para Windows (`x86_64`) são suportados com o modo do arquivo caindo para
+não executável `0o100644` (sem fidelidade do bit executável POSIX). Também não
+há avaliação para checkouts de centenas de gigabytes ou dezenas de milhões de
+operações. Cache não transforma uma campanha em sistema de source control para
+monorepos.
 
 ### 9.4 Evolução do contrato
 
