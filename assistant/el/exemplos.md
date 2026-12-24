@@ -15,8 +15,8 @@ parabok seed --repo . --campaign anazitisi --path ./ypothesi --premise "η cache
 ## Η επόμενη υπόθεση
 
 ```text
-parabok record --repo . --workspace ./ypothesi --parent PROTHEMA --premise "το ευρετήριο είναι δέντρο" --assumption "τα κλειδιά είναι ταξινομημένα" --intent "συντομότερη αναζήτηση" --agent researcher --edge mutate
-parabok score --repo . --key first-run --variant PROTHEMA --metric tests_passed=16 --metric latency_ms=4
+parabok record --repo . --workspace ./ypothesi --parent PARENT_PREFIX --premise "το ευρετήριο είναι δέντρο" --assumption "τα κλειδιά είναι ταξινομημένα" --intent "συντομότερη αναζήτηση" --agent researcher --edge mutate
+parabok score --repo . --key first-run --variant VARIANT_PREFIX --metric tests_passed=16 --metric latency_ms=4
 ```
 
 ## Να δείτε τι ακόμη συναγωνίζεται
@@ -31,7 +31,7 @@ parabok compare --repo . PROTHEMA_A PROTHEMA_B
 
 Ένα `why` υπόθεσης που ξεπεράστηκε, χωρίς `reject`, ονομάζει ποιος κέρδισε, το μέτρο, και λέει ότι το κίνητρο δεν καταγράφηκε.
 
-## Δύο μετρήσεις της ίδιας υπόθεσης
+## Πολλαπλές μετρήσεις της ίδιας υπόθεσης
 
 ```text
 parabok score --repo . --key try-1 --variant PROTHEMA --metric tests_passed=10 --metric latency_ms=10
