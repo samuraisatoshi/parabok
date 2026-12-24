@@ -22,7 +22,7 @@ Em 19 de outubro de 2026, com um worker, o modelo da campanha terminou em 3 segu
 
 Duas hipóteses, `a` e `b`. Dois números: `m1`, em que o maior é melhor, e `m2`, em que o menor é melhor. Cada número é `0`, `1` ou está ausente. Ausente é o inteiro `-1`, para o TLC comparar valores num conjunto só. Cada hipótese recebe no máximo duas medições (`MaxTrials = 2` em [ParabokFrontier.cfg](specs/frontier/ParabokFrontier.cfg)).
 
-Os operadores comuns estão em [ParabokRules.tla](specs/frontier/ParabokRules.tla). Uma medição domina outra quando todo número é pelo menos tão bom e um número é estritamente melhor. Uma hipótese oferece as medições completas que não são estritamente piores que outra medição da mesma hipótese. Uma hipótese rejeitada não oferece nada.
+Os operadores parametrizados comuns estão em [ParabokRules.tla](specs/frontier/ParabokRules.tla), usados por [ParabokFrontier.tla](specs/frontier/ParabokFrontier.tla) e por seis dos sete módulos `Example*.tla` (`ExampleIgnore.tla` verifica o casamento de regras de exclusão separadamente). Uma medição domina outra quando todo número é pelo menos tão bom e um número é estritamente melhor. Uma hipótese oferece as medições completas que não são dominadas por outra medição da mesma hipótese. Uma hipótese rejeitada não oferece nada.
 
 `promote` fica fora do modelo. Materializar arquivos com `--dest` ou criar um commit com `--git` não muda quem ainda compete.
 
@@ -45,7 +45,7 @@ flowchart TD
   score --> reject
 ```
 
-`seed` só corre com a campanha vazia. A origem não muda depois. `record` acrescenta uma hipótese e deixa as medições quietas. `score` acrescenta. As medições anteriores ficam. `reject` acrescenta um motivo e não apaga medição.
+`seed` só corre com a campanha vazia. A origem não muda depois. `record` acrescenta uma hipótese e deixa as medições quietas. `score` acrescenta. As medições anteriores ficam. `reject` acrescenta um motivo, não apaga medição e não impede passos posteriores de `record`, `score` ou `reject` no modelo.
 
 ## Quem ainda compete
 
@@ -57,7 +57,7 @@ flowchart TD
   present -->|não| absent["absent"]
   present -->|sim| motive{"reject foi gravado?"}
   motive -->|sim| rejected["rejected"]
-  motive -->|não| compete{"uma medição completa ainda se sustenta contra toda outra hipótese que continua na campanha?"}
+  motive -->|não| compete{"uma medição completa ainda se sustenta contra toda outra hipótese não rejeitada?"}
   compete -->|sim| onfrontier["on_frontier"]
   compete -->|não| complete{"existe medição completa?"}
   complete -->|sim| superseded["superseded"]
@@ -66,7 +66,7 @@ flowchart TD
 
 Uma hipótese pode ser rejeitada enquanto ainda compete. O motivo é um ato separado. Perder a comparação não escreve motivo.
 
-Dentro de uma hipótese, a medição completa que é pior em todos os números sai do que essa hipótese oferece. A hipótese pode continuar `on_frontier` por causa de outra medição. Duas hipóteses que empatam, ou que vencem em números diferentes, ficam as duas em `on_frontier`.
+Dentro de uma hipótese, a medição completa dominada (não melhor em nenhuma métrica e estritamente pior em pelo menos uma) sai do que essa hipótese oferece. A hipótese pode continuar `on_frontier` por causa de outra medição. Duas hipóteses que empatam, ou que vencem em números diferentes, ficam as duas em `on_frontier`.
 
 ## O que segurou em todos os estados
 
@@ -74,8 +74,8 @@ Dentro de uma hipótese, a medição completa que é pior em todos os números s
 - `InvRejectedOff` — hipótese rejeitada fica fora da fronteira.
 - `InvIncompleteOff` — a medição que ainda representa a hipótese está completa.
 - `InvSameVariantDropsWorse` — a medição estritamente pior da mesma hipótese não a representa.
-- `InvNoSingleWinner` — empate, ou par que vence em números diferentes, deixa as duas em `on_frontier`.
-- `InvDominatedIsSuperseded` — a hipótese que perde todos os números para uma que ainda compete fica `superseded`, e a vencedora continua `on_frontier`.
+- `InvNoSingleWinner` — quando cada hipótese tem um representante (`Cardinality(Submitted(v)) = 1 /\ Cardinality(Submitted(w)) = 1`), empate ou par que vence em números diferentes deixa as duas em `on_frontier`.
+- `InvDominatedIsSuperseded` — quando cada hipótese tem um representante (`Cardinality(Submitted(v)) = 1 /\ Cardinality(Submitted(w)) = 1`), a hipótese dominada fica `superseded`, e a vencedora continua `on_frontier`.
 - `InvRejectedDoesNotDominate` — quando toda outra hipótese está rejeitada ou sem medição, a que resta fica `on_frontier`.
 - `InvStatus` — `rejected`, `on_frontier`, `superseded` e `unmeasured` batem com as definições acima.
 - `AppendOnly` — uma medição não é reescrita nem removida.
@@ -101,4 +101,4 @@ Os números são os do README e do `parabok assistant`. Os resíduos do caso A e
 
 ## O que ficou de fora
 
-Hash dos arquivos, o pack, o idioma das frases, os visores e qualquer coisa de remoto. `promote --dest` materializa uma árvore aprovada; `--git` também cria um commit. Nenhum modo move estes estados.
+Hash dos arquivos, o pack, o idioma das frases, os visores e qualquer coisa de remoto. O modelo também é limitado (`2` variantes, `2` métricas, `MaxTrials = 2`) e omite ponto flutuante / canonicalização de `-0.0`, chaves de idempotência (`--key`), `score --from-trace`, atualização do motivo de rejeição, linhagem/arestas DAG, `absent` em `InvStatus`, `SKIP_DIRS`/`valid_relative` em `ExampleIgnore.tla`, gate de fronteira do `promote` / `--force` / `promotions`, e travamento ou recuperação de `objects.log`. `promote --dest` materializa uma árvore aprovada; `--git` também cria um commit. Nenhum modo move estes estados.

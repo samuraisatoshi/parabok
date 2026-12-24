@@ -19,4 +19,3 @@
 - [ ] `cargo test --workspace --locked`
 - [ ] `cargo clippy --workspace --all-targets --locked -- -D warnings`
 - [ ] Documented-session test (`crates/cli/tests/golden_session.rs`) passes, or the transcript change is explained
-- [ ] Snyk: no high or critical issue on the changed files

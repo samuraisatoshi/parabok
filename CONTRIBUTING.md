@@ -23,7 +23,7 @@ Rules:
 
 1. Rulesets block direct pushes, force-pushes and deletions on `main`, `next`, `rc/*` and `stable/*`.
 2. Do not open routine pull requests against `main`.
-3. Every pull request needs approval from the code owner (`.github/CODEOWNERS`) and a green `clippy + test` check.
+3. Every pull request needs approval from the code owner (`.github/CODEOWNERS`, with pull-request bypass for repository admins in single-maintainer setups) and a green `clippy + test` check (no bypass).
 4. Topic and backport pull requests merge by squash and the branch is deleted after the merge. The promotion pull request into `main` merges with a merge commit, so `main` keeps every released commit. A merge commit is also allowed into `rc/*` and `stable/*`, only to merge `main` into them.
 5. Tags exist only when the maintainer names the version: `vX.Y.Z` on a commit reachable from `main` or from `stable/vX.Y`, and `vX.Y.Z-rcN` on `rc/vX.Y.Z`. The release workflow refuses any other tag.
 6. A `vX.Y.Z-rcN` tag publishes a GitHub pre-release for testing. It never reaches a package channel (Homebrew, Scoop).
@@ -56,9 +56,8 @@ cargo test --workspace --locked
 cargo clippy --workspace --all-targets --locked -- -D warnings
 ```
 
-3. Run Snyk on the changed files. Fix every high or critical issue.
-4. Open the pull request against `next` and complete `.github/PULL_REQUEST_TEMPLATE.md`. A fix names the commit it repairs with `Fixes: <sha>` in the description.
-5. To backport a fix that is already on `next`, create `backport/vX.Y.Z-<area>-<defect>` from `rc/vX.Y.Z` (or `backport/vX.Y-<area>-<defect>` from `stable/vX.Y`) and run `git cherry-pick -x <fix-sha>`. Open the pull request against that branch. Its description carries `Fixes: <sha>` (the commit that introduced the defect) and the `(cherry picked from commit <fix-sha>)` line that `-x` writes. A fix that cannot exist on `next` carries `Upstream: n/a - <reason>` instead of the cherry-pick line.
+3. Open the pull request against `next` and complete `.github/PULL_REQUEST_TEMPLATE.md`. A fix names the commit it repairs with `Fixes: <sha>` in the description.
+4. To backport a fix that is already on `next`, create `backport/vX.Y.Z-<area>-<defect>` from `rc/vX.Y.Z` (or `backport/vX.Y-<area>-<defect>` from `stable/vX.Y`) and run `git cherry-pick -x <fix-sha>`. Open the pull request against that branch. Its description carries `Fixes: <sha>` (the commit that introduced the defect) and the `(cherry picked from commit <fix-sha>)` line that `-x` writes. A fix that cannot exist on `next` carries `Upstream: n/a - <reason>` instead of the cherry-pick line.
 
 ## 5. Release promotion checklist
 
@@ -67,8 +66,7 @@ cargo clippy --workspace --all-targets --locked -- -D warnings
 - The package version equals `X.Y.Z` on `rc/vX.Y.Z`.
 - CI is green on `rc/vX.Y.Z`.
 - The documented session runs on the Linux and macOS binaries of the latest `vX.Y.Z-rcN` pre-release.
-- Snyk is clean on the whole diff since the previous release.
-- Every fix on the candidate traces to a commit on `next`, or states `Upstream: n/a`.
+- Every fix on the candidate traces to a commit on `next`, or states `Upstream: n/a - <reason>`.
 
 ## 6. Repository rulesets
 
