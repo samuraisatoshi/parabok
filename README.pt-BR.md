@@ -2,7 +2,7 @@
   <img src="docs/assets/parabok-banner.svg" alt="Parabok — Grafo de Hipóteses e Fronteira de Pareto Fora do Git" width="760" />
 </p>
 
-**Parabok** (tupi antigo *parabok*, verbo transitivo: "escolher, separar o bom do ruim") mantém fora do Git as tentativas que falharam durante o trabalho de um agente.
+**Parabok** (*parabok*, verbo transitivo: "escolher, separar o bom do ruim" — do tupi antigo, língua indígena clássica do Brasil da família tupi-guarani, ancestral do nheengatu amazônico) mantém fora do Git as tentativas que falharam durante o trabalho de um agente.
 
 # Parabok
 

@@ -58,9 +58,10 @@
     <circle cx="98" cy="86" r="5.5" fill="#F5B041" stroke="#0A1424" stroke-width="2"/>
   </g>
   <!-- Wordmark -->
-  <text x="208" y="84" fill="#F8FAFC" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="48" font-weight="800" letter-spacing="8">PARABOK</text>
+  <text x="208" y="76" fill="#F8FAFC" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="48" font-weight="800" letter-spacing="8">PARABOK</text>
   <!-- Tagline -->
-  <text x="208" y="112" fill="#CBD5E1" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-style="italic">Old Tupi parabok — "to select, sift the good from the flawed"</text>
+  <text x="208" y="104" fill="#CBD5E1" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-style="italic">parabok — "to select, sift the good from the flawed"</text>
+  <text x="208" y="123" fill="#94A3B8" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5">Old Tupi · Indigenous language of Brazil, root of Amazonian Nheengatu</text>
   <!-- Capabilities -->
-  <text x="208" y="138" fill="#94A3B8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" letter-spacing="0.3">Pareto Frontier · Hypothesis Graph · MCP · Rust · Git Promote</text>
+  <text x="208" y="148" fill="#94A3B8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" letter-spacing="0.3">Pareto Frontier · Hypothesis Graph · MCP · Rust · Git Promote</text>
 </svg>

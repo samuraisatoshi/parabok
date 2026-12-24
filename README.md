@@ -2,7 +2,7 @@
   <img src="docs/assets/parabok-banner.svg" alt="Parabok — Hypothesis Graph and Pareto Frontier Outside Git" width="760" />
 </p>
 
-**Parabok** (Old Tupi *parabok*, transitive verb: "to select, separate the good from the flawed") keeps a coding agent's failed attempts out of Git.
+**Parabok** (*parabok*, transitive verb: "to select, separate the good from the flawed" — from Old Tupi, a classical Indigenous language of Brazil from the Tupian family, ancestor of Amazonian Nheengatu) keeps a coding agent's failed attempts out of Git.
 
 # Parabok
 
