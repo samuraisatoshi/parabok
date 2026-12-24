@@ -1,4 +1,4 @@
-// Many processes share one object log. obsidian-vault/12-Scope-Docs/CD-PRBK-30-store-compartilhado.md
+// Many processes share one object log.
 use std::collections::BTreeSet;
 use std::fs;
 use std::io::Write;

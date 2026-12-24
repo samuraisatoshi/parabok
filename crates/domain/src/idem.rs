@@ -1,5 +1,4 @@
 //! Caller-chosen retry key and the digest that tells a retry from a new measurement.
-//! Rules: obsidian-vault/12-Scope-Docs/CD-PRBK-23-score-idempotente.md
 
 use std::collections::BTreeMap;
 

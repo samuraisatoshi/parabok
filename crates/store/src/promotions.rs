@@ -1,4 +1,4 @@
-// Promotions only append. obsidian-vault/12-Scope-Docs/CD-PRBK-24-promote-so-da-fronteira.md
+// Promotions only append.
 use parabok_domain::{
     Begun, Contender, DestKind, Hash, ON_FRONTIER, Phase, PromotionKey, PromotionRequest,
     PromotionStore, PromotionView, Result, TrialStore, standing,

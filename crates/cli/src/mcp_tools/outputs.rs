@@ -1,4 +1,4 @@
-// The result each read tool returns, as JSON Schema: obsidian-vault/12-Scope-Docs/CD-PRBK-26-mcp-resultado-estruturado.md
+// The result each read tool returns, as JSON Schema.
 // Properties stay open: a later release may add fields.
 use serde_json::{Value, json};
 

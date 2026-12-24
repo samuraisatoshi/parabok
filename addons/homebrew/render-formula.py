@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# Renders Formula/parabok.rb from SHA256SUMS: obsidian-vault/12-Scope-Docs/CD-PRBK-27-homebrew-tap.md
+# Renders Formula/parabok.rb from SHA256SUMS.
 import argparse
 import pathlib
 import re

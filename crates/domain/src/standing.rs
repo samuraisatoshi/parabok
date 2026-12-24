@@ -1,4 +1,4 @@
-// Where a variant stands against its campaign. obsidian-vault/13-Formal-Specs/CD-PRBK-24/PromoteFrontier.tla
+// Where a variant stands against its campaign.
 use crate::{
     Hash, MetricSpec, ON_FRONTIER, REJECTED, Result, SUPERSEDED, ScoreRelation, ScoredVariant,
     StoredTrial, UNMEASURED, compare_scores, frontier, is_complete,

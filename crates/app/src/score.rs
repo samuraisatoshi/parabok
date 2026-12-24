@@ -5,7 +5,7 @@ use parabok_domain::{Hash, IdemKey, KeyedInsert, Result, Trial, canonical_metric
 use crate::{App, ScoreReport};
 
 impl App {
-    // A retry carries the same key: obsidian-vault/12-Scope-Docs/CD-PRBK-23-score-idempotente.md
+    // A retry carries the same key.
     pub fn score(
         &self,
         variant: &Hash,

@@ -1,4 +1,4 @@
-// Records in objects.log: header, append, read, scan. obsidian-vault/12-Scope-Docs/CD-PRBK-30-store-compartilhado.md
+// Records in objects.log: header, append, read, scan.
 use std::fs::{self, File, OpenOptions};
 use std::io::{Read, Seek, SeekFrom, Write};
 use std::path::Path;
@@ -10,7 +10,7 @@ use rusqlite::params;
 use crate::db::Db;
 use crate::error::{io_err, sql_err};
 
-// 0.1.2 wrote PRBKLOG1 and appended without a lock; its binary must refuse a store that needs one.
+// v1 wrote PRBKLOG1 without a lock; v2 upgrades on first write.
 pub(crate) const HEADER: &[u8; 8] = b"PRBKLOG2";
 const HEADER_V1: &[u8; 8] = b"PRBKLOG1";
 pub(crate) const MAX_OBJECT: u64 = 512 * 1024 * 1024;

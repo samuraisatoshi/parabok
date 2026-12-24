@@ -1,4 +1,4 @@
-// Budgeted views of the campaign map: obsidian-vault/12-Scope-Docs/CD-PRBK-11-context-com-orcamento.md
+// Budgeted views of the campaign map.
 use std::collections::BTreeMap;
 use std::fmt::Write;
 

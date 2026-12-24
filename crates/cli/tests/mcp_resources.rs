@@ -1,4 +1,4 @@
-// The frontier is a resource and a subscribed client hears when it moves: obsidian-vault/12-Scope-Docs/CD-PRBK-18-aviso-de-fronteira.md
+// The frontier is a resource and a subscribed client hears when it moves.
 use std::fs;
 use std::io::{BufRead, BufReader, Write};
 use std::path::{Path, PathBuf};

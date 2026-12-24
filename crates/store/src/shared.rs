@@ -1,4 +1,4 @@
-// Is the store on a network or synced folder? obsidian-vault/12-Scope-Docs/CD-PRBK-30-store-compartilhado.md
+// Is the store on a network or synced folder?
 use std::path::{Path, PathBuf};
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]

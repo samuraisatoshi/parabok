@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# Renders bucket/parabok.json from SHA256SUMS: obsidian-vault/12-Scope-Docs/CD-PRBK-28-scoop-bucket.md
+# Renders bucket/parabok.json from SHA256SUMS.
 import argparse
 import json
 import pathlib

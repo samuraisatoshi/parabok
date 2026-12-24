@@ -1,4 +1,4 @@
-// Promote refuses off the frontier and survives a stop. obsidian-vault/12-Scope-Docs/CD-PRBK-24-promote-so-da-fronteira.md
+// Promote refuses off the frontier and survives a stop.
 use std::collections::BTreeMap;
 use std::fs;
 use std::io::Write;

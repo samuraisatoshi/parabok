@@ -1,5 +1,5 @@
-// Replays the documented session against golden/session.json (0.1.2, score steps updated by CD-PRBK-23).
-// Regenerate: PARABOK_GOLDEN_WRITE=1 [PARABOK_GOLDEN_BIN=path] cargo test -p parabok-cli --test golden_session; keep 0.1.2 error shapes.
+// Replays the documented session against golden/session.json.
+// Regenerate: PARABOK_GOLDEN_WRITE=1 [PARABOK_GOLDEN_BIN=path] cargo test -p parabok-cli --test golden_session.
 use std::fs;
 use std::path::{Path, PathBuf};
 use std::process::Command;
@@ -7,7 +7,7 @@ use std::process::Command;
 use serde_json::{Map, Value, json};
 
 const ERROR_FIELDS_ADDED_AFTER_0_1_2: &[&str] = &["code", "hint", "retryable"];
-// Added by CD-PRBK-24 (why, promote) and CD-PRBK-10 (record, score, reject); every 0.1.2 field keeps its value.
+// Additional fields checked separately; every baseline field keeps its value.
 const STDOUT_FIELDS_ADDED_AFTER_0_1_2: &[&str] = &[
     "promotions",
     "already_promoted",

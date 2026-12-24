@@ -1,4 +1,4 @@
-// A store on a network or synced folder warns: obsidian-vault/12-Scope-Docs/CD-PRBK-30-store-compartilhado.md
+// A store on a network or synced folder warns.
 use std::fs;
 use std::path::{Path, PathBuf};
 use std::process::{Command, Output};

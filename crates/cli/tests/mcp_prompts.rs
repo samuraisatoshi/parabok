@@ -1,4 +1,4 @@
-// The research loop is an MCP prompt built from the assistant contract: obsidian-vault/12-Scope-Docs/CD-PRBK-20-prompt-do-ciclo.md
+// The research loop is an MCP prompt built from the assistant contract.
 use std::io::{BufRead, BufReader, Write};
 use std::process::{Command, Stdio};
 

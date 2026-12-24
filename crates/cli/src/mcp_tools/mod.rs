@@ -1,4 +1,4 @@
-// MCP tools are the CLI commands an agent may run: obsidian-vault/12-Scope-Docs/CD-PRBK-25-mcp-so-ferramentas-que-retornam.md
+// MCP tools are the CLI commands an agent may run.
 use std::process::Command;
 
 use parabok_domain::{INTERNAL, INVALID_ARGUMENTS, IO_FAILURE, Result, UNKNOWN_TOOL, coded};

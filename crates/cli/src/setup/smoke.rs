@@ -1,4 +1,4 @@
-// Starts the configured command and asks what a runner would ask: obsidian-vault/12-Scope-Docs/CD-PRBK-21-setup-por-runner.md
+// Starts the configured command and asks what a runner would ask.
 use std::io::{BufRead, BufReader, Write};
 use std::path::Path;
 use std::process::{Child, Command, Stdio};

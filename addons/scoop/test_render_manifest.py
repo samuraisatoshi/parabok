@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# Tests render-manifest.py against the bucket audit rules: obsidian-vault/12-Scope-Docs/CD-PRBK-28-scoop-bucket.md
+# Tests render-manifest.py against the bucket audit rules.
 import json
 import pathlib
 import re

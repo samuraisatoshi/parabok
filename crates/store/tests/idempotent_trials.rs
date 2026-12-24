@@ -1,4 +1,4 @@
-// Keyed trials: lookup and insert are one write. obsidian-vault/13-Formal-Specs/CD-PRBK-23/review/REVIEW.md
+// Keyed trials: lookup and insert are one write.
 use std::collections::BTreeMap;
 use std::fs;
 use std::path::{Path, PathBuf};

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Gate the rc cut from next: obsidian-vault/12-Scope-Docs/CD-PRBK-29-release-train.md
+# Gate the rc cut from next.
 set -euo pipefail
 
 version="${VERSION:?VERSION is required}"
