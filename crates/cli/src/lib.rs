@@ -17,6 +17,7 @@ mod locate;
 mod mcp;
 mod mcp_prompts;
 mod mcp_resources;
+mod mcp_roots;
 mod mcp_tools;
 mod notes;
 mod obsidian;

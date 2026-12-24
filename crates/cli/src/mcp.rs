@@ -1,3 +1,4 @@
+use std::collections::BTreeSet;
 use std::io::{BufRead, BufReader, Read, Write};
 use std::sync::{Arc, Mutex};
 
@@ -7,7 +8,8 @@ use parabok_domain::{
 };
 use serde_json::{Value, json};
 
-use crate::mcp_resources::Watch;
+use crate::mcp_resources::{Notify, Watch};
+use crate::mcp_roots::Roots;
 use crate::{mcp_prompts, mcp_resources, mcp_tools};
 
 const PARSE_ERROR: i64 = -32700;
@@ -20,24 +22,35 @@ enum Frame {
     Bad(i64, Error),
 }
 
+#[derive(Default)]
+struct SessionState {
+    client_supports_roots: bool,
+    roots_seq: u64,
+    pending_roots: BTreeSet<String>,
+}
+
 pub fn serve() -> Result<()> {
     let stdin = std::io::stdin();
     let mut reader = BufReader::new(stdin.lock());
     let stdout = Arc::new(Mutex::new(std::io::stdout()));
     let subscriptions = Arc::new(Watch::default());
+    let roots = Arc::new(Roots::default());
+    let mut state = SessionState::default();
     let notify_out = Arc::clone(&stdout);
+    let notify: Notify = Arc::new(move |message| {
+        let mut out = notify_out.lock().unwrap_or_else(|p| p.into_inner());
+        if let Err(err) = write_message(&mut *out, message) {
+            eprintln!("parabok mcp: notification not sent: {err}");
+        }
+    });
     mcp_resources::watch(
         Arc::clone(&subscriptions),
-        Arc::new(move |message| {
-            let mut out = notify_out.lock().unwrap_or_else(|p| p.into_inner());
-            if let Err(err) = write_message(&mut *out, message) {
-                eprintln!("parabok mcp: notification not sent: {err}");
-            }
-        }),
+        Arc::clone(&roots),
+        Arc::clone(&notify),
     );
     while let Some(frame) = read_message(&mut reader)? {
         let response = match frame {
-            Frame::Message(message) => handle(message, &subscriptions),
+            Frame::Message(message) => handle(message, &subscriptions, &roots, &mut state, &notify),
             Frame::Bad(code, err) => Some(failure(Value::Null, code, &err)),
         };
         if let Some(response) = response {
@@ -48,34 +61,81 @@ pub fn serve() -> Result<()> {
     Ok(())
 }
 
-fn handle(message: Value, watch: &Watch) -> Option<Value> {
+fn request_roots(state: &mut SessionState, notify: &Notify) {
+    if !state.client_supports_roots {
+        return;
+    }
+    state.roots_seq += 1;
+    let id = format!("parabok-roots-{}", state.roots_seq);
+    state.pending_roots.insert(id.clone());
+    notify(&json!({
+        "jsonrpc": "2.0",
+        "id": id,
+        "method": "roots/list",
+        "params": {}
+    }));
+}
+
+fn handle(
+    message: Value,
+    watch: &Watch,
+    roots: &Roots,
+    state: &mut SessionState,
+    notify: &Notify,
+) -> Option<Value> {
     let Some(object) = message.as_object() else {
         let err = coded(&INVALID_REQUEST, "request must be a JSON object");
         return Some(failure(Value::Null, rpc_code(&err), &err));
     };
-    let id = object.get("id").filter(|id| !id.is_null()).cloned()?;
-    let result = match object.get("method").and_then(Value::as_str) {
+    if object.get("method").is_none()
+        && let Some(id_str) = object.get("id").and_then(Value::as_str)
+        && state.pending_roots.remove(id_str)
+    {
+        if let Some(result) = object.get("result") {
+            roots.update_from_value(result);
+        }
+        return None;
+    }
+    let method = object.get("method").and_then(Value::as_str);
+    let id = object.get("id").filter(|id| !id.is_null()).cloned();
+    if id.is_none() {
+        if matches!(
+            method,
+            Some("notifications/initialized" | "notifications/roots/list_changed")
+        ) {
+            request_roots(state, notify);
+        }
+        return None;
+    }
+    let id = id.expect("checked above");
+    let result = match method {
         None => Err(coded(&INVALID_REQUEST, "method is missing")),
-        Some("initialize") => Ok(json!({
-            "protocolVersion": message
-                .pointer("/params/protocolVersion")
-                .and_then(Value::as_str)
-                .unwrap_or("2024-11-05"),
-            "capabilities": {"tools": {}, "prompts": {}, "resources": {"subscribe": true}},
-            "serverInfo": {"name": "parabok", "version": env!("CARGO_PKG_VERSION")},
-            "instructions": INSTRUCTIONS
-        })),
+        Some("initialize") => {
+            state.client_supports_roots = message
+                .pointer("/params/capabilities/roots")
+                .is_some_and(Value::is_object);
+            Ok(json!({
+                "protocolVersion": message
+                    .pointer("/params/protocolVersion")
+                    .and_then(Value::as_str)
+                    .unwrap_or("2024-11-05"),
+                "capabilities": {"tools": {}, "prompts": {}, "resources": {"subscribe": true}},
+                "serverInfo": {"name": "parabok", "version": env!("CARGO_PKG_VERSION")},
+                "instructions": INSTRUCTIONS
+            }))
+        }
         Some("ping") => Ok(json!({})),
         Some("tools/list") => Ok(mcp_tools::list_tools()),
         Some("tools/call") => call(&message),
         Some("prompts/list") => Ok(mcp_prompts::list()),
         Some("prompts/get") => prompt(&message),
-        Some("resources/list") => mcp_resources::list(),
+        Some("resources/list") => mcp_resources::list(roots),
         Some("resources/templates/list") => Ok(mcp_resources::templates()),
-        Some("resources/read") => mcp_resources::uri_param(&message).and_then(mcp_resources::read),
-        Some("resources/subscribe") => {
-            mcp_resources::uri_param(&message).and_then(|uri| mcp_resources::subscribe(watch, uri))
+        Some("resources/read") => {
+            mcp_resources::uri_param(&message).and_then(|uri| mcp_resources::read(roots, uri))
         }
+        Some("resources/subscribe") => mcp_resources::uri_param(&message)
+            .and_then(|uri| mcp_resources::subscribe(watch, roots, uri)),
         Some("resources/unsubscribe") => {
             mcp_resources::uri_param(&message).map(|uri| mcp_resources::unsubscribe(watch, uri))
         }

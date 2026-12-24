@@ -15,6 +15,9 @@ fn resolve(repo: Option<&Path>) -> Result<PathBuf> {
     if let Some(path) = repo {
         return Ok(path.to_path_buf());
     }
+    if let Some(env_path) = crate::mcp_roots::env_repo() {
+        return Ok(env_path);
+    }
     match find_repo(Path::new(".")) {
         Ok(found) => Ok(found),
         Err(err) if err.code() == ErrorCode::RepoNotFound => std::env::current_dir()
