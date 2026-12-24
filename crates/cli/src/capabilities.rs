@@ -12,11 +12,12 @@ pub fn document() -> (Value, String) {
         "parabok://contract",
         "parabok://contract/{part}",
         "parabok://campaign/{campaign}/frontier",
+        "parabok://campaign/{campaign}/frontier?repo={repo}",
     ];
     let prompts = [mcp_prompts::NAME];
     let harnesses = ["claude-code", "opencode", "antigravity"];
     let transports = ["stdio"];
-    let features = ["capabilities", "doctor"];
+    let features = ["capabilities", "doctor", "multi_workspace_roots"];
     let value = json!({
         "name": "parabok",
         "version": version,

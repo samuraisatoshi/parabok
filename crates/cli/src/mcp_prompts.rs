@@ -9,12 +9,17 @@ const PARTS: [&str; 2] = ["como-usar", "boas-praticas"];
 
 const ABOUT: &str = "Start the Parabok research loop: read the campaign, record one hypothesis, score it, then reject it or build on it. The text is the Parabok contract in the language of this computer.";
 const CAMPAIGN_ABOUT: &str = "Campaign name. Omit it when the repository has one campaign.";
+const REPO_ABOUT: &str =
+    "Optional path of the Parabok repository when working across multiple workspaces.";
 
 pub fn list() -> Value {
     json!({ "prompts": [{
         "name": NAME,
         "description": ABOUT,
-        "arguments": [{"name": "campaign", "description": CAMPAIGN_ABOUT, "required": false}],
+        "arguments": [
+            {"name": "campaign", "description": CAMPAIGN_ABOUT, "required": false},
+            {"name": "repo", "description": REPO_ABOUT, "required": false},
+        ],
     }] })
 }
 
@@ -22,34 +27,43 @@ pub fn get(name: &str, arguments: &Value) -> Result<Value> {
     if name != NAME {
         return Err(coded(&UNKNOWN_PROMPT, "unknown prompt").ctx("prompt", name));
     }
-    let campaign = campaign_of(arguments)?;
+    let (campaign, repo) = args_of(arguments)?;
     Ok(json!({
         "description": ABOUT,
-        "messages": [{"role": "user", "content": {"type": "text", "text": text(campaign.as_deref())}}],
+        "messages": [{"role": "user", "content": {"type": "text", "text": text(campaign.as_deref(), repo.as_deref())}}],
     }))
 }
 
-fn campaign_of(arguments: &Value) -> Result<Option<String>> {
+fn args_of(arguments: &Value) -> Result<(Option<String>, Option<String>)> {
     let empty = Map::new();
     let given = match arguments {
         Value::Null => &empty,
         Value::Object(map) => map,
         _ => return Err(refuse("arguments", "prompt arguments must be an object")),
     };
-    if let Some(key) = given.keys().find(|key| *key != "campaign") {
-        return Err(refuse(key, "unknown argument").ctx("valid", "campaign"));
+    if let Some(key) = given
+        .keys()
+        .find(|key| *key != "campaign" && *key != "repo")
+    {
+        return Err(refuse(key, "unknown argument").ctx("valid", "campaign repo"));
     }
-    match given.get("campaign") {
-        None | Some(Value::Null) => Ok(None),
+    let campaign = match given.get("campaign") {
+        None | Some(Value::Null) => None,
         Some(Value::String(name)) => {
             validate_campaign_name(name).map_err(|_| {
                 refuse("campaign", "invalid campaign name")
                     .ctx("pattern", "1 to 64 characters of A-Za-z0-9._-")
             })?;
-            Ok(Some(name.clone()))
+            Some(name.clone())
         }
-        Some(_) => Err(refuse("campaign", "argument must be a string")),
-    }
+        Some(_) => return Err(refuse("campaign", "argument must be a string")),
+    };
+    let repo = match given.get("repo") {
+        None | Some(Value::Null) => None,
+        Some(Value::String(path)) if !path.trim().is_empty() => Some(path.clone()),
+        Some(_) => return Err(refuse("repo", "argument must be a non-empty string")),
+    };
+    Ok((campaign, repo))
 }
 
 fn refuse(field: &str, message: &str) -> parabok_domain::Error {
@@ -59,11 +73,14 @@ fn refuse(field: &str, message: &str) -> parabok_domain::Error {
 }
 
 /// The first lines come from the locale; the rest is the assistant contract, not a copy of it.
-fn text(campaign: Option<&str>) -> String {
+fn text(campaign: Option<&str>, repo: Option<&str>) -> String {
     let mut text = match campaign {
         Some(name) => parabok_text::fill("research_loop_intro", &[("campaign", name)]),
         None => parabok_text::tr("research_loop_intro_any").to_string(),
     };
+    if let Some(path) = repo {
+        text.push_str(&format!("\nRepository: {path}"));
+    }
     for part in PARTS {
         text.push_str("\n\n");
         text.push_str(crate::assistant::part_text(part).trim_end());

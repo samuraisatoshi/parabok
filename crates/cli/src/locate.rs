@@ -9,7 +9,10 @@ use crate::{find_at, open_at};
 pub fn from_repo(repo: Option<&Path>) -> Result<App> {
     match repo {
         Some(path) => open_at(path),
-        None => find_at(Path::new(".")),
+        None => match crate::mcp_roots::env_repo() {
+            Some(env_path) => open_at(&env_path),
+            None => find_at(Path::new(".")),
+        },
     }
 }
 
