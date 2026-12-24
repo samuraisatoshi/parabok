@@ -11,6 +11,6 @@ Escriba la creencia con palabras de una persona. Guarde cada intento. Un número
 - Use `.parabokignore` en la carpeta sembrada para lo que no es la hipótesis. No cuente con el `.gitignore` de Git.
 - El store sigue a `--repo`. Los marcadores quedan en la carpeta sembrada.
 - Muestre la premisa, el estado y la métrica. Muestre el hash solo cuando el agente necesita pasar el identificador a otro comando.
-- `recall` con una palabra de la premisa, incluso con acento. Una búsqueda vacía o solo con puntuación es un error.
+- `recall` con una palabra de la premisa (FTS5 `unicode61` normaliza acentos latinos; mantenga diacríticos no latinos como están escritos). Una búsqueda vacía o solo con puntuación es un error.
 - `spend` registra lo que la sesión de hecho consumió. No es presupuesto, no es métrica y no bloquea `record`.
 - La página, la TUI, VS Code y Obsidian ya hablan en premisa. No reabra el SQLite para “mejorar” el visor.

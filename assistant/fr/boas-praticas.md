@@ -11,6 +11,6 @@
 - Utilisez `.parabokignore` dans le dossier semé pour ce qui n'est pas l'hypothèse. Ne comptez pas sur le `.gitignore` de Git.
 - Le store suit `--repo`. Les marqueurs restent dans le dossier semé.
 - Montrez la prémisse, le statut et la métrique. Montrez le hash seulement quand l'agent doit passer l'identifiant à une autre commande.
-- `recall` avec un mot de la prémisse, accent compris. Une recherche vide, ou faite seulement de ponctuation, est une erreur.
+- `recall` avec un mot de la prémisse (FTS5 `unicode61` normalise les accents latins ; conservez les diacritiques non latins tels qu'écrits). Une recherche vide, ou faite seulement de ponctuation, est une erreur.
 - `spend` enregistre ce que la session a réellement consommé. Ce n'est pas un budget, pas une métrique, et cela ne bloque pas `record`.
 - La page, la TUI, VS Code et Obsidian parlent déjà en prémisse. Ne rouvrez pas SQLite pour « améliorer » le visualiseur.

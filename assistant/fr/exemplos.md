@@ -15,8 +15,8 @@ Le JSON du seed apporte la variante, l'arbre, combien de fichiers sont entrés e
 ## L'hypothèse suivante
 
 ```text
-parabok record --repo . --workspace ./hypothese --parent PREFIXE --premise "l'index est un arbre" --assumption "les clés sont triées" --intent "une recherche plus courte" --agent researcher --edge mutate
-parabok score --repo . --key first-run --variant PREFIXE --metric tests_passed=16 --metric latency_ms=4
+parabok record --repo . --workspace ./hypothese --parent PREFIXE_PARENT --premise "l'index est un arbre" --assumption "les clés sont triées" --intent "une recherche plus courte" --agent researcher --edge mutate
+parabok score --repo . --key first-run --variant PREFIXE_VARIANTE --metric tests_passed=16 --metric latency_ms=4
 ```
 
 ## Voir ce qui est encore en concurrence
@@ -31,7 +31,7 @@ parabok compare --repo . PREFIXE_A PREFIXE_B
 
 Un `why` d'une hypothèse dépassée, sans `reject`, nomme qui a gagné, la métrique, et dit que le motif n'a pas été enregistré.
 
-## Deux mesures de la même hypothèse
+## Plusieurs mesures de la même hypothèse
 
 ```text
 parabok score --repo . --key try-1 --variant PREFIXE --metric tests_passed=10 --metric latency_ms=10

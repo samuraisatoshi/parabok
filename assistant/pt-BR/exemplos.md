@@ -15,8 +15,8 @@ O JSON do seed traz a variante, a árvore, quantos arquivos entraram e quais pes
 ## A hipótese seguinte
 
 ```text
-parabok record --repo . --workspace ./hipotese --parent PREFIXO --premise "o índice é uma árvore" --assumption "as chaves estão ordenadas" --intent "busca mais curta" --agent researcher --edge mutate
-parabok score --repo . --key first-run --variant PREFIXO --metric tests_passed=16 --metric latency_ms=4
+parabok record --repo . --workspace ./hipotese --parent PREFIXO_PAI --premise "o índice é uma árvore" --assumption "as chaves estão ordenadas" --intent "busca mais curta" --agent researcher --edge mutate
+parabok score --repo . --key first-run --variant PREFIXO_VARIANTE --metric tests_passed=16 --metric latency_ms=4
 ```
 
 ## Ver o que ainda compete
@@ -31,7 +31,7 @@ parabok compare --repo . PREFIXO_A PREFIXO_B
 
 Um `why` de hipótese superada, sem `reject`, nomeia quem ganhou, a métrica e diz que o motivo não foi gravado.
 
-## Duas medições da mesma hipótese
+## Várias medições da mesma hipótese
 
 ```text
 parabok score --repo . --key try-1 --variant PREFIXO --metric tests_passed=10 --metric latency_ms=10

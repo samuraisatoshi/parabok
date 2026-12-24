@@ -27,4 +27,4 @@ An `.parabok` store beside Git. The discipline of not opening that store by hand
 
 ## Agents in Cursor, Claude Code, and OpenCode
 
-The resource those agents should call is `parabok` on `PATH`, or the `parabok mcp` server if the session already registered it. Both speak JSON. Neither opens SQLite. This folder states the contract. The executable's code remains the implementation.
+The resource those agents should call is `parabok` on `PATH`, or the `parabok mcp` server if the session already registered it. Both speak JSON. The agent never opens SQLite directly (`parabok` owns `.parabok/graph.sqlite`, and `parabok mcp` delegates each call to a `parabok` subprocess). This folder states the contract. The executable's code remains the implementation.
