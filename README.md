@@ -176,7 +176,7 @@ Let agents work in parallel without colliding. Use container-use. Each agent get
 
 Keep Git for the decision. Use Parabok when the abandoned attempts should stay out of the branch history. Use container-use when you want those attempts as branches you can check out, and you are willing to have the agent's commits until you merge or apply.
 
-Need both. An agent can try things inside a container-use environment. The attempt you want to remember — the belief, the numbers, and whether it still competes — is an Parabok record of the files you keep. The container explains how the run was isolated. Parabok explains what the run was claiming and how it measured.
+Need both. An agent can try things inside a container-use environment. The attempt you want to remember — the belief, the numbers, and whether it still competes — is a Parabok record of the files you keep. The container explains how the run was isolated. Parabok explains what the run was claiming and how it measured.
 
 ## License
 
