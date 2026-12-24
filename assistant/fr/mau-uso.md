@@ -10,7 +10,7 @@ Voici les façons dont le registre cesse de dire ce qu'il dit. Les essais ratés
 - Utiliser `spend` comme budget, métrique de frontière ou verrou de `record`. Inventer un nombre de jetons.
 - Croire que le dernier `score` efface le précédent, ou mélanger `tests_passed` d'un essai avec `latency_ms` d'un autre.
 - Lire `.gitignore` comme la politique du parcours. La politique explicite est `.parabokignore`.
-- Un hardlink entre arbres. Un symlink dans le dossier semé.
+- Un hardlink entre arbres (non détecté par le parcours). Un symlink dans le dossier semé.
 - `promote` comme un merge, ou `push`/`fetch` en attendant un checkout de l'autre côté.
 - Montrer un hash, une arête ou « left/right » à la personne. La phrase est la prémisse et celle qui reste.
 - Coller toutes les causes dans un seul besoin de campagne quand le graphe a plus d'une cause.

@@ -55,7 +55,7 @@ cargo build --release -p parabok-cli
 install -m 755 target/release/parabok ~/.local/bin/parabok
 ```
 
-Release archives, when published, are Linux x86_64, Linux arm64, macOS Apple Silicon and macOS x86_64 (`.tar.gz`), plus Windows x86_64 (`.zip`). Each archive contains the binary and `LICENSE`. `SHA256SUMS` lists every archive; verify a download with `sha256sum -c SHA256SUMS`.
+Release archives, when published, are Linux x86_64, Linux arm64, macOS Apple Silicon and macOS x86_64 (`.tar.gz`), plus Windows x86_64 (`.zip`). Each archive contains the binary and `LICENSE`. `SHA256SUMS` lists every archive; verify a download with `sha256sum --ignore-missing -c SHA256SUMS`.
 
 The default output is JSON. Add `--format text` when you want sentences. Human sentences follow the computer locale (`LC_ALL`, then `LC_MESSAGES`, then `LANG`). English is the fallback. These four JSON status values do not change with language: `on_frontier`, `superseded`, `rejected`, `unmeasured`.
 
@@ -81,7 +81,7 @@ Keep `.parabok/` on a local disk. A store on a network folder, or in a Dropbox, 
 
 An agent reads the campaign with `parabok context --view summary` (the MCP `context` tool answers that way by default): the frontier, the dead ends with their reasons, what still lacks a number, and `next`. It costs under 3 KB at 30 hypotheses where the full map costs 19 KB, and it stays bounded as the campaign grows. `--view tree` is one table of every hypothesis with its parent and who beat it; `--view full` is the whole map. Ids are short (12 hex or more, always resolvable); `--ids full` gives 64 hex. A table declares its `cols` once and sends one array per row; `n` is its true length and `omitted` the rows cut by `--limit`.
 
-Every write (`record`, `score`, `reject`) answers with `status`, and with `next`: the one call that moves the campaign forward, for example `{"do":"score","variant":ID,"metrics":[...]}` or `{"do":"record","parent":ID}`. `score` also says `entered` (the frontier now holds this hypothesis) and `beat` (the ids it pushed off the frontier). Follow `next` instead of reading the campaign again; a replayed `score` reports no change.
+Every write (`record`, `score`, `reject`) answers with `status`, and with `next`: a JSON array with the next step that moves the campaign forward (empty when no step applies), for example `[{"do":"score","variant":ID,"metrics":[...]}]` or `[{"do":"record","parent":ID}]`. `score` also says `entered` (the frontier now holds this hypothesis) and, when it superseded one or more frontier hypotheses, `beat` (the ids it pushed off the frontier). Follow `next` instead of reading the campaign again; a replayed `score` reports no change.
 
 `score --from-trace FILE` (or `-` for stdin) reads a `tlcrs.trace.v1` file written by `tlc-rs --tlcrs-trace-json=FILE` and derives `violations` (0 or 1), `proof` (0 or 1), `dead_actions` and `states`; it keeps the ones the campaign declares and may be combined with `--metric` for the rest. Without `--key` the key is `tlc:` plus a hash of the verdict, so reading the same result twice is a `duplicate`. A run that did not decide the claim (`CONFIG_ERROR`, `SYNTAX_OR_SEMA_ERROR`) is refused with `context.field`. Parabok never runs tlc-rs.
 
@@ -100,7 +100,7 @@ Every write (`record`, `score`, `reject`) answers with `status`, and with `next`
 }
 ```
 
-Call the tool `assistant` first, with an optional argument `part`. The other tools are the CLI verbs. Pass `repo` when the campaign is not in the server's current directory. `tui`, `web`, `serve`, `obsidian` and `mcp` are for a person: they are not listed and they refuse under MCP. Every input schema is closed. An unknown field, a wrong type, a value outside the choices or a missing required argument fails with `invalid_arguments` and `context.field`; the error never carries command-line parser text. A result comes as text and as `structuredContent` (an array is wrapped as `{"items": [...]}`), the read tools publish an `outputSchema`, and every tool carries `readOnlyHint`, `destructiveHint`, `idempotentHint` and `openWorldHint`.
+Call the tool `assistant` first, with an optional argument `part`. The other tools are the CLI verbs. Pass `repo` when the campaign is not in the server's current directory. `tui`, `web`, `serve`, `obsidian`, `mcp` and `setup` are for a person: they are not listed and they refuse under MCP. Every input schema is closed. An unknown field, a wrong type, a value outside the choices or a missing required argument fails with `invalid_arguments` and `context.field`; the error never carries command-line parser text. A result comes as text and as `structuredContent` (an array is wrapped as `{"items": [...]}`), the read tools publish an `outputSchema`, and every tool carries `readOnlyHint`, `destructiveHint`, `idempotentHint` and `openWorldHint`.
 
 The server also offers the prompt `research_loop` (`prompts/list`, `prompts/get`, optional argument `campaign`). A runner can list it as a ready command. Its text is the `como-usar` and `boas-praticas` documents of `parabok assistant`, in the language of the computer, so there is no second copy to keep.
 
@@ -123,7 +123,7 @@ parabok --format text campaign create integral \
   --metric evaluations:lower
 ```
 
-A name is one token: letters, digits, and `_`.
+A campaign name is 1 to 64 characters of `A-Za-z0-9._-`.
 
 `seed` saves the first version of the files and the sentence that says what you believe. A campaign has one first version. After you edit the files, `record` saves the next version and points at the one you edited.
 
@@ -147,44 +147,13 @@ parabok --format text promote --variant <id> --git <checkout>
 
 Ask `frontier` (who still competes), `why` (one attempt), `compare` (two attempts), and `recall` (find an attempt by the sentence you wrote). Do not open `.parabok/graph.sqlite`, the log, or the pack.
 
-## Parabok and container-use
-
-[container-use](https://github.com/dagger/container-use) (Dagger) gives a coding agent a sandbox and a Git branch, so the experiment does not touch your checkout. Parabok remembers the attempts, the numbers, and which one you approved for Git. One does not replace the other. Pick by what you need.
-
-container-use creates an environment: a Dagger container, a worktree, and a branch. Commands run in that container. File changes land on that branch. Operation history and container state are stored as Git notes. You inspect with `container-use log`, `diff`, and `checkout`, then accept the work with `merge` (keep the environment commits) or `apply` (stage the diff and write your own commit). A failed environment can be deleted. Several agents can run at once because each one has its own container and branch.
-
-Parabok starts with one question and one first version of the files (`seed`): what you believe, what you are assuming, what you hope to get, and the files. Later versions are `record`. The edge says what kind of step it was: `mutate` changes the files, `revert` goes back to an earlier idea, `revise_premise` changes the belief itself, `synthesize` combines two or more attempts. You then write the numbers. Git receives a commit only when you run `promote --git` for the attempt you approve.
-
-### Comparison
-
-| Question | Parabok | container-use |
-| --- | --- | --- |
-| What is one attempt? | One version of the files, the sentence that says what you believe, and how it relates to the previous version | An environment: a container plus a Git branch |
-| Where do the other attempts live? | In `.parabok`; only the approved one is materialized with `--dest` or committed with `--git` | On environment branches, with commits and Git notes |
-| What do you learn from history? | Which measurements still compete, and the reason you wrote when you decided an attempt was finished | Which commands ran, and the diff of that branch |
-| How do you discard? | `reject` with a reason, or leave the attempt off the list of what still competes | Delete the environment |
-| How does the chosen work enter your branch? | `promote --git` materializes and stages those files in an existing worktree, then creates a commit | `merge` keeps the environment commits, or `apply` stages the diff |
-| What runs the code? | You do. Parabok stores the tree and the numbers you report | The agent runs commands inside the container |
-| What isolates the run? | Nothing. The workspace is a directory you already have | The container and the worktree |
-| Who it fits | A researcher or an engineer comparing measured approaches, with or without an agent | Agents working in parallel who must not touch your checkout |
-
-### Tradeoffs, by objective
-
-You want to compare approaches by numbers. Use Parabok. A stitching pipeline, an integral rule, or a store for restaurant tickets is one question: the same numbers, several beliefs, and a list that can keep more than one attempt because each wins on a different number. container-use will keep each prototype on a branch and show the commands. It will not say which attempts still compete, and it will not store the belief next to the numbers.
-
-Let agents work in parallel without colliding. Use container-use. Each agent gets a container and a branch, you watch the log, and you merge or delete. Parabok will not start that container, will not hide the run from your working tree, and will not record the shell history.
-
-Keep Git for the decision. Use Parabok when the abandoned attempts should stay out of the branch history. Use container-use when you want those attempts as branches you can check out, and you are willing to have the agent's commits until you merge or apply.
-
-Need both. An agent can try things inside a container-use environment. The attempt you want to remember — the belief, the numbers, and whether it still competes — is a Parabok record of the files you keep. The container explains how the run was isolated. Parabok explains what the run was claiming and how it measured.
-
 ## License
 
 Parabok is released under the BSD 3-Clause License. You may use, study, modify, and distribute it, including for commercial purposes, when you keep the copyright notice, the list of conditions, and the disclaimer. See `LICENSE`.
 
 ## Case A. A mathematical problem
 
-You are integrating a smooth function on a closed interval. Two numbers matter: how far the answer is from the true value, and how many times the rule evaluates the function. Smaller is better for both. Each rule is one attempt. Git receives only the rule you approve.
+You are integrating a smooth function on a closed interval. Two numbers matter: how far the answer is from the true value, and how many times the rule evaluates the function. Smaller is better for both. Each rule is one attempt. Git receives only the rule you approve. Cases A, B, and C run inside an existing Git worktree (run `git init` first in a fresh directory before calling `promote --git .`).
 
 ```bash
 mkdir -p integral

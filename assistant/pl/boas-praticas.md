@@ -11,6 +11,6 @@ Zapisz przekonanie słowami osoby. Zostaw każdą wersję. Gorsza liczba nie kas
 - Użyj `.parabokignore` w zasianym folderze dla tego, co nie jest hipotezą. Nie licz na `.gitignore` Gita.
 - Magazyn idzie za `--repo`. Znaczniki zostają w zasianym folderze.
 - Pokaż przesłankę, status i miarę. Hash pokazuj tylko wtedy, gdy agent musi podać identyfikator innemu poleceniu.
-- `recall` jednym słowem z przesłanki, także z akcentem. Puste szukanie albo samo ze znaków przestankowych jest błędem.
+- `recall` jednym słowem z przesłanki (FTS5 `unicode61` normalizuje łacińskie znaki diakrytyczne; niełacińskie zapisuj dokładnie). Puste szukanie albo samo ze znaków przestankowych jest błędem.
 - `spend` zapisuje to, co sesja naprawdę zużyła. To nie budżet, nie miara i nie blokuje `record`.
 - Strona, TUI, VS Code i Obsidian już mówią przesłanką. Nie otwieraj SQLite ponownie, żeby „ulepszyć” podgląd.

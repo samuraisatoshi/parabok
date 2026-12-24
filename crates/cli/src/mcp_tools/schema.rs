@@ -56,6 +56,7 @@ fn property(field: &Field) -> Value {
     let mut spec = match &field.kind {
         Kind::Text => json!({"type": "string"}),
         Kind::Prefix => json!({"type": "string", "pattern": "^[0-9a-fA-F]{8,64}$"}),
+        Kind::Hash => json!({"type": "string", "pattern": "^[0-9a-fA-F]{64}$"}),
         Kind::Texts => json!({"type": "array", "items": {"type": "string"}}),
         Kind::Prefixes => {
             json!({"type": "array", "items": {"type": "string", "pattern": "^[0-9a-fA-F]{8,64}$"}})

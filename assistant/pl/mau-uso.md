@@ -10,7 +10,7 @@ To sposoby, w które zapis przestaje znaczyć to, co mówi. Nieudane wersje zost
 - Użycie `spend` jako budżetu, miary granicy albo blokady `record`. Wymyślanie liczby tokenów.
 - Wiara, że ostatni `score` kasuje poprzedni, albo mieszanie `tests_passed` jednej próby z `latency_ms` innej.
 - Czytanie `.gitignore` jako polityki skanu. Jawną polityką jest `.parabokignore`.
-- Hardlink między drzewami. Symlink w zasianym folderze.
+- Hardlink między drzewami (skan ich nie wykrywa). Symlink w zasianym folderze.
 - `promote` jako merge albo `push`/`fetch` z oczekiwaniem checkoutu po drugiej stronie.
 - Pokazywanie człowiekowi hasha, krawędzi albo „left/right”. Zdaniem jest przesłanka i to, co zostaje.
 - Sklejanie wszystkich przyczyn w jedną potrzebę kampanii, gdy graf ma więcej niż jedną przyczynę.

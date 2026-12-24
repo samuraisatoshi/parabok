@@ -4,6 +4,8 @@
 
 EXTENDS Integers, Sequences, FiniteSets, TLC
 
+R == INSTANCE ParabokRules
+
 CONSTANTS MaxTrials
 ASSUME MaxTrials \in Nat /\ MaxTrials >= 1
 
@@ -13,43 +15,18 @@ vars == <<present, origin, trials, rejected>>
 
 Variants == {"a", "b"}
 Metrics == {"m1", "m2"}
-Missing == -1
-TrialSpace == [Metrics -> {0, 1, Missing}]
+Schema == { [name |-> "m1", dir |-> "higher"],
+            [name |-> "m2", dir |-> "lower"] }
+TrialSpace == [Metrics -> {0, 1, R!Missing}]
 
-ToSet(seq) == {seq[i] : i \in DOMAIN seq}
-
-Complete(t) == \A m \in Metrics : t[m] # Missing
-
-Better(m, left, right) ==
-  IF m = "m1" THEN left > right ELSE left < right
-
-Dominates(L, R) ==
-  /\ Complete(L) /\ Complete(R)
-  /\ \A m \in Metrics : L[m] = R[m] \/ Better(m, L[m], R[m])
-  /\ \E m \in Metrics : Better(m, L[m], R[m])
-
-Submitted(v) ==
-  { t \in ToSet(trials[v]) :
-      /\ Complete(t)
-      /\ ~\E u \in ToSet(trials[v]) : Dominates(u, t) }
-
-Eligible(v) == IF v \in rejected THEN {} ELSE Submitted(v)
-
-OnFrontier(v) ==
-  /\ v \in present
-  /\ v \notin rejected
-  /\ \E t \in Eligible(v) :
-       \A w \in present \ {v} :
-         \A u \in Eligible(w) : ~Dominates(u, t)
-
-HasComplete(v) == \E t \in ToSet(trials[v]) : Complete(t)
-
-Status(v) ==
-  IF v \notin present THEN "absent"
-  ELSE IF v \in rejected THEN "rejected"
-  ELSE IF OnFrontier(v) THEN "on_frontier"
-  ELSE IF HasComplete(v) THEN "superseded"
-  ELSE "unmeasured"
+ToSet(seq) == R!ToSet(seq)
+Complete(t) == R!Complete(Schema, t)
+Dominates(L, R1) == R!Dominates(Schema, L, R1)
+Submitted(v) == R!Submitted(Schema, trials[v])
+Eligible(v) == R!Eligible(Schema, trials, rejected, v)
+OnFrontier(v) == R!OnFrontier(Schema, present, trials, rejected, v)
+HasComplete(v) == R!HasComplete(Schema, trials, v)
+Status(v) == R!Status(Schema, present, trials, rejected, v)
 
 Init ==
   /\ present = {}

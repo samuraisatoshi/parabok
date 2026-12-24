@@ -15,8 +15,8 @@ El JSON del seed trae la variante, el árbol, cuántos archivos entraron y cuál
 ## La hipótesis siguiente
 
 ```text
-parabok record --repo . --workspace ./hipotesis --parent PREFIJO --premise "el índice es un árbol" --assumption "las claves están ordenadas" --intent "búsqueda más corta" --agent researcher --edge mutate
-parabok score --repo . --key first-run --variant PREFIJO --metric tests_passed=16 --metric latency_ms=4
+parabok record --repo . --workspace ./hipotesis --parent PREFIJO_PADRE --premise "el índice es un árbol" --assumption "las claves están ordenadas" --intent "búsqueda más corta" --agent researcher --edge mutate
+parabok score --repo . --key first-run --variant PREFIJO_VARIANTE --metric tests_passed=16 --metric latency_ms=4
 ```
 
 ## Ver lo que todavía compite
@@ -31,7 +31,7 @@ parabok compare --repo . PREFIJO_A PREFIJO_B
 
 Un `why` de una hipótesis superada, sin `reject`, nombra quién ganó, la métrica y dice que el motivo no quedó registrado.
 
-## Dos mediciones de la misma hipótesis
+## Varias mediciones de la misma hipótesis
 
 ```text
 parabok score --repo . --key try-1 --variant PREFIJO --metric tests_passed=10 --metric latency_ms=10

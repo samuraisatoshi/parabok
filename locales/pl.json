@@ -215,5 +215,8 @@
   "effect_beat": "Pokonała: {ids}.",
   "next_record": "Dalej: zapisz na podstawie {id}.",
   "research_loop_intro": "Pracuj nad kampanią Parabok {campaign}. Powtarzaj tę pętlę do końca pracy: przeczytaj ją przez `context`, zapisz jedną hipotezę, zmierz ją, potem zdecyduj: odrzuć ją albo rozwijaj dalej. Stosuj kontrakt poniżej.",
-  "research_loop_intro_any": "Pracuj nad kampanią Parabok tego repozytorium. Powtarzaj tę pętlę do końca pracy: przeczytaj ją przez `context`, zapisz jedną hipotezę, zmierz ją, potem zdecyduj: odrzuć ją albo rozwijaj dalej. Stosuj kontrakt poniżej."
+  "research_loop_intro_any": "Pracuj nad kampanią Parabok tego repozytorium. Powtarzaj tę pętlę do końca pracy: przeczytaj ją przez `context`, zapisz jedną hipotezę, zmierz ją, potem zdecyduj: odrzuć ją albo rozwijaj dalej. Stosuj kontrakt poniżej.",
+  "spend_total": "kampania {campaign} liczy łącznie {total} tokenów",
+  "guide_live_heading": "W tym repozytorium teraz:",
+  "obsidian_installed": "Podgląd zainstalowany w {vault}. W Obsidian polecenie to Open Parabok."
 }

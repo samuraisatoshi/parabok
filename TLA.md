@@ -22,7 +22,7 @@ On 19 October 2026, one worker, the campaign model finished in 3 seconds: 198,19
 
 Two hypotheses, `a` and `b`. Two numbers: `m1`, where larger is better, and `m2`, where smaller is better. Each number is `0`, `1`, or missing. Missing is the integer `-1`, so TLC can compare values in one set. Each hypothesis receives at most two measurements (`MaxTrials = 2` in [ParabokFrontier.cfg](specs/frontier/ParabokFrontier.cfg)).
 
-The shared operators live in [ParabokRules.tla](specs/frontier/ParabokRules.tla). A measurement dominates another when every number is at least as good and one number is strictly better. A hypothesis offers the complete measurements that are not strictly worse than another measurement of the same hypothesis. A rejected hypothesis offers nothing.
+The shared parameterized operators live in [ParabokRules.tla](specs/frontier/ParabokRules.tla), used by [ParabokFrontier.tla](specs/frontier/ParabokFrontier.tla) and six of the seven `Example*.tla` modules (`ExampleIgnore.tla` checks ignore-rule matching separately). A measurement dominates another when every number is at least as good and one number is strictly better. A hypothesis offers the complete measurements that are not dominated by another measurement of the same hypothesis. A rejected hypothesis offers nothing.
 
 `promote` is outside the model. Materializing files with `--dest` or creating a commit with `--git` does not change who still competes.
 
@@ -45,7 +45,7 @@ flowchart TD
   score --> reject
 ```
 
-`seed` runs only while the campaign is empty. The origin does not change after that. `record` adds a hypothesis and leaves the measurements alone. `score` appends. Earlier measurements stay. `reject` adds a reason and does not delete a measurement.
+`seed` runs only while the campaign is empty. The origin does not change after that. `record` adds a hypothesis and leaves the measurements alone. `score` appends. Earlier measurements stay. `reject` adds a reason and does not delete a measurement or prevent later `record`, `score`, or `reject` steps in the model.
 
 ## Who still competes
 
@@ -57,7 +57,7 @@ flowchart TD
   present -->|no| absent["absent"]
   present -->|yes| motive{"was reject written?"}
   motive -->|yes| rejected["rejected"]
-  motive -->|no| compete{"a complete measurement still stands against every other hypothesis still in the campaign?"}
+  motive -->|no| compete{"a complete measurement still stands against every other non-rejected hypothesis?"}
   compete -->|yes| onfrontier["on_frontier"]
   compete -->|no| complete{"is there a complete measurement?"}
   complete -->|yes| superseded["superseded"]
@@ -66,7 +66,7 @@ flowchart TD
 
 A hypothesis can be rejected while it still competes. The reason is a separate act. Losing the comparison writes no reason.
 
-Inside one hypothesis, a complete measurement that is worse on every number drops out of what that hypothesis offers. The hypothesis can stay `on_frontier` because of another measurement. Two hypotheses that tie, or that win on different numbers, both stay `on_frontier`.
+Inside one hypothesis, a complete measurement that is dominated (no better on any metric and strictly worse on at least one) drops out of what that hypothesis offers. The hypothesis can stay `on_frontier` because of another measurement. Two hypotheses that tie, or that win on different numbers, both stay `on_frontier`.
 
 ## What held in every state
 
@@ -74,8 +74,8 @@ Inside one hypothesis, a complete measurement that is worse on every number drop
 - `InvRejectedOff` — a rejected hypothesis is off the frontier.
 - `InvIncompleteOff` — a measurement that still represents its hypothesis is complete.
 - `InvSameVariantDropsWorse` — a strictly worse measurement of the same hypothesis does not represent it.
-- `InvNoSingleWinner` — a tie, or a pair that wins on different numbers, leaves both `on_frontier`.
-- `InvDominatedIsSuperseded` — the hypothesis that loses every number to one that is still competing is `superseded`, and the winner stays `on_frontier`.
+- `InvNoSingleWinner` — when each hypothesis has one representative (`Cardinality(Submitted(v)) = 1 /\ Cardinality(Submitted(w)) = 1`), a tie or a pair that wins on different numbers leaves both `on_frontier`.
+- `InvDominatedIsSuperseded` — when each hypothesis has one representative (`Cardinality(Submitted(v)) = 1 /\ Cardinality(Submitted(w)) = 1`), the dominated hypothesis is `superseded`, and the winner stays `on_frontier`.
 - `InvRejectedDoesNotDominate` — once every other hypothesis is rejected or unmeasured, the one that remains is `on_frontier`.
 - `InvStatus` — `rejected`, `on_frontier`, `superseded`, and `unmeasured` match the definitions above.
 - `AppendOnly` — a measurement is never rewritten or removed.
@@ -101,4 +101,4 @@ The numbers are the ones in the README and in `parabok assistant`. Residuals in 
 
 ## Left out
 
-File hashes, the pack, the language of the sentences, the viewers, and anything about a remote. `promote --dest` materializes an approved tree; `--git` also creates a commit. Neither mode moves these states.
+File hashes, the pack, the language of the sentences, the viewers, and anything about a remote. The model is also bounded (`2` variants, `2` metrics, `MaxTrials = 2`) and omits floating-point / `-0.0` canonicalization, trial idempotency keys (`--key`), `score --from-trace`, mutable rejection reasons, DAG lineage/edge kinds, `absent` in `InvStatus`, `SKIP_DIRS`/`valid_relative` in `ExampleIgnore.tla`, `promote` frontier gate / `--force` / `promotions`, and `objects.log` locking or crash recovery. `promote --dest` materializes an approved tree; `--git` also creates a commit. Neither mode moves these states.

@@ -10,13 +10,13 @@ parabok campaign create poisk --metric tests_passed:higher --metric latency_ms:l
 parabok seed --repo . --campaign poisk --path ./gipoteza --premise "кеш помещается на диск" --assumption "диск локальный" --intent "меньше чтений" --agent researcher
 ```
 
-JSON команды seed приносит вариант, дерево, сколько файлов вошло и какие весили больше.
+JSON команды seed возвращает вариант, дерево, сколько файлов вошло и какие весили больше.
 
 ## Следующая гипотеза
 
 ```text
-parabok record --repo . --workspace ./gipoteza --parent PREFIKS --premise "индекс — это дерево" --assumption "ключи отсортированы" --intent "более короткий поиск" --agent researcher --edge mutate
-parabok score --repo . --key first-run --variant PREFIKS --metric tests_passed=16 --metric latency_ms=4
+parabok record --repo . --workspace ./gipoteza --parent PARENT_PREFIX --premise "индекс — это дерево" --assumption "ключи отсортированы" --intent "более короткий поиск" --agent researcher --edge mutate
+parabok score --repo . --key first-run --variant VARIANT_PREFIX --metric tests_passed=16 --metric latency_ms=4
 ```
 
 ## Увидеть, что ещё соревнуется
@@ -31,7 +31,7 @@ parabok compare --repo . PREFIKS_A PREFIKS_B
 
 `why` превзойдённой гипотезы без `reject` называет, кто победил, меру и говорит, что мотив не записан.
 
-## Два измерения одной гипотезы
+## Несколько измерений одной гипотезы
 
 ```text
 parabok score --repo . --key try-1 --variant PREFIKS --metric tests_passed=10 --metric latency_ms=10
