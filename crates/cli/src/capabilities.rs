@@ -24,7 +24,8 @@ pub fn document() -> (Value, String) {
         "codex",
     ];
     let transports = ["stdio", "http"];
-    let features = [
+    #[cfg_attr(any(feature = "web", feature = "tui"), allow(unused_mut))]
+    let mut features = vec![
         "capabilities",
         "doctor",
         "multi_workspace_roots",
@@ -33,6 +34,8 @@ pub fn document() -> (Value, String) {
         "export",
         "streamable_http",
     ];
+    #[cfg(not(any(feature = "web", feature = "tui")))]
+    features.push("headless");
     let value = json!({
         "name": "parabok",
         "version": version,

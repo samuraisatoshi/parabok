@@ -1,3 +1,4 @@
+#![cfg(feature = "web")]
 use std::collections::BTreeMap;
 use std::fs;
 use std::io::{Read, Write};

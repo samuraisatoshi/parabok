@@ -30,7 +30,9 @@ mod present_analysis;
 mod remote;
 mod setup;
 mod trace;
+#[cfg(feature = "web")]
 mod web;
+#[cfg(feature = "web")]
 mod web_page;
 mod wire;
 

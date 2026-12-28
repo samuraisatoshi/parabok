@@ -114,3 +114,16 @@ fn doctor_detects_corrupted_sqlite_and_truncated_object_log_read_only() {
         .unwrap();
     assert_eq!(sql_check["status"], "fail", "{report}");
 }
+
+#[cfg(not(any(feature = "web", feature = "tui")))]
+#[test]
+fn headless_build_reports_headless_feature_and_omits_web_and_tui() {
+    let body = run_json(&["capabilities"]);
+    let features = body["features"].as_array().unwrap();
+    assert!(features.iter().any(|f| f == "headless"), "{body}");
+    let cli_only = body["cli_only"].as_array().unwrap();
+    assert!(!cli_only.iter().any(|c| c == "web"), "{body}");
+    assert!(!cli_only.iter().any(|c| c == "tui"), "{body}");
+    let web = bin().arg("web").output().unwrap();
+    assert!(!web.status.success(), "headless build must omit `web`");
+}

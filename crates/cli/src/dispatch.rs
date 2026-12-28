@@ -365,6 +365,7 @@ pub fn dispatch(cli: Cli) -> Result<()> {
             let (value, text) = crate::setup::render(&done);
             emit(format, value, text);
         }
+        #[cfg(feature = "tui")]
         Command::Tui => parabok_tui::run(&from_repo(repo)?)?,
         Command::Mcp {
             http: None, ..
@@ -379,6 +380,7 @@ pub fn dispatch(cli: Cli) -> Result<()> {
             allow_remote,
             format,
         })?,
+        #[cfg(feature = "web")]
         Command::Web { bind } => crate::web::listen(repo, &bind, format)?,
         Command::Obsidian { vault } => crate::obsidian::install(format, repo, vault)?,
     }

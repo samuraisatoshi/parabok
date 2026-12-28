@@ -4,8 +4,20 @@ use crate::args::Command;
 /// Set by the MCP server on every command it runs, so a CLI-only command refuses to start under it.
 pub const MCP_ENV: &str = "PARABOK_MCP";
 
+/// Always refused by MCP, even when omitted from a headless build.
+pub const MCP_CLI_ONLY: [&str; 6] = ["tui", "web", "serve", "obsidian", "mcp", "setup"];
+
 /// The commands that take over a terminal, open a listener or install files for a person.
-pub const CLI_ONLY: [&str; 6] = ["tui", "web", "serve", "obsidian", "mcp", "setup"];
+pub const CLI_ONLY: &[&str] = &[
+    #[cfg(feature = "tui")]
+    "tui",
+    #[cfg(feature = "web")]
+    "web",
+    "serve",
+    "obsidian",
+    "mcp",
+    "setup",
+];
 
 #[derive(Debug, PartialEq, Eq)]
 pub enum Exposure {
@@ -42,11 +54,13 @@ pub fn of(command: &Command) -> Exposure {
         | Command::Assistant { .. }
         | Command::Spend { .. } => Exposure::Agent,
         Command::Serve { .. }
-        | Command::Tui
         | Command::Setup { .. }
         | Command::Mcp { .. }
-        | Command::Web { .. }
         | Command::Obsidian { .. } => Exposure::CliOnly,
+        #[cfg(feature = "tui")]
+        Command::Tui => Exposure::CliOnly,
+        #[cfg(feature = "web")]
+        Command::Web { .. } => Exposure::CliOnly,
     }
 }
 

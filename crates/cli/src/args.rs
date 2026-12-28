@@ -359,6 +359,7 @@ pub enum Command {
         dry_run: bool,
     },
     /// Open the terminal interface for a person.
+    #[cfg(feature = "tui")]
     Tui,
     /// Speak MCP on stdio or Streamable HTTP (`--http`) so an agent can call the tools.
     Mcp {
@@ -373,6 +374,7 @@ pub enum Command {
         allow_remote: bool,
     },
     /// Serve a read-only web page of the campaigns for a person.
+    #[cfg(feature = "web")]
     Web {
         /// Address and port to listen on.
         #[arg(long, default_value = "127.0.0.1:9420")]
