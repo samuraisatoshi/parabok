@@ -125,7 +125,11 @@ fn only_the_agent_commands_are_listed_and_cli_only_ones_are_refused() {
 #[test]
 fn a_cli_only_command_refuses_to_start_under_the_mcp_environment() {
     let out = Command::new(env!("CARGO_BIN_EXE_parabok"))
-        .arg("tui")
+        .arg(if cfg!(feature = "tui") {
+            "tui"
+        } else {
+            "serve"
+        })
         .env("PARABOK_MCP", "1")
         .output()
         .unwrap();

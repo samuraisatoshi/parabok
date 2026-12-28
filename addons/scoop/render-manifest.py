@@ -9,7 +9,10 @@ import sys
 TAG_RE = re.compile(r"^v([0-9]+\.[0-9]+\.[0-9]+)$")
 REPO_RE = re.compile(r"^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$")
 SHA_RE = re.compile(r"^[0-9a-f]{64}$")
-TARGET = "x86_64-pc-windows-msvc"
+TARGETS = {
+    "64bit": "x86_64-pc-windows-msvc",
+    "arm64": "aarch64-pc-windows-msvc",
+}
 
 
 def parse_sums(path: pathlib.Path) -> dict[str, str]:
@@ -26,31 +29,32 @@ def parse_sums(path: pathlib.Path) -> dict[str, str]:
 
 
 def render(repo: str, tag: str, version: str, sums: dict[str, str]) -> str:
-    asset = f"parabok-{tag}-{TARGET}.zip"
-    if asset not in sums:
-        raise ValueError(f"missing release asset in SHA256SUMS: {asset}")
     home = f"https://github.com/{repo}"
+    architecture = {}
+    auto_architecture = {}
+    for arch, target in TARGETS.items():
+        asset = f"parabok-{tag}-{target}.zip"
+        if asset not in sums:
+            raise ValueError(f"missing release asset in SHA256SUMS: {asset}")
+        architecture[arch] = {
+            "url": f"{home}/releases/download/{tag}/{asset}",
+            "hash": sums[asset],
+            "extract_dir": f"parabok-{tag}-{target}",
+        }
+        auto_architecture[arch] = {
+            "url": f"{home}/releases/download/v$version/parabok-v$version-{target}.zip",
+            "extract_dir": f"parabok-v$version-{target}",
+        }
     manifest = {
         "version": version,
         "description": "Records hypotheses, trials and the frontier of an agent's work outside Git",
         "homepage": home,
         "license": "BSD-3-Clause",
-        "architecture": {
-            "64bit": {
-                "url": f"{home}/releases/download/{tag}/{asset}",
-                "hash": sums[asset],
-                "extract_dir": f"parabok-{tag}-{TARGET}",
-            }
-        },
+        "architecture": architecture,
         "bin": "parabok.exe",
         "checkver": {"github": home},
         "autoupdate": {
-            "architecture": {
-                "64bit": {
-                    "url": f"{home}/releases/download/v$version/parabok-v$version-{TARGET}.zip",
-                    "extract_dir": f"parabok-v$version-{TARGET}",
-                }
-            },
+            "architecture": auto_architecture,
             "hash": {"url": f"{home}/releases/download/v$version/SHA256SUMS"},
         },
     }

@@ -31,7 +31,7 @@ pub fn list_tools() -> Value {
 }
 
 pub fn call(name: &str, arguments: &Value) -> Result<Outcome> {
-    if crate::exposure::CLI_ONLY.contains(&name) {
+    if crate::exposure::MCP_CLI_ONLY.contains(&name) {
         eprintln!("parabok mcp: refused `{name}`: it is CLI-only");
         let err = coded(
             &UNKNOWN_TOOL,

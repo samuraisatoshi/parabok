@@ -4,28 +4,45 @@ on:
         tags:
             - v[0-9]+.[0-9]+.[0-9]+
             - v[0-9]+.[0-9]+.[0-9]+-rc[0-9]+
+    workflow_dispatch: {}
 jobs:
     preflight:
         name: preflight
         permissions:
             contents: read
-        runs-on: ubuntu-latest
+        runs-on: ubuntu-22.04
         outputs:
-            notes: ${{ steps.check.outputs.notes }}
-            prerelease: ${{ steps.check.outputs.prerelease }}
+            tag: ${{ steps.check_push.outputs.tag || steps.check_dispatch.outputs.tag }}
+            notes: ${{ steps.check_push.outputs.notes || steps.check_dispatch.outputs.notes }}
+            prerelease: ${{ steps.check_push.outputs.prerelease || steps.check_dispatch.outputs.prerelease }}
         steps:
             - uses: actions/checkout@v4
               with:
                 fetch-depth: "0"
             - name: 'Preflight: tag, version, notes and branch'
-              id: check
-              run: .github/scripts/release-preflight.sh
+              if: github.event_name == 'push'
+              id: check_push
+              run: |
+                .github/scripts/release-preflight.sh
+                echo "tag=${GITHUB_REF_NAME}" >> "$GITHUB_OUTPUT"
+            - name: 'Preflight: dry-run dispatch metadata'
+              if: github.event_name == 'workflow_dispatch'
+              id: check_dispatch
+              run: |
+                ver="$(awk -F'"' '/^version = /{print $2; exit}' Cargo.toml)"
+                {
+                  echo "tag=v${ver}"
+                  echo "notes="
+                  echo "prerelease=true"
+                } >> "$GITHUB_OUTPUT"
     build:
         name: ${{ matrix.target }}
         needs: preflight
         permissions:
             contents: read
         runs-on: ${{ matrix.os }}
+        env:
+            RELEASE_TAG: ${{ needs.preflight.outputs.tag }}
         steps:
             - name: Keep LF line endings
               if: runner.os == 'Windows'
@@ -34,16 +51,50 @@ jobs:
             - uses: dtolnay/rust-toolchain@stable
               with:
                 targets: ${{ matrix.target }}
+            - name: Install musl-tools
+              if: matrix.kind == 'musl-native'
+              run: sudo apt-get update && sudo apt-get install -y musl-tools
+            - name: Set up Zig
+              if: matrix.kind == 'zigbuild'
+              uses: mlugg/setup-zig@v1
+              with:
+                version: 0.14.0
+            - name: Install cargo-zigbuild
+              if: matrix.kind == 'zigbuild'
+              uses: taiki-e/install-action@cargo-zigbuild
+            - name: Install qemu-user-static
+              if: matrix.kind == 'zigbuild'
+              run: sudo apt-get update && sudo apt-get install -y qemu-user-static
             - name: Test
-              if: matrix.native
+              if: matrix.run_tests
               run: cargo test --workspace --locked
-            - name: Build
+            - name: Build (native)
+              if: matrix.kind == 'native'
               run: cargo build --locked --release -p parabok-cli --target ${{ matrix.target }}
+            - name: Build (musl static)
+              if: matrix.kind == 'musl-native'
+              env:
+                CC_x86_64_unknown_linux_musl: musl-gcc
+                CC_aarch64_unknown_linux_musl: musl-gcc
+                RUSTFLAGS: -C target-feature=+crt-static
+              run: cargo build --locked --release -p parabok-cli --target ${{ matrix.target }}
+            - name: Build (zigbuild static)
+              if: matrix.kind == 'zigbuild'
+              env:
+                RUSTFLAGS: -C target-feature=+crt-static
+              run: cargo zigbuild --locked --release -p parabok-cli --target ${{ matrix.target }}
+            - name: Verify static linkage
+              if: matrix.kind == 'musl-native' || matrix.kind == 'zigbuild'
+              run: |
+                bin="target/${{ matrix.target }}/release/parabok"
+                info="$(file "$bin")"
+                echo "$info"
+                echo "$info" | grep -E 'statically linked|static-pie linked'
             - name: Package
               if: runner.os != 'Windows'
               run: |
-                name="parabok-${GITHUB_REF_NAME}-${{ matrix.target }}"
-                mkdir "$name"
+                name="parabok-${RELEASE_TAG}-${{ matrix.target }}"
+                mkdir -p "$name"
                 cp "target/${{ matrix.target }}/release/parabok" "$name/parabok"
                 cp LICENSE "$name/LICENSE"
                 chmod 755 "$name/parabok"
@@ -52,15 +103,51 @@ jobs:
               if: runner.os == 'Windows'
               shell: pwsh
               run: |
-                $name = "parabok-$env:GITHUB_REF_NAME-${{ matrix.target }}"
+                $name = "parabok-$env:RELEASE_TAG-${{ matrix.target }}"
                 New-Item -ItemType Directory -Path $name | Out-Null
                 Copy-Item "target/${{ matrix.target }}/release/parabok.exe" "$name/parabok.exe"
                 Copy-Item LICENSE "$name/LICENSE"
                 Compress-Archive -Path $name -DestinationPath "$name.zip"
             - name: Smoke test the archive
-              if: matrix.native
+              if: matrix.run_smoke
               shell: bash
-              run: .github/scripts/smoke-archive.sh "$GITHUB_REF_NAME" "${{ matrix.target }}"
+              env:
+                SMOKE_RUNNER: ${{ matrix.smoke_runner }}
+              run: .github/scripts/smoke-archive.sh "$RELEASE_TAG" "${{ matrix.target }}"
+            - name: Build headless (musl static)
+              if: matrix.build_headless && matrix.kind == 'musl-native'
+              env:
+                CC_x86_64_unknown_linux_musl: musl-gcc
+                CC_aarch64_unknown_linux_musl: musl-gcc
+                RUSTFLAGS: -C target-feature=+crt-static
+              run: cargo build --locked --release -p parabok-cli --no-default-features --target ${{ matrix.target }}
+            - name: Build headless (zigbuild static)
+              if: matrix.build_headless && matrix.kind == 'zigbuild'
+              env:
+                RUSTFLAGS: -C target-feature=+crt-static
+              run: cargo zigbuild --locked --release -p parabok-cli --no-default-features --target ${{ matrix.target }}
+            - name: Verify headless static linkage
+              if: matrix.build_headless
+              run: |
+                bin="target/${{ matrix.target }}/release/parabok"
+                info="$(file "$bin")"
+                echo "$info"
+                echo "$info" | grep -E 'statically linked|static-pie linked'
+            - name: Package headless
+              if: matrix.build_headless
+              run: |
+                name="parabok-${RELEASE_TAG}-${{ matrix.target }}-headless"
+                mkdir -p "$name"
+                cp "target/${{ matrix.target }}/release/parabok" "$name/parabok"
+                cp LICENSE "$name/LICENSE"
+                chmod 755 "$name/parabok"
+                tar -czf "$name.tar.gz" "$name"
+            - name: Smoke test the headless archive
+              if: matrix.build_headless
+              shell: bash
+              env:
+                SMOKE_RUNNER: ${{ matrix.smoke_runner }}
+              run: .github/scripts/smoke-archive.sh "$RELEASE_TAG" "${{ matrix.target }}-headless"
             - uses: actions/upload-artifact@v4
               with:
                 name: ${{ matrix.target }}
@@ -71,27 +158,77 @@ jobs:
             fail-fast: false
             matrix:
                 include:
-                    - os: ubuntu-latest
+                    - os: ubuntu-22.04
                       target: x86_64-unknown-linux-gnu
-                      native: true
-                    - os: ubuntu-24.04-arm
+                      kind: native
+                      run_tests: true
+                      run_smoke: true
+                      smoke_runner: ""
+                      build_headless: false
+                    - os: ubuntu-22.04-arm
                       target: aarch64-unknown-linux-gnu
-                      native: true
+                      kind: native
+                      run_tests: true
+                      run_smoke: true
+                      smoke_runner: ""
+                      build_headless: false
+                    - os: ubuntu-22.04
+                      target: x86_64-unknown-linux-musl
+                      kind: musl-native
+                      run_tests: false
+                      run_smoke: true
+                      smoke_runner: ""
+                      build_headless: true
+                    - os: ubuntu-22.04-arm
+                      target: aarch64-unknown-linux-musl
+                      kind: musl-native
+                      run_tests: false
+                      run_smoke: true
+                      smoke_runner: ""
+                      build_headless: true
+                    - os: ubuntu-22.04
+                      target: armv7-unknown-linux-musleabihf
+                      kind: zigbuild
+                      run_tests: false
+                      run_smoke: true
+                      smoke_runner: qemu-arm-static
+                      build_headless: true
                     - os: macos-latest
                       target: aarch64-apple-darwin
-                      native: true
+                      kind: native
+                      run_tests: true
+                      run_smoke: true
+                      smoke_runner: ""
+                      build_headless: false
                     - os: macos-latest
                       target: x86_64-apple-darwin
-                      native: false
+                      kind: native
+                      run_tests: false
+                      run_smoke: false
+                      smoke_runner: ""
+                      build_headless: false
                     - os: windows-latest
                       target: x86_64-pc-windows-msvc
-                      native: true
+                      kind: native
+                      run_tests: true
+                      run_smoke: true
+                      smoke_runner: ""
+                      build_headless: false
+                    - os: windows-11-arm
+                      target: aarch64-pc-windows-msvc
+                      kind: native
+                      run_tests: true
+                      run_smoke: true
+                      smoke_runner: ""
+                      build_headless: false
     publish:
         name: publish
         needs: [preflight, build]
         permissions:
             contents: write
-        runs-on: ubuntu-latest
+        runs-on: ubuntu-22.04
+        env:
+            RELEASE_TAG: ${{ needs.preflight.outputs.tag }}
         steps:
             - uses: actions/checkout@v4
             - uses: actions/download-artifact@v4
@@ -100,13 +237,57 @@ jobs:
                 path: dist
                 pattern: '*'
             - name: Checksums
-              run: .github/scripts/release-checksums.sh dist "$GITHUB_REF_NAME"
+              run: .github/scripts/release-checksums.sh dist "$RELEASE_TAG"
             - uses: softprops/action-gh-release@v2
+              if: github.event_name == 'push'
               with:
                 body_path: ${{ needs.preflight.outputs.notes }}
                 files: |
                     dist/*.tar.gz
                     dist/*.zip
                     dist/SHA256SUMS
-                name: Parabok ${{ github.ref_name }}
+                    addons/cloud/install.sh
+                name: Parabok ${{ needs.preflight.outputs.tag }}
                 prerelease: ${{ needs.preflight.outputs.prerelease == 'true' }}
+    publish-oci:
+        name: publish-oci
+        needs: [preflight, build]
+        if: github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && needs.preflight.outputs.prerelease == 'false')
+        permissions:
+            contents: read
+            packages: write
+        runs-on: ubuntu-22.04
+        env:
+            RELEASE_TAG: ${{ needs.preflight.outputs.tag }}
+        steps:
+            - uses: actions/checkout@v4
+            - uses: actions/download-artifact@v4
+              with:
+                merge-multiple: true
+                path: dist
+                pattern: '*-unknown-linux-musl'
+            - name: Prepare OCI build context
+              run: |
+                mkdir -p oci-ctx/linux/amd64 oci-ctx/linux/arm64 tmp-oci
+                tar -xzf "dist/parabok-${RELEASE_TAG}-x86_64-unknown-linux-musl-headless.tar.gz" -C tmp-oci
+                tar -xzf "dist/parabok-${RELEASE_TAG}-aarch64-unknown-linux-musl-headless.tar.gz" -C tmp-oci
+                cp "tmp-oci/parabok-${RELEASE_TAG}-x86_64-unknown-linux-musl-headless/parabok" oci-ctx/linux/amd64/parabok
+                cp "tmp-oci/parabok-${RELEASE_TAG}-aarch64-unknown-linux-musl-headless/parabok" oci-ctx/linux/arm64/parabok
+                chmod 755 oci-ctx/linux/amd64/parabok oci-ctx/linux/arm64/parabok
+                cp LICENSE oci-ctx/LICENSE
+            - uses: docker/setup-buildx-action@v3
+            - uses: docker/login-action@v3
+              if: github.event_name == 'push' && needs.preflight.outputs.prerelease == 'false'
+              with:
+                registry: ghcr.io
+                username: ${{ github.actor }}
+                password: ${{ secrets.GITHUB_TOKEN }}
+            - uses: docker/build-push-action@v6
+              with:
+                context: oci-ctx
+                file: addons/cloud/Dockerfile
+                platforms: linux/amd64,linux/arm64
+                push: ${{ github.event_name == 'push' && needs.preflight.outputs.prerelease == 'false' }}
+                tags: |
+                    ghcr.io/samuraisatoshi/parabok:${{ needs.preflight.outputs.tag }}
+                    ghcr.io/samuraisatoshi/parabok:latest

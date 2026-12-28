@@ -55,7 +55,9 @@ cargo build --release -p parabok-cli
 install -m 755 target/release/parabok ~/.local/bin/parabok
 ```
 
-Os arquivos de release, quando publicados, são Linux x86_64, Linux arm64, macOS Apple Silicon e macOS x86_64 (`.tar.gz`), mais Windows x86_64 (`.zip`). Cada arquivo traz o binário e o `LICENSE`. O `SHA256SUMS` lista todos os arquivos; confira um download com `sha256sum --ignore-missing -c SHA256SUMS`.
+Os arquivos de release, quando publicados, cobrem nove targets base: Linux `x86_64` e `arm64` (`gnu` com glibc >= 2.35 e `musl` estático), Raspberry Pi 32-bit `armv7` (`musl` estático), macOS Apple Silicon e `x86_64` (`.tar.gz`), mais Windows `x86_64` e `arm64` (`.zip`). Três arquivos adicionais `-headless` em `musl` estático (`x86_64`, `aarch64`, `armv7`) omitem o servidor `web`, a interface web e a `tui` para VMs de agentes em nuvem e Raspberry Pi. Cada arquivo traz o binário e o `LICENSE`. O `SHA256SUMS` lista os 12 arquivos; confira um download com `sha256sum --ignore-missing -c SHA256SUMS`.
+
+Para VMs de agentes em nuvem (Gemini/Antigravity, GrokBot, Claude Code Web, Codex, Cursor, Copilot), containers e Raspberry Pi, use o instalador sem `sudo` (`install.sh`) ou `ghcr.io/samuraisatoshi/parabok:latest` (`linux/amd64` e `linux/arm64`, `FROM scratch` com o binário headless estático). Veja [docs/cloud-agents.md](docs/cloud-agents.md).
 
 A saída padrão é JSON. Use `--format text` quando quiser frases. As frases seguem o idioma do computador (`LC_ALL`, depois `LC_MESSAGES`, depois `LANG`). O inglês é o recurso quando o idioma não é identificado. Estes quatro valores de status no JSON não dependem do idioma: `on_frontier`, `superseded`, `rejected`, `unmeasured`.
 

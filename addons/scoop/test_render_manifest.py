@@ -11,8 +11,10 @@ import unittest
 
 SCRIPT = pathlib.Path(__file__).with_name("render-manifest.py")
 TAG = "v0.2.0"
-ZIP = f"parabok-{TAG}-x86_64-pc-windows-msvc.zip"
-DIGEST = f"{7:064x}"
+ZIP_X64 = f"parabok-{TAG}-x86_64-pc-windows-msvc.zip"
+ZIP_ARM64 = f"parabok-{TAG}-aarch64-pc-windows-msvc.zip"
+DIGEST_X64 = f"{7:064x}"
+DIGEST_ARM64 = f"{8:064x}"
 
 
 class RenderManifest(unittest.TestCase):
@@ -20,10 +22,12 @@ class RenderManifest(unittest.TestCase):
         self.dir = pathlib.Path(tempfile.mkdtemp())
         self.addCleanup(shutil.rmtree, self.dir)
 
-    def sums(self, with_zip=True, extra="") -> pathlib.Path:
+    def sums(self, with_x64=True, with_arm64=True, extra="") -> pathlib.Path:
         lines = [f"{1:064x}  parabok-{TAG}-x86_64-unknown-linux-gnu.tar.gz"]
-        if with_zip:
-            lines.append(f"{DIGEST}  {ZIP}")
+        if with_x64:
+            lines.append(f"{DIGEST_X64}  {ZIP_X64}")
+        if with_arm64:
+            lines.append(f"{DIGEST_ARM64}  {ZIP_ARM64}")
         path = self.dir / "SHA256SUMS"
         path.write_text("\n".join(lines) + "\n" + extra, encoding="utf-8")
         return path
@@ -37,24 +41,31 @@ class RenderManifest(unittest.TestCase):
         )
         return proc, out
 
-    def test_renders_the_windows_zip_with_its_digest(self) -> None:
+    def test_renders_both_windows_zips_with_their_digests(self) -> None:
         proc, out = self.run_script(self.sums())
         self.assertEqual(proc.returncode, 0, proc.stderr)
         manifest = json.loads(out.read_text(encoding="utf-8"))
-        arch = manifest["architecture"]["64bit"]
         self.assertEqual(manifest["version"], "0.2.0")
-        self.assertEqual(arch["url"], f"https://github.com/samuraisatoshi/parabok/releases/download/{TAG}/{ZIP}")
-        self.assertEqual(arch["hash"], DIGEST)
-        self.assertEqual(arch["extract_dir"], f"parabok-{TAG}-x86_64-pc-windows-msvc")
         self.assertEqual(manifest["bin"], "parabok.exe")
+        x64 = manifest["architecture"]["64bit"]
+        self.assertEqual(x64["url"], f"https://github.com/samuraisatoshi/parabok/releases/download/{TAG}/{ZIP_X64}")
+        self.assertEqual(x64["hash"], DIGEST_X64)
+        self.assertEqual(x64["extract_dir"], f"parabok-{TAG}-x86_64-pc-windows-msvc")
+        arm = manifest["architecture"]["arm64"]
+        self.assertEqual(arm["url"], f"https://github.com/samuraisatoshi/parabok/releases/download/{TAG}/{ZIP_ARM64}")
+        self.assertEqual(arm["hash"], DIGEST_ARM64)
+        self.assertEqual(arm["extract_dir"], f"parabok-{TAG}-aarch64-pc-windows-msvc")
 
     def test_autoupdate_mirrors_the_release_layout(self) -> None:
         proc, out = self.run_script(self.sums())
         self.assertEqual(proc.returncode, 0, proc.stderr)
         auto = json.loads(out.read_text(encoding="utf-8"))["autoupdate"]
-        arch = auto["architecture"]["64bit"]
-        self.assertTrue(arch["url"].endswith("/v$version/parabok-v$version-x86_64-pc-windows-msvc.zip"))
-        self.assertEqual(arch["extract_dir"], "parabok-v$version-x86_64-pc-windows-msvc")
+        x64 = auto["architecture"]["64bit"]
+        self.assertTrue(x64["url"].endswith("/v$version/parabok-v$version-x86_64-pc-windows-msvc.zip"))
+        self.assertEqual(x64["extract_dir"], "parabok-v$version-x86_64-pc-windows-msvc")
+        arm = auto["architecture"]["arm64"]
+        self.assertTrue(arm["url"].endswith("/v$version/parabok-v$version-aarch64-pc-windows-msvc.zip"))
+        self.assertEqual(arm["extract_dir"], "parabok-v$version-aarch64-pc-windows-msvc")
         self.assertTrue(auto["hash"]["url"].endswith("/v$version/SHA256SUMS"))
 
     def test_passes_the_bucket_audit_rules(self) -> None:
@@ -63,14 +74,22 @@ class RenderManifest(unittest.TestCase):
         text = out.read_text(encoding="utf-8")
         for url in re.findall(r'"url":\s*"([^"]+)"', text):
             self.assertTrue(url.startswith("https://github.com/samuraisatoshi/"), url)
-        self.assertRegex(json.loads(text)["architecture"]["64bit"]["hash"], r"^[0-9a-f]{64}$")
+        parsed = json.loads(text)
+        for arch in ("64bit", "arm64"):
+            self.assertRegex(parsed["architecture"][arch]["hash"], r"^[0-9a-f]{64}$")
         for field in ("installer", "uninstaller", "pre_install", "post_install", "pre_uninstall", "post_uninstall"):
             self.assertNotIn(field, text)
 
-    def test_missing_zip_fails_with_a_named_error_and_writes_nothing(self) -> None:
-        proc, out = self.run_script(self.sums(with_zip=False))
+    def test_missing_x64_zip_fails_with_a_named_error_and_writes_nothing(self) -> None:
+        proc, out = self.run_script(self.sums(with_x64=False))
         self.assertNotEqual(proc.returncode, 0)
-        self.assertIn(ZIP, proc.stderr)
+        self.assertIn(ZIP_X64, proc.stderr)
+        self.assertFalse(out.exists())
+
+    def test_missing_arm64_zip_fails_with_a_named_error_and_writes_nothing(self) -> None:
+        proc, out = self.run_script(self.sums(with_arm64=False))
+        self.assertNotEqual(proc.returncode, 0)
+        self.assertIn(ZIP_ARM64, proc.stderr)
         self.assertFalse(out.exists())
 
     def test_release_candidate_tag_is_refused(self) -> None:
