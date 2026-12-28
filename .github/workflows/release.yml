@@ -12,22 +12,22 @@ jobs:
             contents: read
         runs-on: ubuntu-22.04
         outputs:
-            tag: ${{ steps.check.outputs.tag }}
-            notes: ${{ steps.check.outputs.notes }}
-            prerelease: ${{ steps.check.outputs.prerelease }}
+            tag: ${{ steps.check_push.outputs.tag || steps.check_dispatch.outputs.tag }}
+            notes: ${{ steps.check_push.outputs.notes || steps.check_dispatch.outputs.notes }}
+            prerelease: ${{ steps.check_push.outputs.prerelease || steps.check_dispatch.outputs.prerelease }}
         steps:
             - uses: actions/checkout@v4
               with:
                 fetch-depth: "0"
             - name: 'Preflight: tag, version, notes and branch'
               if: github.event_name == 'push'
-              id: check
+              id: check_push
               run: |
                 .github/scripts/release-preflight.sh
                 echo "tag=${GITHUB_REF_NAME}" >> "$GITHUB_OUTPUT"
             - name: 'Preflight: dry-run dispatch metadata'
               if: github.event_name == 'workflow_dispatch'
-              id: check
+              id: check_dispatch
               run: |
                 ver="$(awk -F'"' '/^version = /{print $2; exit}' Cargo.toml)"
                 {
