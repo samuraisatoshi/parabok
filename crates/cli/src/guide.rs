@@ -1,27 +1,29 @@
 use serde_json::{Value, json};
 
 pub fn document() -> (Value, String) {
+    let mut commands = vec![
+        json!({"name": "context", "when": parabok_text::tr("when_context")}),
+        json!({"name": "guide", "when": parabok_text::tr("when_guide")}),
+        json!({"name": "assistant", "when": parabok_text::tr("when_assistant")}),
+        json!({"name": "frontier", "when": parabok_text::tr("when_frontier")}),
+        json!({"name": "why", "when": parabok_text::tr("when_why")}),
+        json!({"name": "recall", "when": parabok_text::tr("when_recall")}),
+        json!({"name": "seed", "when": parabok_text::tr("when_seed")}),
+        json!({"name": "record", "when": parabok_text::tr("when_record")}),
+        json!({"name": "score", "when": parabok_text::tr("when_score")}),
+        json!({"name": "reject", "when": parabok_text::tr("when_reject")}),
+        json!({"name": "spend", "when": parabok_text::tr("when_spend")}),
+        json!({"name": "compare", "when": parabok_text::tr("when_compare")}),
+    ];
+    #[cfg(feature = "web")]
+    commands.push(json!({"name": "web", "when": parabok_text::tr("when_web")}));
+    commands.push(json!({"name": "obsidian", "when": parabok_text::tr("when_obsidian")}));
     let value = json!({
         "tool": "parabok",
         "read_first": "context --view summary",
         "assistant": parabok_text::tr("assistant_pack"),
         "example": parabok_text::tr("guide_example"),
-        "commands": [
-            {"name": "context", "when": parabok_text::tr("when_context")},
-            {"name": "guide", "when": parabok_text::tr("when_guide")},
-            {"name": "assistant", "when": parabok_text::tr("when_assistant")},
-            {"name": "frontier", "when": parabok_text::tr("when_frontier")},
-            {"name": "why", "when": parabok_text::tr("when_why")},
-            {"name": "recall", "when": parabok_text::tr("when_recall")},
-            {"name": "seed", "when": parabok_text::tr("when_seed")},
-            {"name": "record", "when": parabok_text::tr("when_record")},
-            {"name": "score", "when": parabok_text::tr("when_score")},
-            {"name": "reject", "when": parabok_text::tr("when_reject")},
-            {"name": "spend", "when": parabok_text::tr("when_spend")},
-            {"name": "compare", "when": parabok_text::tr("when_compare")},
-            {"name": "web", "when": parabok_text::tr("when_web")},
-            {"name": "obsidian", "when": parabok_text::tr("when_obsidian")}
-        ],
+        "commands": commands,
         "status": {
             "on_frontier": parabok_text::tr("status_frontier_why"),
             "superseded": parabok_text::tr("status_beaten_why"),

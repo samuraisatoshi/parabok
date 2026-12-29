@@ -1,0 +1,115 @@
+{
+  "title": "Parabok — Hypothesis Graph & Pareto Frontier Outside Git",
+  "lang": "en-US",
+  "model": "phonon",
+  "voice": "Spencer",
+  "beat_gap_s": 0.40,
+  "chapter_gap_s": 1.00,
+  "intro_duration_s": 6.5,
+  "beats": [
+    {
+      "id": "01_01_git_pollution",
+      "chapter": 1,
+      "chapter_title": "The Real Problem",
+      "beat_title": "The Git Log Graveyard",
+      "caption_text": "A coding agent explores dozens of variations before landing one clean fix. Dumping every failed attempt into Git spawns zombie branches, pollutes `git log`, and poisons the next LLM's context window with broken assumptions. A commit keeps the winner—and erases everything else.",
+      "tts_text": "A coding agent explores dozens of variations before landing one clean fix. Dumping every failed attempt into Git spawns zombie branches, pollutes git log, and poisons the next L L M's context window with broken assumptions. A commit keeps the winner, and erases everything else."
+    },
+    {
+      "id": "01_02_anthropic_scion",
+      "chapter": 1,
+      "chapter_title": "The Real Problem",
+      "beat_title": "October 2026: When Agents Broke Git",
+      "caption_text": "On October 13, 2026, Anthropic published how coding agents outgrew Git and unveiled Scion: they reported their monorepo surged from 2,500 to 30,401 merges per day, nearly 100 GB of history, and 25 million daily checkouts—scale classic Git was never built to survive.",
+      "tts_text": "On October thirteenth, twenty twenty-six, Anthropic published how coding agents outgrew Git and unveiled Scion: Anthropic reported their mono repo surged from two thousand five hundred to thirty thousand four hundred and one merges per day, nearly one hundred gigabytes of history, and twenty-five million daily checkouts."
+    },
+    {
+      "id": "01_03_missing_layer",
+      "chapter": 1,
+      "chapter_title": "The Real Problem",
+      "beat_title": "What Scion Still Leaves Unsolved",
+      "caption_text": "Scion solves monorepo scale—with sparse checkouts and 19 ms `status` reported by Anthropic. But neither Git nor Scion knows which hypotheses still compete, what metrics each attempt scored, or why a dead end was rejected. There's a missing layer before history.",
+      "tts_text": "Scion solves mono repo scale, with sparse checkouts and nineteen-millisecond status reported by Anthropic. But neither Git nor Scion knows which hypotheses still compete, what metrics each attempt scored, or why a dead end was rejected. There is a missing layer before history."
+    },
+    {
+      "id": "02_01_etymology_planes",
+      "chapter": 2,
+      "chapter_title": "The Parabok Idea",
+      "beat_title": "Parabok: Exploration Plane vs. Integration Plane",
+      "caption_text": "Meet Parabok. From Old Tupi, *parabok* means to select—to sift the good from the flawed. It splits your workflow into two planes: Parabok owns the Exploration Plane for agents; Git—or Scion—stays on the Integration Plane, receiving only approved trees.",
+      "tts_text": "Meet pah-rah-bock. From Old Tupi, pah-rah-bock means to select, to sift the good from the flawed. It splits your workflow into two planes: pah-rah-bock owns the Exploration Plane for agents; Git, or Scion, stays on the Integration Plane, receiving only approved trees."
+    },
+    {
+      "id": "02_02_merkle_graph",
+      "chapter": 2,
+      "chapter_title": "The Parabok Idea",
+      "beat_title": "A Local BLAKE3 Merkle Graph Outside Git",
+      "caption_text": "Everything lives locally in `.parabok/`, outside `.git/`, backed by an append-only log and SQLite index. Every attempt is a first-class hypothesis: premise, assumptions, intent, lineage, and a BLAKE3 Merkle tree that deduplicates shared files. Mutating or revising a premise gets its own identity—without touching a single commit.",
+      "tts_text": "Everything lives locally in dot pah-rah-bock, outside dot git, backed by an append-only log and S Q Lite index. Every attempt is a first-class hypothesis: premise, assumptions, intent, lineage, and a Blake three Merkle tree that de-duplicates shared files. Mutating or revising a premise gets its own identity, without touching a single commit."
+    },
+    {
+      "id": "03_01_campaign_loop",
+      "chapter": 3,
+      "chapter_title": "Pareto Frontier & LLM Memory",
+      "beat_title": "From seed to reject: Competing Hypotheses",
+      "caption_text": "Declare campaign metrics as `lower` or `higher`, capture a baseline with `seed`, branch attempts with `record`, and attach idempotent measurements with `score`. `frontier` keeps every non-dominated contender—faster versus more accurate. `reject` is an explicit decision with `--reason`, auditable anytime with `why`.",
+      "tts_text": "Declare campaign metrics as lower or higher, capture a baseline with seed, branch attempts with record, and attach idempotent measurements with score. Frontier keeps every non-dominated contender, like faster versus more accurate. Reject is an explicit decision with a written reason, auditable anytime with why."
+    },
+    {
+      "id": "03_02_tlc_verified",
+      "chapter": 3,
+      "chapter_title": "Pareto Frontier & LLM Memory",
+      "beat_title": "Formally Verified With TLA+ and TLC",
+      "caption_text": "This Pareto frontier isn't ad-hoc sorting. Dominance rules, incomplete trials, and the separation between losing on numbers and explicit rejection are specified in TLA+ and model-checked with TLC on a bounded campaign model—verifying the frontier invariants with zero violations. No magic weights. No silent drops.",
+      "tts_text": "This Pareto frontier is not ad-hoc sorting. Dominance rules, incomplete trials, and the separation between losing on numbers and explicit rejection are specified in T L A plus and checked with T L C on a bounded campaign model, verifying the frontier invariants with zero violations. No magic weights. No silent drops."
+    },
+    {
+      "id": "03_03_context_window",
+      "chapter": 3,
+      "chapter_title": "Pareto Frontier & LLM Memory",
+      "beat_title": "Bounded Summary: Protecting the Next Agent's Context",
+      "caption_text": "In the next session, your agent doesn't burn tokens parsing raw `git log`. `parabok context --view summary` returns a compact snapshot of the active frontier, explicit rejection reasons, unmeasured gaps, and structured `next` actions—scaling with what still competes instead of every discarded trial.",
+      "tts_text": "In the next session, your agent never burns tokens parsing raw git log. The summary context view returns a compact snapshot of the active frontier, explicit rejection reasons, unmeasured gaps, and structured next actions. Context scales with what still competes, instead of every discarded trial."
+    },
+    {
+      "id": "04_01_terminal_promote",
+      "chapter": 4,
+      "chapter_title": "In Practice & Where It Runs",
+      "beat_title": "Many Attempts, One Clean Commit",
+      "caption_text": "In an example campaign comparing two storage designs—say PostgreSQL versus a document store—your agent records metrics like latency, durability, and cost, rejects the fragile option with `--reason`, and runs `parabok promote --git`. Only an `on_frontier` winner lands as one clean commit; every other attempt stays auditable in `.parabok`.",
+      "tts_text": "In an example campaign comparing two storage designs, say Postgres versus a document store, your agent scores latency, durability, and cost. It rejects the fragile option with a written reason, and runs pah-rah-bock promote into Git. Only a frontier winner lands as one clean commit. Every other attempt stays auditable in dot pah-rah-bock."
+    },
+    {
+      "id": "04_02_software_factory",
+      "chapter": 4,
+      "chapter_title": "In Practice & Where It Runs",
+      "beat_title": "Stage 2 of a Software Factory: Measured R&D Before Locking Design",
+      "caption_text": "Inside a multi-agent software factory like Ukar's swarm pipeline, Parabok is Stage 2—Measured R&D before locking a design. Competing hypotheses run against real metrics, the Pareto frontier picks the winner, and rejections plus token spend export back so parallel worktree bots never repeat a failed experiment.",
+      "tts_text": "Inside a multi-agent software factory like oo-kar's swarm pipeline, pah-rah-bock is stage two: measured research and development before locking a design. Competing hypotheses run against real metrics, the Pareto frontier picks the winner, and rejected paths plus token spend sync back, so parallel worktree bots never repeat a failed experiment."
+    },
+    {
+      "id": "04_03_mcp_harnesses",
+      "chapter": 4,
+      "chapter_title": "In Practice & Where It Runs",
+      "beat_title": "Native MCP Across 6 Coding Agent Harnesses",
+      "caption_text": "Agents drive Parabok over the CLI or `parabok mcp`, via stdio or Streamable HTTP with real-time frontier notifications and closed schemas. One command—`parabok setup`—wires all 6 harnesses: Claude Code, OpenCode, Antigravity, Cursor, Grok, and Codex. Humans inspect the same graph in the TUI or web UI.",
+      "tts_text": "Agents drive pah-rah-bock over the C L I or the M C P server, via standard input and output or streamable H T T P, with real-time frontier notifications and closed schemas. One setup command wires all six harnesses: Claude Code, OpenCode, Antigravity, Cursor, Grok, and Codex. Humans inspect the same graph in the T U I or web U I."
+    },
+    {
+      "id": "04_04_rust_headless",
+      "chapter": 4,
+      "chapter_title": "In Practice & Where It Runs",
+      "beat_title": "Zero-Dependency Rust Binary & Headless Cloud Builds",
+      "caption_text": "Written in Rust, Parabok ships a single zero-dependency binary across 9 base targets—Linux `x86_64` and `arm64`, 32-bit Raspberry Pi, macOS, and Windows—plus 3 static `musl` headless builds without web UI or TUI for cloud-agent VMs, `FROM scratch` OCI containers, and CI pipelines.",
+      "tts_text": "Written in Rust, pah-rah-bock ships a single zero-dependency binary across nine base targets. It covers sixty-four-bit Linux, thirty-two-bit Raspberry Pi, Mac O S, and Windows. Three static headless builds strip the web interface and terminal interface for cloud-agent virtual machines, scratch containers, and continuous integration pipelines."
+    },
+    {
+      "id": "05_01_cta_opensource",
+      "chapter": 5,
+      "chapter_title": "Get Started",
+      "beat_title": "Explore Fearlessly. Promote Only the Best.",
+      "caption_text": "Parabok is open source under AGPL-3.0, with optional commercial licensing. Install easily with Homebrew, Scoop, our zero-sudo install.sh, or ghcr.io/samuraisatoshi/parabok:latest. Explore fearlessly, preserve every hypothesis, and promote only the best into Git. Star and inspect the TLA+ specs at github.com/samuraisatoshi/parabok.",
+      "tts_text": "pah-rah-bock is open source under A G P L three, with optional commercial licensing. Install easily with Homebrew, Scoop, our zero-sudo install script, or our container image. Explore fearlessly, preserve every hypothesis, and promote only the best into Git. Inspect the T L A plus specs at samurai satoshi slash pah-rah-bock."
+    }
+  ]
+}

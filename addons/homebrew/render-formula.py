@@ -43,7 +43,7 @@ def render(repo: str, tag: str, version: str, sums: dict[str, str]) -> str:
   desc "Records hypotheses, trials and the frontier of an agent's work outside Git"
   homepage "https://github.com/{repo}"
   version "{version}"
-  license "BSD-3-Clause"
+  license "AGPL-3.0-only"
 
   on_macos do
     if Hardware::CPU.arm?

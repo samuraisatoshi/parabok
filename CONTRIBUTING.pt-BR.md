@@ -77,3 +77,9 @@ Aplique ou atualize os rulesets quando a governança de branches mudar:
 ```
 
 O script ativa o reporte privado de vulnerabilidades e aplica as regras de pull request, CI e code owner em `main`, `next`, `rc/*` e `stable/*`. O repositório permite squash e merge commit; cada ruleset restringe o método por branch: só squash em `next`, squash ou merge em `rc/*` e `stable/*`, e só merge commit em `main`, que não exige histórico linear.
+
+## 7. Licença, CLA e contribuições assistidas por IA
+
+- **100% Open Source OSI (`AGPL-3.0-only`):** o Parabok é licenciado sob [LICENSE](LICENSE), com exceções comerciais opcionais e suporte enterprise em [COMMERCIAL-LICENSE.md](COMMERCIAL-LICENSE.md).
+- **Contributor License Agreement (`CLA.md`):** contribuidores mantêm seu copyright e concordam com [CLA.md](CLA.md) para manter o licenciamento duplo. Inclua `I agree to the Parabok CLA (CLA.md).` no seu primeiro pull request.
+- **Assistentes de IA são bem-vindos:** você pode criar, testar e enviar PRs com suas ferramentas ou assistentes de IA preferidos, desde que revise o código, passe nos gates de verificação e tenha direito legal de submeter sob [CLA.md](CLA.md).

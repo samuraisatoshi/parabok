@@ -6,7 +6,7 @@ Consumers (including Ukar or other orchestrators) integrate with Parabok strictl
 ## Binary Discovery and Licensing
 
 - **Binary name**: `parabok` (Windows: `parabok.exe`).
-- **License boundary**: Parabok is released under `BSD-3-Clause`. Consumers must treat it as an external binary/plugin and never vendor its source into differently licensed cores.
+- **License boundary**: Parabok is dual-licensed under `AGPL-3.0-only` (see `LICENSE`) with an optional Commercial License (see `COMMERCIAL-LICENSE.md`). Consumers must treat it as an external binary/plugin and never vendor its source into differently licensed cores without executing a Commercial License.
 - **Discovery precedence**:
   1. Consumer-configured absolute path env var (for example `UKAR_PARABOK_BIN`). Reject relative paths or directories.
   2. `PATH` lookup for `parabok`.
@@ -15,8 +15,10 @@ Consumers (including Ukar or other orchestrators) integrate with Parabok strictl
 - **Child environment**: Pass a minimal sanitized environment (`PATH`, `HOME`, `TMPDIR`, `LANG`).
 - **Official distribution channels**:
   - macOS / Linux: `brew install samuraisatoshi/tap/parabok`
-  - Windows: `scoop install samuraisatoshi/parabok`
-  - Archives & checksums: GitHub Releases (`SHA256SUMS`) for `aarch64-apple-darwin`, `x86_64-apple-darwin`, `x86_64-unknown-linux-gnu`, `aarch64-unknown-linux-gnu`, and `x86_64-pc-windows-msvc`.
+  - Windows (`64bit` + `arm64`): `scoop install samuraisatoshi/parabok`
+  - Cloud-agent VMs / Raspberry Pi (zero-sudo verified): `install.sh` attached to each GitHub Release
+  - Containers (`FROM scratch`, `linux/amd64` + `linux/arm64`, headless static `musl`): `ghcr.io/samuraisatoshi/parabok`
+  - Archives & checksums: GitHub Releases (`SHA256SUMS`) for 9 base targets (`aarch64-apple-darwin`, `x86_64-apple-darwin`, `x86_64-unknown-linux-gnu`, `aarch64-unknown-linux-gnu`, `x86_64-unknown-linux-musl`, `aarch64-unknown-linux-musl`, `armv7-unknown-linux-musleabihf`, `x86_64-pc-windows-msvc`, `aarch64-pc-windows-msvc`) plus 3 headless static `musl` archives (`x86_64-unknown-linux-musl-headless`, `aarch64-unknown-linux-musl-headless`, `armv7-unknown-linux-musleabihf-headless`).
 
 ## Capabilities Contract
 
@@ -57,9 +59,9 @@ Required fields for consumers targeting Parabok `>= 1.1.0`:
 - `store_schema_version` is an integer (`2` as of `v1.1.0`, additive and backward-compatible with `v1.0.x` stores).
 - `mcp_protocol_version` is `"2024-11-05"`.
 - `transports` includes `"stdio"` and `"http"`.
-- `cli_only` enumerates commands reserved strictly for human terminal use and refused under MCP.
+- `cli_only` enumerates commands reserved strictly for human terminal use and refused under MCP (headless builds omit `"web"` and `"tui"` from `cli_only` while MCP continues to refuse both with `unknown_tool` / `reason: "cli_only"`).
 - `harnesses` enumerates the 6 supported agent runners.
-- `features` enumerates stable capability flags consumers can gate on (`capabilities`, `doctor`, `multi_workspace_roots`, `six_harnesses`, `refs`, `export`, `streamable_http`).
+- `features` enumerates stable capability flags consumers can gate on (`capabilities`, `doctor`, `multi_workspace_roots`, `six_harnesses`, `refs`, `export`, `streamable_http`). Headless builds (`--no-default-features`, omitting the `web` server, web UI, and `tui`) append the additive `"headless"` flag.
 - Consumers must tolerate additive fields and new tool/feature entries in future minor releases.
 
 ## Read-Only Health Contract

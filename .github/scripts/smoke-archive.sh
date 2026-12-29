@@ -30,7 +30,28 @@ esac
 
 [ -f "$out/$name/LICENSE" ] || fail "LICENSE is missing from the archive"
 [ -f "$bin" ] || fail "binary is missing from the archive: $bin"
-got="$("$bin" --version | tr -d '\r')"
+if [ -n "${SMOKE_RUNNER:-}" ]; then
+    got="$("$SMOKE_RUNNER" "$bin" --version | tr -d '\r')"
+else
+    got="$("$bin" --version | tr -d '\r')"
+fi
 [ "$got" = "$want" ] || fail "expected '$want', got '$got'"
+
+case "$target" in
+*-headless)
+    if [ -n "${SMOKE_RUNNER:-}" ]; then
+        caps="$("$SMOKE_RUNNER" "$bin" capabilities | tr -d '\r')"
+        if "$SMOKE_RUNNER" "$bin" web --help >/dev/null 2>&1; then
+            fail "headless binary must not expose web subcommand"
+        fi
+    else
+        caps="$("$bin" capabilities | tr -d '\r')"
+        if "$bin" web --help >/dev/null 2>&1; then
+            fail "headless binary must not expose web subcommand"
+        fi
+    fi
+    printf '%s\n' "$caps" | grep -qF '"headless"' || fail "headless binary missing headless capability"
+    ;;
+esac
 rm -rf "$out"
 echo "smoke test passed: $got"

@@ -55,7 +55,9 @@ cargo build --release -p parabok-cli
 install -m 755 target/release/parabok ~/.local/bin/parabok
 ```
 
-Os arquivos de release, quando publicados, são Linux x86_64, Linux arm64, macOS Apple Silicon e macOS x86_64 (`.tar.gz`), mais Windows x86_64 (`.zip`). Cada arquivo traz o binário e o `LICENSE`. O `SHA256SUMS` lista todos os arquivos; confira um download com `sha256sum --ignore-missing -c SHA256SUMS`.
+Os arquivos de release, quando publicados, cobrem nove targets base: Linux `x86_64` e `arm64` (`gnu` com glibc >= 2.35 e `musl` estático), Raspberry Pi 32-bit `armv7` (`musl` estático), macOS Apple Silicon e `x86_64` (`.tar.gz`), mais Windows `x86_64` e `arm64` (`.zip`). Três arquivos adicionais `-headless` em `musl` estático (`x86_64`, `aarch64`, `armv7`) omitem o servidor `web`, a interface web e a `tui` para VMs de agentes em nuvem e Raspberry Pi. Cada arquivo traz o binário e o `LICENSE`. O `SHA256SUMS` lista os 12 arquivos; confira um download com `sha256sum --ignore-missing -c SHA256SUMS`.
+
+Para VMs de agentes em nuvem (Gemini/Antigravity, GrokBot, Claude Code Web, Codex, Cursor, Copilot), containers e Raspberry Pi, use o instalador sem `sudo` (`install.sh`) ou `ghcr.io/samuraisatoshi/parabok:latest` (`linux/amd64` e `linux/arm64`, `FROM scratch` com o binário headless estático). Veja [docs/cloud-agents.md](docs/cloud-agents.md).
 
 A saída padrão é JSON. Use `--format text` quando quiser frases. As frases seguem o idioma do computador (`LC_ALL`, depois `LC_MESSAGES`, depois `LANG`). O inglês é o recurso quando o idioma não é identificado. Estes quatro valores de status no JSON não dependem do idioma: `on_frontier`, `superseded`, `rejected`, `unmeasured`.
 
@@ -156,7 +158,12 @@ Pergunte com `frontier` (quem ainda compete), `why` (uma tentativa), `compare` (
 
 ## Licença
 
-O Parabok é publicado sob a BSD 3-Clause License. Você pode usar, estudar, modificar e distribuir, inclusive para fins comerciais, desde que conserve o aviso de direitos autorais, a lista de condições e a isenção de garantia. Veja `LICENSE`.
+**100% Open Source Aprovado pela OSI (`AGPL-3.0-only`) + Licenciamento Duplo Comercial** — veja [LICENSE](LICENSE) e [COMMERCIAL-LICENSE.md](COMMERCIAL-LICENSE.md):
+
+- **Open Source (`AGPL-3.0-only`):** gratuito para uso pessoal, profissionais autônomos, pesquisa acadêmica, projetos sem fins lucrativos e open source (modificações em produtos/serviços em rede/SaaS exigem abertura do código sob AGPLv3).
+- **Licença Comercial (Exceção à AGPLv3):** obrigatória para embutir em produtos fechados, distribuir binários proprietários ou operar SaaS sem abrir o código — inclui **avaliação interna de 30 dias** fora de produção.
+- **Suporte Enterprise e Marca:** assinaturas opcionais (modelo Red Hat / Canonical) com SLAs, backports LTS, binários certificados e proteção da marca `"Parabok"` — contato [samuraisatoshi@cryptoworld.8shield.net](mailto:samuraisatoshi@cryptoworld.8shield.net).
+- **Contribuições:** PRs (incluindo contribuições independentes assistidas por IA) são bem-vindos sob [CLA.md](CLA.md) e [CONTRIBUTING.md](CONTRIBUTING.md) — você mantém seu copyright.
 
 ## Caso A. Um problema matemático
 
