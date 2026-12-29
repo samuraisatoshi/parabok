@@ -43,3 +43,6 @@ specs/**/*_TTrace_*
 *.sqlite-wal
 *.sqlite-shm
 *.sqlite-journal
+
+# Rendered video/audio deliverables
+lab/videos/

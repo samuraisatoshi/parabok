@@ -1,0 +1,69 @@
+{
+  "lang": "en-US",
+  "model": "phonon",
+  "voice": "Spencer",
+  "beat_gap_s": 0.25,
+  "tail_s": 0.80,
+  "intro_duration_s": 2.2,
+  "extra_beats": [
+    {
+      "id": "cut1_hook_x",
+      "beat_title": "X Hook — 30,401 Merges/Day",
+      "caption_text": "Anthropic reported over 30,000 merges a day—and even Scion doesn't solve this.",
+      "tts_text": "Anthropic reported over thirty thousand merges a day. And even Scion does not solve this."
+    },
+    {
+      "id": "cut1_outro_x",
+      "beat_title": "X Outro — Parabok",
+      "caption_text": "Meet Parabok: hypothesis memory outside Git. Link in the thread.",
+      "tts_text": "Meet pah-rah-bock: hypothesis memory outside Git. Link in the thread."
+    },
+    {
+      "id": "cut2_hook_reels",
+      "beat_title": "Reels Hook — Context Poisoning",
+      "caption_text": "Your agent isn't getting worse—your `git log` is poisoning its context window.",
+      "tts_text": "Your agent is not getting worse. Your git log is poisoning its context window."
+    },
+    {
+      "id": "cut2_outro_reels",
+      "beat_title": "Reels Outro — Protect Context",
+      "caption_text": "Protect your agent's context window. Get Parabok today.",
+      "tts_text": "Protect your agent's context window. Get pah-rah-bock today."
+    },
+    {
+      "id": "cut3_hook_tiktok",
+      "beat_title": "TikTok Hook — Many Attempts, One Commit",
+      "caption_text": "Many agent attempts. One clean Git commit. Stage 2 of a real software factory.",
+      "tts_text": "Many agent attempts. One clean Git commit. Stage two of a real software factory."
+    },
+    {
+      "id": "cut3_outro_tiktok",
+      "beat_title": "TikTok Outro — Open Source Rust",
+      "caption_text": "Open source in Rust (AGPL-3.0 + Commercial). Search `samuraisatoshi/parabok` on GitHub.",
+      "tts_text": "Open source in Rust, under A G P L three. Search samurai satoshi slash pah-rah-bock on GitHub."
+    }
+  ],
+  "cuts": [
+    {
+      "id": "cut1_x",
+      "platform": "X / TWITTER",
+      "title": "When Coding Agents Broke Git — and What Scion Still Doesn't Solve",
+      "out_mp4": "parabok-cut1-x-en-US.mp4",
+      "beats": ["cut1_hook_x", "01_02_anthropic_scion", "01_03_missing_layer", "cut1_outro_x"]
+    },
+    {
+      "id": "cut2_reels",
+      "platform": "INSTAGRAM REELS",
+      "title": "Stop Poisoning Your Agent's Context Window With git log",
+      "out_mp4": "parabok-cut2-reels-en-US.mp4",
+      "beats": ["cut2_hook_reels", "01_01_git_pollution", "03_03_context_window", "cut2_outro_reels"]
+    },
+    {
+      "id": "cut3_tiktok",
+      "platform": "TIKTOK",
+      "title": "Many Attempts, One Clean Commit: Software Factory Stage 2 in Rust",
+      "out_mp4": "parabok-cut3-tiktok-en-US.mp4",
+      "beats": ["cut3_hook_tiktok", "04_01_terminal_promote", "04_02_software_factory", "cut3_outro_tiktok"]
+    }
+  ]
+}

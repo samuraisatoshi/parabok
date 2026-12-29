@@ -158,7 +158,12 @@ Pergunte com `frontier` (quem ainda compete), `why` (uma tentativa), `compare` (
 
 ## Licença
 
-O Parabok é publicado sob a BSD 3-Clause License. Você pode usar, estudar, modificar e distribuir, inclusive para fins comerciais, desde que conserve o aviso de direitos autorais, a lista de condições e a isenção de garantia. Veja `LICENSE`.
+**100% Open Source Aprovado pela OSI (`AGPL-3.0-only`) + Licenciamento Duplo Comercial** — veja [LICENSE](LICENSE) e [COMMERCIAL-LICENSE.md](COMMERCIAL-LICENSE.md):
+
+- **Open Source (`AGPL-3.0-only`):** gratuito para uso pessoal, profissionais autônomos, pesquisa acadêmica, projetos sem fins lucrativos e open source (modificações em produtos/serviços em rede/SaaS exigem abertura do código sob AGPLv3).
+- **Licença Comercial (Exceção à AGPLv3):** obrigatória para embutir em produtos fechados, distribuir binários proprietários ou operar SaaS sem abrir o código — inclui **avaliação interna de 30 dias** fora de produção.
+- **Suporte Enterprise e Marca:** assinaturas opcionais (modelo Red Hat / Canonical) com SLAs, backports LTS, binários certificados e proteção da marca `"Parabok"` — contato [samuraisatoshi@cryptoworld.8shield.net](mailto:samuraisatoshi@cryptoworld.8shield.net).
+- **Contribuições:** PRs (incluindo contribuições independentes assistidas por IA) são bem-vindos sob [CLA.md](CLA.md) e [CONTRIBUTING.md](CONTRIBUTING.md) — você mantém seu copyright.
 
 ## Caso A. Um problema matemático
 
