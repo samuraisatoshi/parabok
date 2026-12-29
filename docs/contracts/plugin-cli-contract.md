@@ -6,7 +6,7 @@ Consumers (including Ukar or other orchestrators) integrate with Parabok strictl
 ## Binary Discovery and Licensing
 
 - **Binary name**: `parabok` (Windows: `parabok.exe`).
-- **License boundary**: Parabok is released under `BSD-3-Clause`. Consumers must treat it as an external binary/plugin and never vendor its source into differently licensed cores.
+- **License boundary**: Parabok is dual-licensed under `AGPL-3.0-only` (see `LICENSE`) with an optional Commercial License (see `COMMERCIAL-LICENSE.md`). Consumers must treat it as an external binary/plugin and never vendor its source into differently licensed cores without executing a Commercial License.
 - **Discovery precedence**:
   1. Consumer-configured absolute path env var (for example `UKAR_PARABOK_BIN`). Reject relative paths or directories.
   2. `PATH` lookup for `parabok`.

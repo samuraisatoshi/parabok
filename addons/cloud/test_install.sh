@@ -85,7 +85,7 @@ fi
 printf '%s\n' "$*" >"${SETUP_LOG:?}"
 EOF
 chmod 755 "$fixture/$pkg/parabok"
-echo "BSD-3-Clause" >"$fixture/$pkg/LICENSE"
+echo "AGPL-3.0-only" >"$fixture/$pkg/LICENSE"
 tar -czf "$fixture/$pkg.tar.gz" -C "$fixture" "$pkg"
 digest="$(sha256_of "$fixture/$pkg.tar.gz")"
 printf '%s  %s.tar.gz\n' "$digest" "$pkg" >"$fixture/SHA256SUMS"

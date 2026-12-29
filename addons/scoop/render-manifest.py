@@ -49,7 +49,7 @@ def render(repo: str, tag: str, version: str, sums: dict[str, str]) -> str:
         "version": version,
         "description": "Records hypotheses, trials and the frontier of an agent's work outside Git",
         "homepage": home,
-        "license": "BSD-3-Clause",
+        "license": "AGPL-3.0-only",
         "architecture": architecture,
         "bin": "parabok.exe",
         "checkver": {"github": home},
