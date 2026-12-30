@@ -1,0 +1,28 @@
+Parabok
+https://github.com/samuraisatoshi/parabok
+
+Copyright (c) 2026 Júlio Fábio Chagas (Samuraisatoshi)
+
+This software is 100% open source and licensed exclusively under the
+GNU Affero General Public License v3.0 (SPDX-License-Identifier: AGPL-3.0-only).
+See the LICENSE file in this repository for the full verbatim license text.
+
+Copyleft and Attribution Requirements (AGPL-3.0 Sections 4, 5, 7(b), and 13):
+
+1. Reciprocal Open-Source Licensing (Sections 5 & 13):
+   Any fork, modified version, derivative work, product incorporating Parabok,
+   or network/SaaS service deploying a modified version of Parabok MUST also
+   be licensed under AGPL-3.0-only and provide the complete corresponding
+   source code to its users.
+
+2. Mandatory Preservation of Attribution (Sections 4, 5, & 7(b)):
+   All copies, forks, derivative works, embedded products, and network/SaaS
+   deployments MUST retain this NOTICE file and all copyright notices intact,
+   and MUST clearly preserve attribution to the original project and author:
+
+     Original project: Parabok (https://github.com/samuraisatoshi/parabok)
+     Original author:  Júlio Fábio Chagas (Samuraisatoshi)
+
+3. Distinct Branding on Modified Versions (Section 7(c) & 7(e)):
+   Modified versions and forks must clearly mark that they were modified and
+   must not imply official endorsement or origin by the original author.

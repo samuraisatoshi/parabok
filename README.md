@@ -55,7 +55,7 @@ cargo build --release -p parabok-cli
 install -m 755 target/release/parabok ~/.local/bin/parabok
 ```
 
-Release archives, when published, cover nine base targets: Linux `x86_64` and `arm64` (`gnu` with glibc >= 2.35 and static `musl`), Raspberry Pi 32-bit `armv7` (static `musl`), macOS Apple Silicon and `x86_64` (`.tar.gz`), plus Windows `x86_64` and `arm64` (`.zip`). Three additional `-headless` static `musl` archives (`x86_64`, `aarch64`, `armv7`) omit the `web` server, web UI, and `tui` for cloud-agent VMs and Raspberry Pi. Each archive contains the binary and `LICENSE`. `SHA256SUMS` lists all 12 archives; verify a download with `sha256sum --ignore-missing -c SHA256SUMS`.
+Release archives, when published, cover nine base targets: Linux `x86_64` and `arm64` (`gnu` with glibc >= 2.35 and static `musl`), Raspberry Pi 32-bit `armv7` (static `musl`), macOS Apple Silicon and `x86_64` (`.tar.gz`), plus Windows `x86_64` and `arm64` (`.zip`). Three additional `-headless` static `musl` archives (`x86_64`, `aarch64`, `armv7`) omit the `web` server, web UI, and `tui` for cloud-agent VMs and Raspberry Pi. Each archive contains the binary, `LICENSE`, and `NOTICE`. `SHA256SUMS` lists all 12 archives; verify a download with `sha256sum --ignore-missing -c SHA256SUMS`.
 
 For cloud-agent VMs (Gemini/Antigravity, GrokBot, Claude Code Web, Codex, Cursor, Copilot), containers, and Raspberry Pi, use the zero-sudo installer (`install.sh`) or `ghcr.io/samuraisatoshi/parabok:latest` (`linux/amd64` and `linux/arm64`, `FROM scratch` with the headless static binary). See [docs/cloud-agents.md](docs/cloud-agents.md).
 
@@ -158,12 +158,11 @@ Ask `frontier` (who still competes), `why` (one attempt), `compare` (two attempt
 
 ## License
 
-**100% OSI-Approved Open Source (`AGPL-3.0-only`) + Commercial Dual Licensing** — see [LICENSE](LICENSE) and [COMMERCIAL-LICENSE.md](COMMERCIAL-LICENSE.md):
+**100% OSI-Approved Open Source (`AGPL-3.0-only`)** — see [LICENSE](LICENSE) and [NOTICE](NOTICE):
 
-- **Open Source (`AGPL-3.0-only`):** free for personal use, independent solo professionals, academic research, non-profits, and open-source projects (network/SaaS modifications must disclose source under AGPLv3).
-- **Commercial License (AGPLv3 Exception):** required for closed-source products, proprietary distributions, or SaaS without AGPL disclosure — includes a **30-day non-production evaluation** window.
-- **Enterprise Support & Trademarks:** optional Red Hat / Canonical-inspired SLAs, LTS security backports, certified binaries, and `"Parabok"` trademark protection — contact [samuraisatoshi@cryptoworld.8shield.net](mailto:samuraisatoshi@cryptoworld.8shield.net).
-- **Contributions:** PRs (including independent AI-assisted contributions) are welcome under [CLA.md](CLA.md) and [CONTRIBUTING.md](CONTRIBUTING.md) — you keep your copyright.
+- **Strong Copyleft & SaaS Reciprocity (`AGPL-3.0-only`, Sections 5 & 13):** Parabok is free to use, study, modify, and distribute under the GNU Affero General Public License v3.0. Anyone who forks Parabok, embeds it into a product, distributes a modified version, or operates a modified version over a network (SaaS) must license their work under `AGPL-3.0-only` and disclose the complete corresponding source code.
+- **Mandatory Attribution ([NOTICE](NOTICE), Section 7(b)):** All redistributions, forks, derivative products, and deployments must preserve copyright notices and clearly credit the original project (**Parabok**, `https://github.com/samuraisatoshi/parabok`) and original author (**Júlio Fábio Chagas (Samuraisatoshi)**).
+- **Contributions:** PRs (including independent AI-assisted contributions) are welcome under [CONTRIBUTING.md](CONTRIBUTING.md) on a standard inbound = outbound `AGPL-3.0-only` basis — you retain your copyright.
 
 ## Case A. A mathematical problem
 
