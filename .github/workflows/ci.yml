@@ -29,6 +29,10 @@ jobs:
               run: python3 addons/scoop/test_render_manifest.py
             - name: Test the cloud installer
               run: ./addons/cloud/test_install.sh
+            - name: Verify THIRD-PARTY-NOTICES is up to date
+              run: |
+                cargo fetch --locked
+                python3 -B .github/scripts/generate-third-party-notices.py --check
     train-trailers:
         if: startsWith(github.base_ref, 'rc/') || startsWith(github.base_ref, 'stable/')
         name: train trailers
