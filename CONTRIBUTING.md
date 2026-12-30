@@ -78,8 +78,8 @@ Apply or update the rulesets when the branch governance changes:
 
 The script enables private vulnerability reporting and enforces pull request, CI and code owner rules on `main`, `next`, `rc/*` and `stable/*`. The repository allows squash and merge commits; each ruleset restricts the method per branch: squash only on `next`, squash or merge on `rc/*` and `stable/*`, merge commit only on `main`, which keeps no linear-history rule.
 
-## 7. License, CLA & AI-Assisted Contributions
+## 7. License, Attribution & AI-Assisted Contributions
 
-- **100% OSI Open Source (`AGPL-3.0-only`):** Parabok is licensed under [LICENSE](LICENSE), with optional commercial exceptions and enterprise support under [COMMERCIAL-LICENSE.md](COMMERCIAL-LICENSE.md).
-- **Contributor License Agreement (`CLA.md`):** Contributors retain their copyright and agree to [CLA.md](CLA.md) so Parabok can remain dual-licensed. Include `I agree to the Parabok CLA (CLA.md).` in your first pull request.
-- **AI coding assistants welcome:** You may author, test, and submit pull requests using your own chosen tools or AI assistants, provided you review the code, pass all verification gates, and hold the right to submit it under [CLA.md](CLA.md).
+- **100% OSI Open Source (`AGPL-3.0-only`):** Parabok is licensed exclusively under [LICENSE](LICENSE). Forks, modified versions, embedded products, and network/SaaS deployments must remain licensed under `AGPL-3.0-only` and preserve project and author attribution as stated in [NOTICE](NOTICE).
+- **Inbound = Outbound (`AGPL-3.0-only`):** Contributors retain copyright in their contributions and submit them directly under `AGPL-3.0-only` ([LICENSE](LICENSE)) — no separate CLA is required.
+- **AI coding assistants welcome:** You may author, test, and submit pull requests using your own chosen tools or AI assistants, provided you review the code, pass all verification gates, and hold the legal right to contribute it under `AGPL-3.0-only`.

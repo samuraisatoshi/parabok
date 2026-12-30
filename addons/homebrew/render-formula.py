@@ -68,6 +68,7 @@ def render(repo: str, tag: str, version: str, sums: dict[str, str]) -> str:
   def install
     bin.install "parabok"
     prefix.install "LICENSE"
+    prefix.install "NOTICE" if File.exist?("NOTICE")
   end
 
   test do

@@ -55,7 +55,7 @@ cargo build --release -p parabok-cli
 install -m 755 target/release/parabok ~/.local/bin/parabok
 ```
 
-Os arquivos de release, quando publicados, cobrem nove targets base: Linux `x86_64` e `arm64` (`gnu` com glibc >= 2.35 e `musl` estático), Raspberry Pi 32-bit `armv7` (`musl` estático), macOS Apple Silicon e `x86_64` (`.tar.gz`), mais Windows `x86_64` e `arm64` (`.zip`). Três arquivos adicionais `-headless` em `musl` estático (`x86_64`, `aarch64`, `armv7`) omitem o servidor `web`, a interface web e a `tui` para VMs de agentes em nuvem e Raspberry Pi. Cada arquivo traz o binário e o `LICENSE`. O `SHA256SUMS` lista os 12 arquivos; confira um download com `sha256sum --ignore-missing -c SHA256SUMS`.
+Os arquivos de release, quando publicados, cobrem nove targets base: Linux `x86_64` e `arm64` (`gnu` com glibc >= 2.35 e `musl` estático), Raspberry Pi 32-bit `armv7` (`musl` estático), macOS Apple Silicon e `x86_64` (`.tar.gz`), mais Windows `x86_64` e `arm64` (`.zip`). Três arquivos adicionais `-headless` em `musl` estático (`x86_64`, `aarch64`, `armv7`) omitem o servidor `web`, a interface web e a `tui` para VMs de agentes em nuvem e Raspberry Pi. Cada arquivo traz o binário, o `LICENSE` e o `NOTICE`. O `SHA256SUMS` lista os 12 arquivos; confira um download com `sha256sum --ignore-missing -c SHA256SUMS`.
 
 Para VMs de agentes em nuvem (Gemini/Antigravity, GrokBot, Claude Code Web, Codex, Cursor, Copilot), containers e Raspberry Pi, use o instalador sem `sudo` (`install.sh`) ou `ghcr.io/samuraisatoshi/parabok:latest` (`linux/amd64` e `linux/arm64`, `FROM scratch` com o binário headless estático). Veja [docs/cloud-agents.md](docs/cloud-agents.md).
 
@@ -158,12 +158,11 @@ Pergunte com `frontier` (quem ainda compete), `why` (uma tentativa), `compare` (
 
 ## Licença
 
-**100% Open Source Aprovado pela OSI (`AGPL-3.0-only`) + Licenciamento Duplo Comercial** — veja [LICENSE](LICENSE) e [COMMERCIAL-LICENSE.md](COMMERCIAL-LICENSE.md):
+**100% Open Source Aprovado pela OSI (`AGPL-3.0-only`)** — veja [LICENSE](LICENSE) e [NOTICE](NOTICE):
 
-- **Open Source (`AGPL-3.0-only`):** gratuito para uso pessoal, profissionais autônomos, pesquisa acadêmica, projetos sem fins lucrativos e open source (modificações em produtos/serviços em rede/SaaS exigem abertura do código sob AGPLv3).
-- **Licença Comercial (Exceção à AGPLv3):** obrigatória para embutir em produtos fechados, distribuir binários proprietários ou operar SaaS sem abrir o código — inclui **avaliação interna de 30 dias** fora de produção.
-- **Suporte Enterprise e Marca:** assinaturas opcionais (modelo Red Hat / Canonical) com SLAs, backports LTS, binários certificados e proteção da marca `"Parabok"` — contato [samuraisatoshi@cryptoworld.8shield.net](mailto:samuraisatoshi@cryptoworld.8shield.net).
-- **Contribuições:** PRs (incluindo contribuições independentes assistidas por IA) são bem-vindos sob [CLA.md](CLA.md) e [CONTRIBUTING.md](CONTRIBUTING.md) — você mantém seu copyright.
+- **Copyleft Forte e Reciprocidade em Rede/SaaS (`AGPL-3.0-only`, Seções 5 e 13):** o Parabok é livre para usar, estudar, modificar e distribuir sob a GNU Affero General Public License v3.0. Quem fizer fork, incorporar o Parabok em um produto, distribuir uma versão modificada ou operar uma versão modificada em rede/SaaS deve licenciar a obra resultante sob `AGPL-3.0-only` e disponibilizar o código-fonte correspondente completo.
+- **Atribuição Obrigatória ([NOTICE](NOTICE), Seção 7(b)):** todas as redistribuições, forks, produtos derivados e implantações devem preservar os avisos de copyright e manter referência clara ao projeto original (**Parabok**, `https://github.com/samuraisatoshi/parabok`) e ao autor original (**Júlio Fábio Chagas (Samuraisatoshi)**).
+- **Contribuições:** PRs (incluindo contribuições independentes assistidas por IA) são bem-vindos sob [CONTRIBUTING.pt-BR.md](CONTRIBUTING.pt-BR.md) no modelo padrão entrada = saída (`AGPL-3.0-only`) — você mantém seu copyright.
 
 ## Caso A. Um problema matemático
 
