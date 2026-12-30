@@ -3,12 +3,15 @@
   "displayName": "Parabok",
   "description": "Frontier, lineage, file diff, and recall for a Parabok repository. Shells out to the parabok executable.",
   "version": "1.0.0",
+  "license": "AGPL-3.0-only",
   "icon": "media/icon.png",
   "publisher": "parabok",
   "engines": {
     "vscode": "^1.85.0"
   },
-  "categories": ["Other"],
+  "categories": [
+    "Other"
+  ],
   "main": "./out/extension.js",
   "activationEvents": [],
   "contributes": {

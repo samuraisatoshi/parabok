@@ -98,6 +98,7 @@ jobs:
                 cp "target/${{ matrix.target }}/release/parabok" "$name/parabok"
                 cp LICENSE "$name/LICENSE"
                 cp NOTICE "$name/NOTICE"
+                cp THIRD-PARTY-NOTICES "$name/THIRD-PARTY-NOTICES"
                 chmod 755 "$name/parabok"
                 tar -czf "$name.tar.gz" "$name"
             - name: Package
@@ -109,6 +110,7 @@ jobs:
                 Copy-Item "target/${{ matrix.target }}/release/parabok.exe" "$name/parabok.exe"
                 Copy-Item LICENSE "$name/LICENSE"
                 Copy-Item NOTICE "$name/NOTICE"
+                Copy-Item THIRD-PARTY-NOTICES "$name/THIRD-PARTY-NOTICES"
                 Compress-Archive -Path $name -DestinationPath "$name.zip"
             - name: Smoke test the archive
               if: matrix.run_smoke
@@ -143,6 +145,7 @@ jobs:
                 cp "target/${{ matrix.target }}/release/parabok" "$name/parabok"
                 cp LICENSE "$name/LICENSE"
                 cp NOTICE "$name/NOTICE"
+                cp THIRD-PARTY-NOTICES "$name/THIRD-PARTY-NOTICES"
                 chmod 755 "$name/parabok"
                 tar -czf "$name.tar.gz" "$name"
             - name: Smoke test the headless archive
@@ -279,6 +282,7 @@ jobs:
                 chmod 755 oci-ctx/linux/amd64/parabok oci-ctx/linux/arm64/parabok
                 cp LICENSE oci-ctx/LICENSE
                 cp NOTICE oci-ctx/NOTICE
+                cp THIRD-PARTY-NOTICES oci-ctx/THIRD-PARTY-NOTICES
             - uses: docker/setup-buildx-action@v3
             - uses: docker/login-action@v3
               if: github.event_name == 'push' && needs.preflight.outputs.prerelease == 'false'
