@@ -29,6 +29,8 @@ case "$target" in
 esac
 
 [ -f "$out/$name/LICENSE" ] || fail "LICENSE is missing from the archive"
+[ -f "$out/$name/NOTICE" ] || fail "NOTICE is missing from the archive"
+[ -f "$out/$name/THIRD-PARTY-NOTICES" ] || fail "THIRD-PARTY-NOTICES is missing from the archive"
 [ -f "$bin" ] || fail "binary is missing from the archive: $bin"
 if [ -n "${SMOKE_RUNNER:-}" ]; then
     got="$("$SMOKE_RUNNER" "$bin" --version | tr -d '\r')"

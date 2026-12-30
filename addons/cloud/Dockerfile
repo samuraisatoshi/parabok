@@ -8,5 +8,7 @@ LABEL org.opencontainers.image.title="Parabok" \
       org.opencontainers.image.licenses="AGPL-3.0-only"
 COPY ${TARGETOS}/${TARGETARCH}/parabok /parabok
 COPY LICENSE /LICENSE
+COPY NOTICE /NOTICE
+COPY THIRD-PARTY-NOTICES /THIRD-PARTY-NOTICES
 ENTRYPOINT ["/parabok"]
 CMD ["mcp"]
