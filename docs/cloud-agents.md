@@ -35,7 +35,7 @@ Useful options: `--variant headless|full`, `--libc musl|gnu`, `--dir <path>`, `-
 
 ## Multi-arch OCI image (`FROM scratch`)
 
-Stable releases push `ghcr.io/samuraisatoshi/parabok:<tag>` and `:latest` (`linux/amd64` and `linux/arm64`) containing only `/parabok` (headless static `musl`) and `/LICENSE`:
+Stable releases push `ghcr.io/samuraisatoshi/parabok:<tag>` and `:latest` (`linux/amd64` and `linux/arm64`) containing only `/parabok` (headless static `musl`), `/LICENSE`, `/NOTICE`, and `/THIRD-PARTY-NOTICES`:
 
 ```dockerfile
 COPY --from=ghcr.io/samuraisatoshi/parabok:latest /parabok /usr/local/bin/parabok
