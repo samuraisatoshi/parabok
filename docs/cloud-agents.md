@@ -28,7 +28,7 @@ Pass flags to pin a version, install the full binary, or auto-configure an agent
 
 ```bash
 curl -fsSL https://github.com/samuraisatoshi/parabok/releases/latest/download/install.sh | \
-  bash -s -- --version v1.2.0 --setup grok
+  bash -s -- --version v1.2.1 --setup grok
 ```
 
 Useful options: `--variant headless|full`, `--libc musl|gnu`, `--dir <path>`, `--setup <claude-code|opencode|antigravity|cursor|grok|codex|all>`, `--transport stdio|http`, `--url <url>`, and `--dry-run`.
