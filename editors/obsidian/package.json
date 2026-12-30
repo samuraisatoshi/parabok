@@ -1,5 +1,6 @@
 {
   "name": "parabok-obsidian",
+  "license": "AGPL-3.0-only",
   "private": true,
   "scripts": {
     "build": "esbuild src/main.ts --bundle --outfile=main.js --external:obsidian --format=cjs --platform=node --target=es2022",
