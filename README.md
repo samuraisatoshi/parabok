@@ -48,6 +48,16 @@ scoop install samuraisatoshi/parabok
 
 The manifest installs the verified Windows zip of the newest stable release, and `scoop update parabok` follows later releases. Release candidates never reach the bucket.
 
+With Conda (Python / Data / ML environments):
+
+The v1 `conda-forge` recipe (`addons/conda/recipe.yaml`) is validated with `rattler-build 0.82.0` and submitted in [`conda-forge/staged-recipes#36472`](https://github.com/conda-forge/staged-recipes/pull/36472) (*under review*). Once merged, install globally with:
+
+```bash
+conda install -c conda-forge parabok
+```
+
+<sub>Until the PR merges, build locally via `rattler-build` — see [`addons/conda/README.md`](addons/conda/README.md).</sub>
+
 Or build the `parabok` binary from this repository:
 
 ```bash
