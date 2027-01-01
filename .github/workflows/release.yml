@@ -299,3 +299,72 @@ jobs:
                 tags: |
                     ghcr.io/samuraisatoshi/parabok:${{ needs.preflight.outputs.tag }}
                     ghcr.io/samuraisatoshi/parabok:latest
+    conda-prefix:
+        name: conda (${{ matrix.target }})
+        needs: [preflight, build]
+        if: github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && needs.preflight.outputs.prerelease == 'false')
+        permissions:
+            contents: read
+        runs-on: ${{ matrix.os }}
+        env:
+            RELEASE_TAG: ${{ needs.preflight.outputs.tag }}
+        strategy:
+            fail-fast: false
+            matrix:
+                include:
+                    - os: ubuntu-latest
+                      target: linux-64
+                    - os: ubuntu-24.04-arm
+                      target: linux-aarch64
+                    - os: macos-15
+                      target: osx-arm64
+                    - os: windows-latest
+                      target: win-64
+        steps:
+            - name: Keep LF line endings
+              if: runner.os == 'Windows'
+              run: git config --global core.autocrlf false
+            - uses: actions/checkout@v4
+            - name: Setup rattler-build
+              uses: prefix-dev/rattler-build-action@v0.2.39
+              with:
+                setup-only: true
+            - name: Build Conda package (Unix)
+              if: runner.os != 'Windows'
+              shell: bash
+              run: |
+                export PARABOK_VERSION="${RELEASE_TAG#v}"
+                rattler-build build -r addons/conda/prefix-recipe.yaml -m addons/conda/variants.yaml -c conda-forge --output-dir conda-out
+            - name: Build Conda package (Windows)
+              if: runner.os == 'Windows'
+              shell: pwsh
+              run: |
+                $env:PARABOK_VERSION = $env:RELEASE_TAG -replace '^v', ''
+                rattler-build build -r addons/conda/prefix-recipe.yaml -m addons/conda/variants.yaml -c conda-forge --output-dir conda-out
+            - name: Upload to prefix.dev (Unix)
+              if: runner.os != 'Windows'
+              shell: bash
+              env:
+                PREFIX_API_KEY: ${{ secrets.PREFIX_API_KEY }}
+              run: |
+                if [[ -z "${PREFIX_API_KEY}" ]]; then
+                  echo "PREFIX_API_KEY not set; skipping prefix.dev upload."
+                  exit 0
+                fi
+                pkgs=()
+                while IFS= read -r -d '' f; do
+                  pkgs+=("$f")
+                done < <(find conda-out -type f -name '*.conda' -print0)
+                rattler-build upload prefix --channel samuraisatoshi/tap --skip-existing "${pkgs[@]}"
+            - name: Upload to prefix.dev (Windows)
+              if: runner.os == 'Windows'
+              shell: pwsh
+              env:
+                PREFIX_API_KEY: ${{ secrets.PREFIX_API_KEY }}
+              run: |
+                if (-not $env:PREFIX_API_KEY) {
+                  Write-Host "PREFIX_API_KEY not set; skipping prefix.dev upload."
+                  exit 0
+                }
+                $pkgs = Get-ChildItem -Path conda-out -Recurse -Filter "*.conda" | ForEach-Object { $_.FullName }
+                rattler-build upload prefix --channel samuraisatoshi/tap --skip-existing @pkgs

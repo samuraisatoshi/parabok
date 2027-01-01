@@ -50,13 +50,17 @@ The manifest installs the verified Windows zip of the newest stable release, and
 
 With Conda (Python / Data / ML environments):
 
-The v1 `conda-forge` recipe (`addons/conda/recipe.yaml`) is validated with `rattler-build 0.82.0` and submitted in [`conda-forge/staged-recipes#36472`](https://github.com/conda-forge/staged-recipes/pull/36472) (*under review*). Once merged, install globally with:
-
 ```bash
-conda install -c conda-forge parabok
+conda install -c https://prefix.dev/samuraisatoshi/tap -c conda-forge parabok
 ```
 
-<sub>Until the PR merges, build locally via `rattler-build` — see [`addons/conda/README.md`](addons/conda/README.md).</sub>
+Or globally with Pixi:
+
+```bash
+pixi global install -c https://prefix.dev/samuraisatoshi/tap -c conda-forge parabok
+```
+
+<sub>Packages are built with `rattler-build` and published automatically to `prefix.dev` (`samuraisatoshi/tap`) on stable `v*` releases. Upstream `conda-forge` recipe: [`conda-forge/staged-recipes#36472`](https://github.com/conda-forge/staged-recipes/pull/36472) (*under review* — once merged, `conda install -c conda-forge parabok` works directly). See [`addons/conda/README.md`](addons/conda/README.md).</sub>
 
 Or build the `parabok` binary from this repository:
 
