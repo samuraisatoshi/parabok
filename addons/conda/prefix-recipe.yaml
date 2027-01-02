@@ -1,5 +1,5 @@
 context:
-  version: ${{ env.get("PARABOK_VERSION", default="1.2.1") }}
+  version: ${{ env.get("PARABOK_VERSION", default="1.2.2") }}
 
 package:
   name: parabok
