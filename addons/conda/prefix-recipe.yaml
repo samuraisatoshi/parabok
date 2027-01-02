@@ -1,0 +1,42 @@
+context:
+  version: ${{ env.get("PARABOK_VERSION", default="1.2.2") }}
+
+package:
+  name: parabok
+  version: ${{ version }}
+
+source:
+  path: ../..
+  use_gitignore: true
+
+build:
+  number: 0
+  script: build
+
+requirements:
+  build:
+    - ${{ compiler('rust') }}
+    - ${{ compiler('c') }}
+    - ${{ stdlib('c') }}
+    - cargo-bundle-licenses
+
+tests:
+  - package_contents:
+      bin:
+        - parabok
+  - script:
+      - parabok --version
+      - parabok --help
+      - parabok capabilities
+      - parabok assistant --part indice
+
+about:
+  homepage: https://github.com/samuraisatoshi/parabok
+  repository: https://github.com/samuraisatoshi/parabok
+  documentation: https://github.com/samuraisatoshi/parabok#readme
+  license: AGPL-3.0-only
+  license_file:
+    - LICENSE
+    - NOTICE
+    - THIRDPARTY.yml
+  summary: Local content-addressed hypothesis memory and Pareto frontier outside Git
